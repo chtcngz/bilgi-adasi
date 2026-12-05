@@ -1,0 +1,115 @@
+/* Gemi (app/english/gemi.js): Pusula Gemisi and Dalgalardan Kaçış. The window and ⏭ Atla, Next Stage are renkler.css's (.rk,
+   .rk-atla, .rk-ileri). The room is the open sea, edge to edge: the sign (and the 8 dots) floats at its top, the ship in the middle,
+   the compass pad at its bottom; on a wide room the pad goes to the right. */
+.gm-alan { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1.2vh, 10px);
+  padding: clamp(8px, 1.6vh, 14px) 10px clamp(8px, 1.8vh, 16px); border-radius: 22px; overflow: clip; isolation: isolate;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' opacity='.32'%3E%3Cpath d='M14 30 q10 -8 20 0 t20 0'/%3E%3Cpath d='M96 74 q10 -8 20 0 t20 0'/%3E%3Cpath d='M40 104 q8 -6 16 0'/%3E%3Cpath d='M118 18 q8 -6 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 160px 120px,
+    radial-gradient(ellipse at 50% 40%, #5fe0d6 0, transparent 65%),
+    linear-gradient(#36c3cf, #1f9fc0 55%, #1785b0);
+  animation: gm-akinti 14s linear infinite;
+  box-shadow: inset 0 0 0 3px #ffffff50, inset 0 0 50px #0a3d5a55; }
+@keyframes gm-akinti { to { background-position: 160px 120px, 0 0, 0 0; } }
+/* ⏭ Atla at the bottom left, beside the pad (the top is the sign's) */
+.gm .rk-atla { z-index: 8; top: auto; right: auto; bottom: 10px; left: 10px; }
+.gm-sol { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1vh, 10px); }
+
+/* the top: the 8 dots (Dalgalardan Kaçış), then the sign with 🔊 and the word */
+.gm-ust { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.gm-noktalar { display: flex; gap: 7px; padding: 5px 10px; border-radius: 999px; background: #0b4a6a55; }
+.gm-noktalar i { width: 13px; height: 13px; border-radius: 50%; background: #ffffff55; box-shadow: inset 0 0 0 2px #ffffffa0; transition: background .3s, transform .3s; }
+.gm-noktalar i.simdi { background: #fff; transform: scale(1.25); box-shadow: 0 0 0 2px #2b6f8f, 0 0 10px #fff; }
+.gm-noktalar i.dolu { background: radial-gradient(circle at 40% 35%, #fff3bf, #fcc419 60%, #e8a20c); box-shadow: 0 0 0 2px #8a5a00; transform: scale(1.1); }
+.gm-tabela { display: flex; align-items: center; gap: 10px; min-width: min(250px, 70vw); min-height: 56px; padding: 6px 22px 6px 8px; border-radius: 26px;
+  background: linear-gradient(#fffaf0, #f3e6c8); box-shadow: 0 0 0 3px #3d2a18, 0 5px 0 #3d2a18, 0 9px 16px #0a3d5a66; }
+.gm-tabela.yeni { animation: gm-yeni .45s cubic-bezier(.3,.7,.4,1.4); }
+.gm-tabela.dogru { background: linear-gradient(#d3f9d8, #8ce99a); }
+@keyframes gm-yeni { from { transform: scale(.6); } }
+.gm-hoparlor { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; font-size: 22px; line-height: 1;
+  background: radial-gradient(circle at 40% 35%, #fff, #e9d8b4); box-shadow: inset 0 -3px 0 #b39463, 0 0 0 2px #3d2a18; -webkit-tap-highlight-color: transparent; }
+.gm-hoparlor:active { transform: scale(.92); }
+.gm-hoparlor:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+.gm-kelime { flex: 1; text-align: center; font-size: clamp(28px, min(8.5vw, 5.2vh), 44px); font-weight: 900; color: #2b1d10; letter-spacing: .06em;
+  text-shadow: 0 2px 0 #fff8; font-family: inherit; }
+
+/* the sea: the ship's room; container units size the ship */
+.gm-deniz { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; container-type: size; }
+.gm-harf { position: absolute; z-index: 0; font-size: clamp(18px, 5cqmin, 30px); font-weight: 900; color: #ffffffa8; text-shadow: 0 2px 0 #0b5a7a55; pointer-events: none; line-height: 1; }
+.gm-harf.n { top: 2px; left: 50%; translate: -50% 0; }
+.gm-harf.s { bottom: 2px; left: 50%; translate: -50% 0; }
+.gm-harf.e { right: 4px; top: 50%; translate: 0 -50%; }
+.gm-harf.w { left: 4px; top: 50%; translate: 0 -50%; }
+.gm-izler { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* the waves: over the whole sea, under the sign, the ship and the pad */
+.gm-dalgalar { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.gm-sol, .gm-pad { z-index: 1; }
+
+/* the wake: a soft white band of foam behind her */
+.gm-iz { position: absolute; transform-origin: 0 50%; border-radius: 999px;
+  background: radial-gradient(circle at 18% 22%, #fff 0 9%, transparent 10%) 0 0 / 34px 100%,
+    radial-gradient(circle at 60% 80%, #fff 0 8%, transparent 9%) 0 0 / 46px 100%,
+    linear-gradient(0deg, transparent, #ffffffee 16%, #ffffff70 38%, #ffffff40 50%, #ffffff70 62%, #ffffffee 84%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+
+/* the ship: a square box in the middle of her place, the picture inside it */
+.gm-gemi { --g: min(50cqh, 50cqw, 320px); position: absolute; z-index: 2; width: var(--g); height: var(--g); translate: -50% -50%; pointer-events: none;
+  transition: left .62s ease-in-out, top .62s ease-in-out; }
+.gm-salla { position: absolute; inset: 0; animation: gm-yuz 2.6s ease-in-out infinite; }
+@keyframes gm-yuz { 0%, 100% { transform: rotate(-1.5deg) translateY(0); } 50% { transform: rotate(1.5deg) translateY(-2%); } }
+.gm-salla img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 100%; max-height: 100%; width: auto; height: auto; opacity: 0;
+  filter: drop-shadow(0 6px 4px #0a3d5a70); transition: opacity .12s; }
+.gm-salla img[data-w="east"], .gm-salla img[data-w="west"] { max-width: 100%; }
+.gm-salla img.on { opacity: 1; }
+.gm-gemi.sevinc .gm-salla { animation: gm-sevinc .5s ease-in-out 5 alternate; }
+@keyframes gm-sevinc { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-8%) scale(1.06) rotate(4deg); } }
+
+/* a wave: its box placed and turned by gemi.js */
+.gm-dalga { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 -4px 6px #0a2d4a55); }
+.gm-dalga svg { display: block; overflow: visible; }
+.gm-d-govde { fill: url(#gm-dalga-r); stroke: #0d2f55; stroke-width: 4; stroke-linejoin: round; }
+.gm-d-golge { fill: #0d3866; opacity: .45; }
+.gm-d-kopuk { fill: #fff; stroke: #c3e6f5; stroke-width: 2; stroke-linejoin: round; }
+.gm-d-damla circle { fill: #fff; }
+
+/* Next Stage ▶ at the bottom of the sea, never over the ship */
+.rk-ileri.gm-ileri { position: absolute; left: 0; right: 0; bottom: 3%; z-index: 5; width: max-content; margin: 0 auto; }
+
+/* the pad: four ivory compass buttons with brass rims round a little compass */
+.gm-pad { --pad: clamp(160px, min(31vh, 62vw), 236px); position: relative; flex: none; width: var(--pad); height: var(--pad); }
+.gm-pusula { position: absolute; left: 33%; top: 33%; width: 34%; height: 34%; filter: drop-shadow(0 4px 4px #0a3d5a66); }
+.gm-pusula svg { width: 100%; height: 100%; display: block; }
+.gm-p-dis { fill: #b9803f; stroke: #5a3a18; stroke-width: 3; }
+.gm-p-ic { fill: #fffaf0; stroke: #8a5a2c; stroke-width: 1.5; }
+.gm-p-cizgi line { stroke: #8a5a2c; stroke-width: 1.6; stroke-linecap: round; }
+.gm-p-harf { font: 900 11px system-ui, sans-serif; fill: #5a3a18; text-anchor: middle; dominant-baseline: middle; }
+.gm-ibre { transition: transform .5s cubic-bezier(.3,.7,.4,1.3); }
+.gm-ibre-k { fill: #e03131; stroke: #7a1414; stroke-width: 1.2; stroke-linejoin: round; }
+.gm-ibre-m { fill: #1c7ed6; stroke: #0b3a6e; stroke-width: 1.2; stroke-linejoin: round; }
+.gm-p-orta { fill: #f2c14e; stroke: #5a3a18; stroke-width: 1.5; }
+.gm-tus { position: absolute; width: 34%; height: 34%; padding: 0; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font: inherit; color: #3d2a18; line-height: 1;
+  background: radial-gradient(circle at 40% 30%, #fffdf6, #f6ecd6 60%, #e6d3ad); box-shadow: inset 0 -4px 0 #cdb486, 0 0 0 4px #a8742f, 0 0 0 6px #5a3a18, 0 5px 0 6px #3d2a18;
+  transition: transform .08s; touch-action: manipulation; }
+.gm-tus b { font-size: calc(var(--pad) * .14); font-weight: 900; }
+.gm-tus small { font-size: calc(var(--pad) * .052); font-weight: 900; letter-spacing: .04em; color: #7a5528; }
+.gm-tus.north { left: 33%; top: 0; } .gm-tus.south { left: 33%; bottom: 0; }
+.gm-tus.west { left: 0; top: 33%; } .gm-tus.east { right: 0; top: 33%; }
+.gm-tus.north b { color: #c92a2a; }
+.gm-tus:active, .gm-tus.basildi { animation: gm-bas .2s ease-out; }
+@keyframes gm-bas { 50% { transform: translateY(4px) scale(.94); } }
+.gm-tus:focus-visible { outline: 4px solid #fff; outline-offset: 5px; }
+/* the right button glows after a second wrong one */
+.gm-tus.ipucu { animation: gm-ipucu 1s ease-in-out infinite; }
+@keyframes gm-ipucu { 50% { box-shadow: inset 0 -4px 0 #cdb486, 0 0 0 4px #a8742f, 0 0 0 6px #5a3a18, 0 0 0 12px #ffe066, 0 0 28px 14px #ffd43b; transform: scale(1.08); } }
+
+/* a wide room: the sea on the left, the pad on the right */
+.gm-alan.yatay { flex-direction: row; justify-content: center; align-items: stretch; padding-right: 18px; }
+.gm-alan.yatay .gm-sol { position: relative; flex: 1 1 auto; width: auto; }
+.gm-alan.yatay .gm-pad { --pad: clamp(160px, min(42vh, 30vw), 240px); align-self: center; margin-top: 30px; }
+
+/* the etap's round picture */
+.gm-rozet { position: absolute; inset: 4px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, #5fe0d6, #1f9fc0 75%); }
+.gm-rozet img, .en-daire .gm-rozet img { position: absolute; left: 50%; top: 7%; translate: -50% 0; width: auto; height: 86%; border-radius: 0; object-fit: contain; background: none; }
+.en-etap.locked .gm-rozet { filter: grayscale(1) opacity(.45); }
+@media (prefers-reduced-motion: reduce) { .gm-alan, .gm-salla { animation: none; } }

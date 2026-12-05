@@ -1,0 +1,217 @@
+/* Tarçın’ın Selam Yolu (app/english/kosu.js): the road on a canvas, the HUD and the board over it, the tray of answers under
+   it, and the screens (menu, pause, the reminder card, the end) over the road. The game fills the whole screen. */
+dialog.soru-game[open]:has(.ks) { display: block; width: 100vw; max-width: 100vw; height: var(--vvh, 100dvh); max-height: var(--vvh, 100dvh);
+  margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; overscroll-behavior: none; background: #2b3d85; }
+dialog.soru-game:has(.ks) .soru-close { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); float: none; z-index: 6; }
+.soru-game:has(.ks) .soru-stage { height: 100%; }
+.ks { height: 100%; display: flex; flex-direction: column; font-family: 'Baloo 2', Nunito, sans-serif; color: #173f40;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.ks-alan { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; touch-action: manipulation; cursor: pointer; }
+.ks-tuval { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ks-alan.ks-sars { animation: ks-sars .35s; }
+
+/* the HUD: hearts, the road of the day with Tarçın on it, bubbles, pause (the window's ✕ sits on its right) */
+.ks { --hud: 64px; }
+.ks-hud { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); right: 66px; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; pointer-events: none; }
+.ks-hud[hidden] { display: none; }
+.ks-kalpler { display: flex; gap: 1px; font-size: 22px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+.ks-kalpler i { font-style: normal; }
+.ks-kalpler i.bos { opacity: .8; }
+.ks-ilerleme { position: relative; flex: 1; min-width: 80px; max-width: 420px; height: 12px; margin: 0 14px; border-radius: 6px; background: rgba(255, 255, 255, .55);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15); }
+.ks-yol span { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 15px; line-height: 1; }
+.ks-ben { position: absolute; top: 50%; left: 0; transform: translate(-50%, -62%); font-size: 26px; line-height: 1; transition: left .2s linear;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+.ks-balonsay { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .85); font-weight: 800; font-size: 16px; white-space: nowrap; }
+.ks-mola { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #d5e6dc; background: #fff; box-shadow: 0 3px 0 #c3d9cd;
+  font-size: 18px; line-height: 1; color: #17594f; }
+.ks-mola:active { transform: translateY(2px); box-shadow: 0 1px 0 #c3d9cd; }
+
+/* the name of the part of the day, shown for a moment when it begins */
+.ks-evre { position: absolute; top: calc(var(--hud) + env(safe-area-inset-top)); left: 50%; z-index: 1; transform: translateX(-50%); padding: 4px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .9); font-weight: 800; font-size: 18px; white-space: nowrap; opacity: 0; pointer-events: none; }
+.ks-evre:empty { display: none; }
+.ks-evre.goster { animation: ks-evre 2.6s ease-out; }
+
+/* the board over the road: what happens, what is asked */
+.ks-pano { --px: -50%; position: absolute; top: calc(var(--hud) + env(safe-area-inset-top)); left: 50%; z-index: 2; transform: translateX(var(--px));
+  width: min(560px, calc(100% - 20px)); padding: 8px 14px 10px; border-radius: 18px; background: #fff8e8; text-align: center;
+  box-shadow: 0 6px 18px rgba(23, 63, 64, .22); }
+.ks-pano[hidden] { display: none; }
+.ks-pano.goster { animation: ks-pano-in .35s ease-out; }
+.ks-pano h2 { margin: 0; font-size: clamp(17px, 2.6vh, 21px); font-weight: 800; line-height: 1.2; color: #b3471e; }
+.ks-durum { margin: 0 0 2px; font-size: clamp(15px, 2.3vh, 18px); font-weight: 600; line-height: 1.25; color: #3d5554; }
+.ks-pano h2 + .ks-durum { margin: 2px 0 0; }
+.ks-tekrar-etiket { position: absolute; top: -10px; left: 12px; padding: 0 8px; border-radius: 999px; background: #ffb703; color: #5a3b00; font-size: 13px; font-weight: 800; }
+
+/* the first hint: how to jump */
+.ks-ipucu { position: absolute; left: 50%; top: calc(var(--hud) + env(safe-area-inset-top) + 40px); z-index: 1; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 24px); display: grid; gap: 2px; padding: 10px 20px; border-radius: 18px;
+  background: rgba(255, 255, 255, .92); font-size: 20px; font-weight: 800; text-align: center; pointer-events: none; animation: ks-nabiz 1.4s ease-in-out infinite; }
+.ks-ipucu small { font-size: 14px; font-weight: 600; color: #5d7471; }
+.ks-ipucu[hidden] { display: none; }
+
+/* the tray under the road: while running, the last word taken and ⤒; at a stop, the three answers */
+.ks-tepsi { position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: clamp(96px, 17vh, 140px); padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: linear-gradient(#fff4dc, #f7e2b8); border-top: 4px solid #d9a35f; touch-action: manipulation; }
+.ks-sonkelime { flex: 1; display: flex; align-items: center; gap: 12px; max-width: 520px; min-height: 64px; padding: 6px 10px; border-radius: 16px; background: rgba(255, 255, 255, .7); }
+.ks-sonkelime img { width: 84px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; }
+.ks-sonkelime span { display: grid; line-height: 1.15; }
+.ks-sonkelime b { font-size: clamp(19px, 2.8vh, 24px); font-weight: 800; color: #1f6fb2; }
+.ks-sonkelime small { font-size: 15px; font-weight: 600; color: #5d7471; }
+.ks-sonkelime .ks-sk-bos { font-size: 15px; font-weight: 700; color: #6b6150; }
+.ks-sonkelime.ks-pop { animation: ks-pop .35s ease-out; }
+.ks-zipla { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border: 0; border-radius: 50%; background: #ff8a3d; color: #fff;
+  box-shadow: 0 6px 0 #c85f1c; font: 800 34px/1 'Baloo 2', Nunito, sans-serif; touch-action: manipulation; }
+.ks-zipla small { margin-top: -10px; font-size: 13px; font-weight: 800; }
+.ks-zipla:active { transform: translateY(4px); box-shadow: 0 2px 0 #c85f1c; }
+.ks-menu-ipucu { margin: 0; font-size: 17px; font-weight: 700; color: #6b6150; }
+
+.ks-tepsi.soru { animation: ks-tepsi .3s ease-out; }
+.ks-secenekler { flex: 1; display: flex; gap: 10px; justify-content: center; max-width: 720px; }
+.ks-secenek { flex: 1 1 0; min-width: 0; max-width: 230px; min-height: 66px; padding: 8px 10px; border: 0; border-radius: 18px; background: var(--renk); color: #fff;
+  font: 800 clamp(17px, 2.7vh, 23px)/1.1 'Baloo 2', Nunito, sans-serif; text-shadow: 0 1px 1px rgba(0, 0, 0, .2); box-shadow: 0 5px 0 rgba(0, 0, 0, .2);
+  transition: opacity .2s, transform .1s; touch-action: manipulation; }
+.ks-secenek:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+.ks-secenek:focus-visible { outline: 4px solid #173f40; outline-offset: 3px; }
+.ks-secenek.tahta { background: linear-gradient(#e7b574, #c98d4b); color: #4a2b1b; text-shadow: none; box-shadow: 0 5px 0 #8a5a35, inset 0 0 0 3px var(--renk); }
+.ks-secenek.resimli { position: relative; padding: 5px; background: var(--renk); }
+.ks-secenek.resimli img { display: block; width: 100%; height: 100%; max-height: 92px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 13px; pointer-events: none; }
+.ks-secenek.resimli i { position: absolute; top: -6px; left: -6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--renk); border: 2px solid #fff; font-style: normal; font-size: 14px; }
+.ks-secenek.dogru { background: #2fb36b; box-shadow: 0 5px 0 #1f7d4a; color: #fff; animation: ks-pop .4s ease-out; }
+.ks-secenek.tahta.dogru { background: linear-gradient(#5fd08f, #2fb36b); }
+.ks-secenek.yanlis { background: #e5484d; color: #fff; animation: ks-salla .4s; }
+.ks-secenek.soluk { opacity: .35; }
+.ks-dinle { flex: none; width: 58px; height: 58px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 4px 0 #d9a35f; font-size: 26px; }
+
+/* the screens over the road */
+.ks-ekran { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: calc(var(--hud) + env(safe-area-inset-top)) 12px 12px; background: rgba(16, 30, 60, .38); overflow: auto; cursor: default; }
+.ks-ekran[hidden] { display: none; }
+.ks-ekran.menu { place-items: start center; background: none; pointer-events: none; }
+.ks-ekran.menu .ks-kart { pointer-events: auto; max-height: 100%; overflow-y: auto; }
+.ks-kart { width: min(560px, 100%); padding: 16px 18px 18px; border-radius: 24px; background: #fffcf4; text-align: center; box-shadow: 0 12px 30px rgba(10, 30, 50, .3); animation: ks-in .35s ease-out; }
+.ks-kart h2 { margin: 0 0 6px; font-size: clamp(22px, 3.4vh, 28px); font-weight: 800; line-height: 1.15; outline: none; }
+.ks-kart p { margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
+.ks-ust { margin: 0 0 2px !important; font-size: 14px !important; font-weight: 800; color: #5d7471; }
+.ks-giris { color: #3d5554; }
+.ks-not { font-size: 14px !important; color: #6b7d7b; }
+.ks-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.ks-btn { min-height: 50px; padding: 8px 18px; border: 2px solid #b2d5c4; border-radius: 16px; background: #fff; color: #176d60; box-shadow: 0 3px 0 #b2d5c4;
+  font: 800 18px/1.1 'Baloo 2', Nunito, sans-serif; }
+.ks-btn.ana { border-color: #176d60; background: #176d60; color: #fff; box-shadow: 0 4px 0 #0c5146; }
+.ks-btn:active { transform: translateY(2px); }
+
+.ks-menu { padding-top: 12px; background: rgba(255, 252, 244, .95); }
+.ks-dunyalar { display: flex; gap: 6px; margin: 2px -4px 10px; padding: 0 4px 2px; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+.ks-dunyalar::-webkit-scrollbar { display: none; }
+.ks-dunya { flex: none; padding: 3px 10px; border-radius: 999px; background: #efe8d8; font-size: 14px; font-weight: 700; color: #7b8a88; white-space: nowrap; }
+.ks-dunya.secili { background: #176d60; color: #fff; }
+.ks-bolumler { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ks-bolum { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 5px 10px; border: 2px solid #f0c46a; border-radius: 16px; background: #fff7df;
+  text-align: left; color: #173f40; box-shadow: 0 3px 0 #e2b04f; }
+.ks-bolum:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 #e2b04f; }
+.ks-bolum.bitti { border-color: #51cf66; background: #effbef; box-shadow: 0 3px 0 #3fae54; }
+.ks-bolum:disabled { opacity: .55; box-shadow: none; border-style: dashed; border-color: #d3cbb8; background: #f6f2e8; }
+.ks-b-simge { font-size: 26px; line-height: 1; }
+.ks-b-ad { display: grid; line-height: 1.1; }
+.ks-b-ad b { font-size: 16px; font-weight: 800; }
+.ks-b-ad small { font-size: 14px; font-weight: 700; color: #b5830f; }
+.ks-bolum.bitti .ks-b-ad small { color: #e0a10c; letter-spacing: 1px; }
+.ks-bolum:disabled .ks-b-ad small { color: #8a978f; }
+
+.ks-hatirlat img { display: block; width: min(320px, 100%); aspect-ratio: 3 / 2; margin: 6px auto 8px; border-radius: 16px; object-fit: cover; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+.ks-en { margin: 0 !important; font-size: clamp(26px, 4vh, 34px) !important; font-weight: 800; color: #1f6fb2; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ks-tr { font-size: 19px !important; font-weight: 700; color: #5d7471; }
+.ks-ses { width: 46px; height: 46px; border: 0; border-radius: 50%; background: #e6f2ff; font-size: 22px; }
+
+.ks-sonuc .ks-yildizlar { display: flex; justify-content: center; gap: 6px; margin: 4px 0 8px; font-size: 52px; line-height: 1; }
+.ks-yildizlar i { font-style: normal; color: #e3dccd; }
+.ks-yildizlar i.kazandi { color: #f6b81e; text-shadow: 0 3px 0 #c98c1a; animation: ks-yildiz .5s ease-out both; animation-delay: calc(var(--i) * .25s); }
+.ks-ozet { display: grid; gap: 4px; max-width: 320px; margin: 0 auto 6px; padding: 0; list-style: none; }
+.ks-ozet li { display: flex; justify-content: space-between; padding: 4px 12px; border-radius: 12px; background: #f3ecdc; font-size: 17px; }
+.ks-ozet b { font-weight: 800; }
+
+/* a phone held on its side: a lower tray, a smaller board */
+@media (max-height: 500px) {
+  .ks-tepsi { min-height: 82px; padding-top: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .ks-secenek { min-height: 56px; font-size: 18px; }
+  .ks-secenek.resimli img { max-height: 62px; }
+  .ks-zipla { width: 68px; height: 68px; font-size: 28px; }
+  .ks-sonkelime img { width: 66px; height: 44px; }
+  .ks { --hud: 56px; }
+  .ks-pano { padding: 5px 12px 6px; }
+  /* the menu: no tray, no introduction, the card scrolls */
+  .ks-tepsi.menu, .ks-giris { display: none; }
+  .ks-ekran.menu { padding-top: 8px; }
+  .ks-menu { max-height: 100%; overflow-y: auto; }
+}
+/* a wide, low screen: the board in the top left corner, the road free for the billboard */
+@media (max-height: 500px) and (min-aspect-ratio: 3 / 2) {
+  .ks-pano { --px: 0px; left: max(10px, env(safe-area-inset-left)); width: min(36%, 330px); }
+}
+/* a narrow screen: the road of the day on a line of its own under the hearts */
+@media (max-width: 600px) {
+  .ks { --hud: 96px; }
+  .ks-kalpler { margin-right: auto; }
+  .ks-ilerleme { order: 5; flex: 1 0 100%; max-width: none; margin: 4px 14px 0 12px; }
+  .ks-ekran.menu { padding-top: 12px; }
+}
+/* a narrow phone held upright: the answers a little smaller so three fit */
+@media (max-width: 420px) {
+  .ks-secenekler { gap: 7px; }
+  .ks-secenek { padding: 6px; font-size: 17px; border-radius: 15px; }
+  .ks-dinle { width: 48px; height: 48px; font-size: 22px; }
+  .ks-bolumler { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ks-bolum { min-height: 46px; padding: 4px 8px; }
+  .ks-b-simge { font-size: 22px; }
+  .ks-b-ad b { font-size: 14px; }
+  .ks-b-ad small { font-size: 12px; }
+  .ks-giris { font-size: 15px !important; }
+  .ks-kart { padding: 12px 12px 14px; }
+  .ks-ilerleme { margin: 0 6px; }
+}
+
+@keyframes ks-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@keyframes ks-pano-in { from { opacity: 0; transform: translate(var(--px), -8px); } to { opacity: 1; transform: translate(var(--px), 0); } }
+@keyframes ks-tepsi { from { transform: translateY(14px); opacity: .5; } }
+@keyframes ks-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+@keyframes ks-salla { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+@keyframes ks-sars { 20% { transform: translate(-5px, 2px); } 40% { transform: translate(5px, -2px); } 60% { transform: translate(-3px, 1px); } 80% { transform: translate(3px, 0); } }
+@keyframes ks-nabiz { 50% { transform: translateX(-50%) scale(1.04); } }
+@keyframes ks-evre { 0% { opacity: 0; transform: translate(-50%, -8px); } 12%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+@keyframes ks-yildiz { 0% { transform: scale(0) rotate(-40deg); } 70% { transform: scale(1.25) rotate(8deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ks-alan.ks-sars, .ks-ipucu, .ks-secenek.yanlis, .ks-yildizlar i.kazandi { animation: none !important; }
+}
+
+/* ⤓ duck, on the left of the tray */
+.ks-egil { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border: 0; border-radius: 50%; background: #3b9ce6; color: #fff;
+  box-shadow: 0 6px 0 #22679c; font: 800 30px/1 'Baloo 2', Nunito, sans-serif; touch-action: none; }
+.ks-egil small { margin-top: -10px; font-size: 13px; font-weight: 800; }
+.ks-egil:active { transform: translateY(4px); box-shadow: 0 2px 0 #22679c; }
+.ks-zipla { touch-action: none; }
+@media (max-height: 500px) { .ks-egil { width: 60px; height: 60px; font-size: 24px; } }
+@media (max-width: 420px) { .ks-tepsi.kos { gap: 8px; } .ks-sonkelime { gap: 8px; padding: 5px 7px; } .ks-sonkelime img { width: 60px; height: 40px; } .ks-sonkelime b { font-size: 18px; } }
+/* a swipe down on the road (or the tray) ducks: the browser must not take it for a scroll */
+.ks-tuval, .ks-tepsi.kos, .ks-tepsi.menu { touch-action: none; }
+
+.ks-bolumler .onerilen { grid-column: 1 / -1; justify-content: center; min-height: 60px; background: #176d60; border-color: #176d60; color: white; box-shadow: 0 3px 0 #104d44; }
+.ks-bolum.onerilen small { color: #fff4c5; }
+.ks-diger { margin: 12px 0; }
+.ks-diger summary { width: fit-content; margin: 0 auto; padding: 8px; cursor: pointer; font-weight: 700; color: #176d60; }
+.ks-dinle-baslik { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.ks-dinle-baslik .ks-dinle { width: 44px; height: 44px; font-size: 21px; }
+.ks-onay { margin-top: 6px; min-height: 44px; padding: 5px 20px; border: 0; border-radius: 12px; background: #176d60; color: white; font: inherit; font-weight: 800; }
+.ks-secenek.resimli { display: grid; align-content: center; justify-items: center; gap: 3px; }
+.ks-secenek.resimli img { height: auto; max-height: min(16vh, 136px); object-fit: contain; }
+.ks-secenek.resimli i { position: static; width: 22px; height: 22px; background: #fff9ed; border: 0; color: #314450; text-shadow: none; }
+@media (orientation: portrait) and (max-width: 600px) {
+  .ks-tepsi.dinle { min-height: clamp(125px, 20vh, 180px); padding-inline: 6px; }
+  .ks-tepsi.dinle .ks-secenekler { gap: 6px; }
+  .ks-secenek.resimli { padding: 3px; }
+  .ks-tepsi.kos { min-height: 102px; }
+}
+@media (max-height: 500px) { .ks-secenek.resimli img { max-height: 54px; } }

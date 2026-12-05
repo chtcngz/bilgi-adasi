@@ -1,0 +1,107 @@
+/* Köstebek (app/english/kostebek.js): Köstebeğin Bahçesi and Karanlık Tünel. The window and ⏭ Atla (Köstebeğin Bahçesi only), Start / Next Stage are
+   renkler.css's (.rk, .rk-atla, .rk-ileri). The room is the underground: the map (a square, as big as the room lets it be),
+   the word over it (Köstebeğin Bahçesi) and the wooden pad under it; on a wide room the pad goes to the right. */
+.kb-alan { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.6vh, 14px);
+  padding: clamp(8px, 1.6vh, 14px) 10px clamp(8px, 1.8vh, 16px); border-radius: 22px; overflow: clip; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 0, #8a5a34, transparent 70%),
+    radial-gradient(circle at 12% 78%, #5e3b1f 0 6%, transparent 7%), radial-gradient(circle at 88% 64%, #5e3b1f 0 4%, transparent 5%),
+    radial-gradient(circle at 70% 92%, #6b4526 0 5%, transparent 6%), linear-gradient(#7a4f2c, #5a3820);
+  box-shadow: inset 0 0 0 3px #ffffff40, inset 0 0 40px #0005; }
+/* ⏭ Atla at the bottom left, beside the pad (the top is the sign's) */
+.kb .rk-atla { z-index: 8; top: auto; right: auto; bottom: 10px; left: 10px; }
+.kb-sol { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4vh, 12px); }
+
+/* the word said (Köstebeğin Bahçesi): 🔊 and the word, big, on a wooden sign */
+.kb-komut { flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 18px 6px 8px; border-radius: 18px;
+  background: linear-gradient(#e2b47c, #c88f55); box-shadow: 0 0 0 3px #4a3525, 0 5px 0 #4a3525, 0 8px 14px #0005; min-height: 52px; min-width: 150px; }
+.kb-komut.gizli { visibility: hidden; }
+.kb-komut.yeni { animation: kb-yeni .45s cubic-bezier(.3,.7,.4,1.4); }
+.kb-komut.dogru { background: linear-gradient(#b2f2bb, #69db7c); }
+@keyframes kb-yeni { from { transform: scale(.6); } }
+/* Karanlık Tünel: 🔊 Tekrar dinle, the same sign as a button */
+.kb-tekrar { border: 0; cursor: pointer; font: inherit; padding-right: 22px; }
+.kb-tekrar .kb-kelime { min-width: 3.4em; }
+.kb-tekrar .kb-hoparlor { display: grid; place-items: center; }
+.kb-tekrar:active { transform: translateY(3px); box-shadow: 0 0 0 3px #4a3525, 0 2px 0 #4a3525, 0 4px 8px #0005; }
+.kb-hoparlor { width: 42px; display: grid; place-items: center; height: 42px; flex: none; border: 0; border-radius: 50%; cursor: pointer; font-size: 21px; line-height: 1;
+  background: radial-gradient(circle at 40% 35%, #f6d6a6, #c98a4e); box-shadow: inset 0 -3px 0 #8a5a2c, 0 0 0 2px #4a3525; }
+.kb-hoparlor:active { transform: scale(.92); }
+.kb-kelime { flex: 1; text-align: center; font-size: clamp(28px, min(8vw, 5vh), 40px); font-weight: 900; color: #3a2414; cursor: pointer;
+  letter-spacing: .02em; text-shadow: 0 2px 0 #fff6; }
+
+/* the map: a square as big as its place (container units), the soil drawn in the SVG */
+.kb-yer { flex: 1 1 auto; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; }
+.kb-harita { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; }
+.kb-zemin, .kb-karanlik { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.kb-cerceve { fill: #3b2414; stroke: #2a180c; stroke-width: 6; }
+.kb-t { fill: #c08a55; stroke: #8a5a30; stroke-width: 2.5; }
+.kb-t-ust { fill: #d7a46c; opacity: .7; }
+.kb-kirinti { fill: #8f5f34; opacity: .75; }
+.kb-tz { fill: #6e4a2c; stroke: #4e321c; stroke-width: 2.5; }
+.kb-tas-golge { fill: #2e1d10; opacity: .45; }
+.kb-tas-g { fill: #5f6670; stroke: #2b2f35; stroke-width: 4; stroke-linejoin: round; }
+.kb-tas-ust { fill: none; stroke: #8a929c; stroke-width: 6; stroke-linecap: round; }
+.kb-tas-catlak { fill: none; stroke: #3c4148; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.kb-tas-nokta { fill: #464c54; }
+.kb-tunel polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.kb-tunel-dis { stroke: #4e301a; stroke-width: 62; }
+.kb-tunel-ic { stroke: #6e4425; stroke-width: 46; }
+.kb-kemer { fill: #8a8f96; stroke: #3c4148; stroke-width: 4; stroke-linejoin: round; }
+.kb-kemer-tas { fill: none; stroke: #3c4148; stroke-width: 3; stroke-linecap: round; }
+.kb-kapi-tahta { fill: #a86b3a; stroke: #4a2c14; stroke-width: 4; stroke-linejoin: round; }
+.kb-kapi-cizgi { fill: none; stroke: #6e4320; stroke-width: 3; }
+.kb-kapi-tokmak { fill: #ffd43b; stroke: #8a5a00; stroke-width: 1.5; }
+.kb-kapi-isik { fill: #ffe9a8; stroke: #8a6a20; stroke-width: 2; filter: drop-shadow(0 0 6px #ffd43b); }
+
+/* the mole: inside his cell, a little smaller than it; he walks between cells */
+.kb-kostebek { position: absolute; z-index: 3; width: calc(100% / 7); height: calc(100% / 7); pointer-events: none;
+  transition: left .34s ease-in-out, top .34s ease-in-out; }
+.kb-kostebek img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-height: 84%; max-width: 92%; width: auto; height: auto; opacity: 0; filter: drop-shadow(0 3px 2px #0006); }
+.kb-kostebek img.on { opacity: 1; }
+.kb-kostebek.sevinc img.on { animation: kb-zipla .55s ease-in-out 4 alternate; }
+@keyframes kb-zipla { from { transform: translateY(0); } to { transform: translateY(-28%) scale(1.06); } }
+
+/* Karanlık Tünel: the dark over the map, a hole for every cell the mole has been in; the lamp's warm light on his cell */
+.kb-karanlik { z-index: 2; pointer-events: none; transition: opacity 1.4s ease; }
+.kb-ortu { fill: #0a0603; }
+.kb-fener { mix-blend-mode: screen; transition: cx .34s ease-in-out, cy .34s ease-in-out; }
+.kb-karanlik.kalkti { opacity: 0; }
+
+/* Start ▶ / Next Stage ▶ in the middle of the map */
+.rk-ileri.kb-ileri { position: absolute; left: 0; right: 0; top: 50%; z-index: 5; width: max-content; margin: -26px auto 0; }
+/* (Köstebeğin Bahçesi: at the bottom of the map, the child may go on playing) */
+.kb-1 .rk-ileri.kb-ileri { top: auto; bottom: 3%; margin-top: 0; }
+
+/* the pad: a wooden cross in a ring of pebbles, four round buttons */
+.kb-pad { --pad: clamp(150px, min(30vh, 58vw), 220px); position: relative; flex: none; width: var(--pad); height: var(--pad); }
+.kb-pad-zemin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 6px #0006); }
+.kb-pad-cukur { fill: #4a2e18; stroke: #2e1c0e; stroke-width: 3; }
+.kb-cakil { stroke: #3a2a1e; stroke-width: 2; }
+.kb-cakil.k0 { fill: #d9c3a0; } .kb-cakil.k1 { fill: #9aa1a6; } .kb-cakil.k2 { fill: #c9a77a; }
+.kb-pad-tahta { fill: #c27c42; stroke: #4a2c14; stroke-width: 4; stroke-linejoin: round; }
+.kb-pad-damar { fill: none; stroke: #9c5f2c; stroke-width: 2.5; stroke-linecap: round; opacity: .8; }
+.kb-tus { position: absolute; width: 34%; height: 34%; padding: 0; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 40% 32%, #fbe6c4, #e2b47c 60%, #c48a50); box-shadow: inset 0 -5px 0 #9a6232, 0 0 0 3px #4a2c14, 0 5px 0 #3a210e;
+  transition: transform .08s; touch-action: manipulation; }
+.kb-tus svg { width: 62%; height: 62%; display: block; margin: auto; }
+.kb-ok { fill: #fff8ec; stroke: #6e4320; stroke-width: 5; stroke-linejoin: round; }
+.kb-tus.up { left: 33%; top: 1%; } .kb-tus.down { left: 33%; bottom: 1%; }
+.kb-tus.left { left: 1%; top: 33%; } .kb-tus.right { right: 1%; top: 33%; }
+.kb-tus:active, .kb-tus.basildi { animation: kb-bas .2s ease-out; }
+@keyframes kb-bas { 50% { transform: translateY(4px) scale(.94); box-shadow: inset 0 -2px 0 #9a6232, 0 0 0 3px #4a2c14, 0 1px 0 #3a210e; } }
+.kb-tus:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+/* the right button glows (a word's first time, and after a wrong button) */
+.kb-tus.ipucu { animation: kb-ipucu 1s ease-in-out infinite; }
+@keyframes kb-ipucu { 50% { box-shadow: inset 0 -5px 0 #9a6232, 0 0 0 3px #4a2c14, 0 5px 0 #3a210e, 0 0 0 9px #ffe066, 0 0 26px 12px #ffd43b; transform: scale(1.08); } }
+
+/* a wide room: the map on the left, the pad on the right */
+.kb-alan.yatay { flex-direction: row; justify-content: center; align-items: stretch; padding-right: 14px; }
+.kb-alan.yatay .kb-sol { flex: 1 1 auto; }
+.kb-alan.yatay .kb-pad { --pad: clamp(150px, min(40vh, 30vw), 230px); align-self: center; margin-top: 30px; }
+.kb-alan.yatay .kb-sol { width: auto; }
+
+/* the etap's round picture */
+.kb-rozet { position: absolute; inset: 4px; border-radius: 50%; overflow: hidden; display: grid; place-items: end center;
+  background: radial-gradient(circle at 50% 70%, #d7a46c, #a26d3f 70%); }
+.kb-rozet img, .en-daire .kb-rozet img { position: absolute; left: 50%; bottom: 4%; translate: -50% 0; width: auto; height: 82%; border-radius: 0; object-fit: contain; background: none; }
+.en-etap.locked .kb-rozet { filter: grayscale(1) opacity(.45); }

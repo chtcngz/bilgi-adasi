@@ -1,0 +1,145 @@
+/* Final Treni (app/english/final-tren.js): the station in four parts of the day, the conductor holding up the board, the
+   train on the sand, the word buttons (or the time's greeting) under the scene. It fills the game window. */
+dialog.soru-game[open]:has(.ft) { display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; height: min(calc(var(--vvh, 100dvh) - 32px), 900px); }
+@media (max-width: 650px), (max-height: 500px) { dialog.soru-game[open]:has(.ft) { height: var(--vvh, 100dvh); } }
+dialog.soru-game:has(.ft) .soru-close { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; float: none; z-index: 5; }
+.soru-game:has(.ft) .soru-stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ft { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-bottom: clamp(8px, 2vh, 16px);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ft-ust { padding-right: 52px; }
+.ft-ust h2 { margin: 0; font-size: clamp(18px, 5vw, 22px); }
+.ft-ilerleme { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.ft-ilerleme i { width: 12px; height: 8px; border-radius: 4px; background: #e3dccd; transition: background .3s; }
+.ft-ilerleme i.simdi { background: #ffb703; }
+.ft-ilerleme i.dogru { background: #51cf66; }
+.ft-ilerleme i.oldu { background: #ffa94d; }
+
+/* the scene: the sky of the part of the day (one picture per part, faded into each other), the conductor, the board, the track */
+/* The beach fills the window under the title: the picture of the part of the day covers it from its top (the owner's picture,
+   made longer with its own sand, assets/images/english/final/), the scene (conductor, board, train) on its beach, the word buttons
+   (or the time's greeting) on the sand under it. */
+.ft-sahil { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px;
+  background: #87694d; box-shadow: 0 6px 18px rgba(23, 63, 64, .16); }
+.ft-sahne { position: relative; z-index: 1; flex: 0 0 auto; width: 100%; height: 60%; }
+.ft-gok { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+.ft-gok.on { opacity: 1; }
+.ft-gorevli { position: absolute; left: 0; bottom: 60px; z-index: 5; height: 150px; width: auto; pointer-events: none; filter: drop-shadow(0 4px 4px #0003); will-change: transform; }
+/* the board on the conductor's hand: a white card in a wooden frame */
+.ft-pano { position: absolute; z-index: 6; will-change: transform; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px;
+  border: 5px solid #b07a43; border-radius: 14px; background: #fffdf7; box-shadow: 0 8px 18px #0003, inset 0 0 0 2px #e8d3b5; transform-origin: 0 100%; }
+.ft-resim { position: relative; width: 240px; max-width: 100%; }
+.ft-resim img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.ft-soru-isareti { position: absolute; translate: -50% -50%; font: 900 clamp(22px, 6vw, 34px)/1 Nunito, sans-serif; color: #ff8a5c; text-shadow: 0 0 6px #fff, 0 0 2px #fff;
+  animation: ft-bekle 1.6s ease-in-out infinite; }
+/* a dialogue: only the asker's round avatar on the conductor's hand; sound waves spread round it while it speaks */
+.ft-pano.avatar { padding: 0; border: 0; background: none; box-shadow: none; }
+.ft-avatar { position: relative; width: clamp(76px, 22vw, 108px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+/* the face: a thin clean white frame with a soft, diffuse shadow under it */
+.ft-avatar-yuz { position: relative; z-index: 1; display: block; width: 100%; height: 100%; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%;
+  background: #e7f5ff; box-shadow: 0 6px 18px rgba(15, 23, 42, .22), 0 2px 5px rgba(15, 23, 42, .12); overflow: hidden; }
+.ft-avatar-yuz img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the badge on its top edge: frosted white glass with a soft shadow, a thin slate "?" or speaker */
+.ft-avatar-rozet { position: absolute; z-index: 2; left: 50%; top: 0; translate: -50% -50%; display: grid; place-items: center; width: clamp(24px, 7vw, 30px); aspect-ratio: 1;
+  box-sizing: border-box; border-radius: 50%; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #334155; box-shadow: 0 3px 10px rgba(15, 23, 42, .18), 0 1px 2px rgba(15, 23, 42, .1); font: 600 clamp(14px, 4vw, 17px)/1 Nunito, sans-serif; }
+/* sound waves behind the face (spans the game adds while it speaks): thin translucent white rings with a soft glow, melting away
+   as they spread; above the cherries. A very soft shadow keeps them seen on the light day sky (a little stronger there) */
+.ft-pano.avatar .ft-avatar { z-index: 2; }
+.ft-dalga { position: absolute; z-index: 0; inset: -2px; box-sizing: border-box; border: 1.5px solid rgba(255, 255, 255, .85); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 10px rgba(255, 255, 255, .7), inset 0 0 8px rgba(255, 255, 255, .45); filter: drop-shadow(0 1px 4px rgba(15, 23, 42, .18)); }
+.ft[data-vakit="sabah"] .ft-dalga, .ft[data-vakit="ogleden"] .ft-dalga { border-color: rgba(255, 255, 255, .95);
+  box-shadow: 0 0 12px rgba(255, 255, 255, .85), inset 0 0 8px rgba(255, 255, 255, .5); filter: drop-shadow(0 1px 5px rgba(15, 23, 42, .3)); }
+/* a dialogue with a thing's colour: the asker and the card of the thing beside it; --av is the avatar's size, set by the game
+   to fit right of the conductor's palm */
+.ft-pano.ikili { --av: clamp(64px, 19vw, 96px); flex-direction: row; align-items: center; gap: calc(var(--av) * .16); padding: calc(var(--av) * .2) 0 0; }
+.ft-pano.ikili .ft-avatar { flex: none; width: var(--av); }
+.ft-pano.ikili .ft-avatar-rozet { width: max(22px, calc(var(--av) * .3)); font-size: max(13px, calc(var(--av) * .18)); }
+.ft-kart { flex: none; width: calc(var(--av) * .86); box-sizing: border-box; padding: calc(var(--av) * .07); border: 3px solid #fff; border-radius: calc(var(--av) * .2);
+  background: #fffdf7; box-shadow: 0 6px 16px rgba(15, 23, 42, .2); transition: transform .4s cubic-bezier(.3, 1.5, .5, 1), box-shadow .4s ease; }
+.ft-kart .ft-kiraz { width: 100%; }
+.ft-pano.soruyor .ft-kart { transform: translateY(-4px) scale(1.1); box-shadow: 0 10px 24px rgba(15, 23, 42, .28); }
+/* A dialogue's answer box under the scene, as the answerer's row of Konuşan Balonlar: a white card, the answerer's round avatar
+   and name on the left, the word buttons beside it; the sentence the child builds is its answer. Green once it is built. */
+.ft-cevap-kutu { box-sizing: border-box; width: min(100%, 640px); display: flex; align-items: center; gap: clamp(10px, 2.4vw, 16px);
+  padding: 10px clamp(10px, 2.6vw, 16px); border: 2px solid transparent; border-radius: 20px; background: #fff; box-shadow: 0 6px 18px rgba(23, 63, 64, .16);
+  transition: background .3s, border-color .3s; }
+.ft-cevap-kutu.tamam { border-color: #9bd8b0; background: #f1fbf4; box-shadow: 0 3px 0 #9bd8b0, 0 6px 18px rgba(23, 63, 64, .12); }
+.ft-cevaplayan { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; width: clamp(54px, 14vw, 68px); }
+.ft-cevaplayan .ft-avatar-yuz { width: 100%; height: auto; aspect-ratio: 1; background: #ffe7a8; box-shadow: 0 2px 6px rgba(15, 23, 42, .2); }
+.ft-kim { font: 800 13px/1 Nunito, sans-serif; color: #7b8a88; white-space: nowrap; }
+/* the hint: a thought bubble over the answerer's head (white, soft shadow, two little bubbles down towards it) */
+.ft-dusunce { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; width: 86%; aspect-ratio: 1.2; margin-bottom: 8px;
+  border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(15, 23, 42, .2); }
+.ft-dusunce::before, .ft-dusunce::after { content: ''; position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .16); }
+.ft-dusunce::before { width: 18%; aspect-ratio: 1; left: 34%; bottom: -14%; }
+.ft-dusunce::after { width: 10%; aspect-ratio: 1; left: 44%; bottom: -30%; }
+.ft-dusunce .ft-kiraz { width: 66%; }
+/* the word buttons in the box: a little smaller than on the sand, never too small to tap */
+.ft-cevap-kutu .ft-kelimeler { flex: 1 1 auto; min-width: 0; gap: 8px; }
+.ft-cevap-kutu .og-chip { min-height: 46px; padding: 9px 14px; font-size: 18px; }
+@media (max-width: 520px) { .ft-cevap-kutu .ft-kelimeler { gap: 7px; } .ft-cevap-kutu .og-chip { min-height: 44px; padding: 8px 12px; font-size: 17px; } }
+.ft-kelimeler.bekle { visibility: hidden; }
+/* a tap: a little springy bounce */
+.ft-avatar.yaylan { animation: ft-yaylan .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ft-yaylan { 0% { transform: scale(1); } 30% { transform: scale(.88); } 65% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes ft-bekle { 50% { transform: scale(1.08); } }
+.ft-pano.gizli { display: none; }
+/* a colour (Ada 2's trains): a cluster of cherries of that colour on the board, or beside the asker's avatar */
+.ft-kiraz { display: block; width: clamp(84px, 24vw, 120px); aspect-ratio: 120 / 136; }
+.ft-kiraz svg { display: block; width: 100%; height: 100%; }
+.ft-pano.renk { padding: 10px 18px; }
+/* selam: the conductor says the time's greeting in a speech bubble */
+.ft-pano.selam { padding: 10px 18px; border: 3px solid #4a3525; border-radius: 22px; background: #fff; box-shadow: 0 6px 14px #0003; }
+.ft-pano.selam::after { content: ''; position: absolute; left: -12px; bottom: 10px; border: 9px solid transparent; border-right: 12px solid #4a3525; border-left: 0; }
+.ft-balon { font: 900 clamp(20px, 5.5vw, 28px)/1.1 Nunito, sans-serif; color: #4a3525; white-space: nowrap; }
+.ft-pano.son { flex-direction: row; padding: 10px 16px; }
+.ft-son-simge { font-size: 46px; }
+/* the track on the sand at the foot of the scene: a dark wooden bed of sleepers, two steel rails on it */
+.ft-ray { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 104px; min-height: 0; border-radius: 0; background: none; overflow: hidden; }
+.ft-ray::before { display: none; }
+.ft-ray::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-top: 2px solid #4a3525;
+  background: repeating-linear-gradient(90deg, #8a5b37 0 13px, #4a3525 13px 15px, #5e3f28 15px 24px); box-shadow: 0 -3px 6px #3b2a1e33; }
+.ft-ray .og-rails { bottom: 12px; z-index: 1; height: 6px; background: linear-gradient(#cfc6bc 0 3px, #4a3525 3px 6px); }
+
+/* the train in soft colours like the owner's pictures, every part outlined in the conductor's dark brown, with a soft shadow */
+.ft .og-train { bottom: 18px; filter: drop-shadow(0 5px 3px #3b2a1e59); }
+.ft .og-loco :is(.og-boiler, .og-band, .og-cab, .og-roof, .og-window, .og-chimney, .og-dome, .og-lamp, .og-catcher, .og-base) { stroke: #4a3525; stroke-width: 2.4; stroke-linejoin: round; }
+.ft .og-loco .og-boiler { fill: #7f9cc6; } .ft .og-loco .og-band { fill: #f4e3bf; } .ft .og-loco .og-cab { fill: #e9928a; } .ft .og-loco .og-roof { fill: #8b5e45; }
+.ft .og-loco .og-window { fill: #fdf3df; } .ft .og-loco .og-chimney { fill: #5f5268; } .ft .og-loco .og-dome { fill: #f1c97c; }
+.ft .og-loco .og-lamp { fill: #fff6d8; } .ft .og-loco .og-catcher { fill: #b3a79c; } .ft .og-loco .og-base { fill: #5b4636; }
+.ft .og-loco .og-rod { stroke: #4a3525; }
+.ft .og-wheel .og-tyre { fill: #5b4636; stroke: #4a3525; stroke-width: 1.6; } .ft .og-wheel .og-spoke { stroke: #eadfcf; } .ft .og-wheel .og-hub { fill: #f1c97c; stroke: #4a3525; stroke-width: 1; }
+.ft .og-wagon { border: 3px solid #4a3525; background: #fdf6e8; box-shadow: inset 0 -6px 0 #4a352514; }
+.ft .og-wagon.full .og-word { color: #4a3525; }
+/* the child's turn: the first empty wagon glows gold-orange, softly pulsing; it moves on as the wagons fill */
+.ft .og-wagon.aktif { border-color: #f59e0b; animation: ft-vagon 1.5s ease-in-out infinite; }
+@keyframes ft-vagon {
+  0%, 100% { box-shadow: inset 0 -6px 0 #4a352514, 0 0 0 0 #f59e0b00, 0 0 6px #f59e0b55; }
+  50% { box-shadow: inset 0 -6px 0 #4a352514, 0 0 0 3px #f59e0b66, 0 0 16px #f59e0bb0; } }
+.ft .og-coupler { background: #4a3525; }
+.ft .og-puff { background: #fffaf2; }
+
+/* under the scene: the word buttons, or the greeting of the part of the day */
+.ft-alt { flex: 1 0 auto; display: grid; gap: 10px; justify-items: center; align-content: center; min-height: 120px; padding: 12px 10px 14px; position: relative; z-index: 1; }
+.ft-kelimeler { min-height: 52px; }
+.ft-uyari { margin: 0; padding: 6px 14px; border-radius: 14px; background: #fff4e0; border: 2px solid #ffd8a8; text-align: center;
+  font: 800 clamp(15px, 4vw, 18px)/1.3 'Baloo 2', Nunito, sans-serif; color: #8a4b0f; }
+.ft-secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 440px); }
+.ft-secenek { min-height: 50px; padding: 8px 10px; border: 2px solid #b9d6ea; border-radius: 14px; background: #f6fbff; box-shadow: 0 3px #b9d6ea;
+  font: 900 clamp(16px, 4.4vw, 19px)/1.1 Nunito, sans-serif; color: #1d4f72; }
+.ft-secenek.secili { border-color: #ffb703; background: #fff3bf; box-shadow: 0 3px #f59f00; }
+.ft-secenek.dogru { border-color: #2f9e44; background: #d3f9d8; box-shadow: 0 3px #2f9e44; color: #2b8a3e; }
+.ft-secenek.yanlis { border-color: #fa5252; background: #ffe3e3; box-shadow: 0 3px #fa5252; color: #c92a2a; }
+.ft-devam { min-width: min(100%, 240px); min-height: 50px; padding: 8px 22px; border: 0; border-radius: 16px; background: #2f9b7f; color: #fff;
+  font: 900 19px/1 Nunito, sans-serif; box-shadow: 0 4px 0 #1f6f5a; }
+.ft-devam:disabled { background: #b8c9c4; box-shadow: 0 4px 0 #94a8a2; }
+.ft-sonuc { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 12px 20px; border-radius: 18px; background: #fffdf7eb; box-shadow: 0 4px 12px #0003; }
+.ft-sonuc strong { font-size: 20px; color: #173f40; }
+.ft-yildiz { font-size: 30px; letter-spacing: 4px; }
+.ft-yildiz i { font-style: normal; filter: grayscale(1); opacity: .35; }
+.ft-sonuc small { font-size: 15px; color: #506c66; }
+
+/* a short screen: the conductor and his board a little smaller */
+@media (max-height: 640px) { .ft-ilerleme { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ft-soru-isareti { animation: none; } .ft-gok { transition-duration: .3s; } }

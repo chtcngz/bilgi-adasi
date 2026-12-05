@@ -1,0 +1,109 @@
+/* Sayılar (app/english/sayilar.js): the river of the frog game. The piano is Alfabe's (alfabe.css). It fills the game window. */
+dialog.soru-game[open]:has(.sy) { display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; height: min(calc(var(--vvh, 100dvh) - 32px), 900px); }
+@media (max-width: 650px), (max-height: 500px) { dialog.soru-game[open]:has(.sy) { height: var(--vvh, 100dvh); } }
+dialog.soru-game:has(.sy) .soru-close { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; float: none; z-index: 3; }
+.soru-game:has(.sy) .soru-stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.sy { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding-bottom: clamp(8px, 2vh, 18px);
+  user-select: none; -webkit-user-select: none; }
+
+/* the river: the flag island on top, the water (its picture repeated down), the flower island at the bottom */
+.sy-nehir { position: relative; flex: 1 1 auto; min-height: 360px; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px;
+  background: #2f8fe0; box-shadow: inset 0 0 0 3px #ffffff80; }
+.sy-ust, .sy-alt { flex: none; width: 100%; background-size: cover; background-repeat: no-repeat; }
+.sy-ust { aspect-ratio: 650 / 300; max-height: 25%; background-position: center bottom; }
+.sy-alt { aspect-ratio: 650 / 247; max-height: 20%; background-position: center top; }
+.sy-su { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column-reverse; padding: 2px 0; background-size: 100% auto; background-repeat: repeat-y; }
+.sy-sira { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: space-evenly; translate: var(--kay) 0; }
+
+/* a lily pad with its number */
+.sy-yaprak { position: relative; height: 94%; max-width: 30%; aspect-ratio: 360 / 263; padding: 0; border: 0; background: none;
+  container-type: inline-size; touch-action: manipulation; transition: opacity .2s, filter .2s; }
+.sy-yaprak img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 0 #1c5f9a55); }
+.sy-yaprak b { position: absolute; inset: 0 0 8% 0; display: grid; place-items: center; font-size: 46cqw; font-weight: 950; line-height: 1;
+  color: var(--c); -webkit-text-stroke: 6px #fff; paint-order: stroke fill; text-shadow: 0 3px 0 #00000030; letter-spacing: -1px; }
+.sy-yaprak:disabled { cursor: default; }
+.sy-sira:not(.simdi):not(.gecti) .sy-yaprak { opacity: .6; filter: saturate(.6); }
+.sy-sira.simdi .sy-yaprak img { filter: drop-shadow(0 0 5px #fff9c4) drop-shadow(0 3px 0 #1c5f9a55); }
+.sy-sira.simdi .sy-yaprak:hover img { filter: drop-shadow(0 0 9px #fff59d) drop-shadow(0 3px 0 #1c5f9a55); }
+.sy-yaprak.soluk { opacity: .35; }
+.sy-yaprak.yanlis { animation: sy-salla .45s ease-in-out; }
+.sy-yaprak.yanlis b { color: #e03131; }
+@keyframes sy-salla { 20% { translate: -7px 0; rotate: -4deg; } 40% { translate: 7px 0; rotate: 4deg; } 60% { translate: -5px 0; } 80% { translate: 5px 0; } }
+
+/* the frog sits on the river, above the pads */
+.sy-kurbaga { position: absolute; left: 0; top: 0; z-index: 3; width: clamp(54px, 16%, 84px); pointer-events: none; filter: drop-shadow(0 4px 2px #00000035); }
+.sy-dinle { z-index: 4; }
+
+/* 🐸 step 1, the frog choir: five frogs on lily pads on the water, three on top and two under them */
+.sy-gol { position: relative; flex: 1 1 auto; min-height: 300px; display: flex; align-items: center; border-radius: 22px; overflow: hidden;
+  background-color: #2f8fe0; background-size: 100% auto; background-repeat: repeat-y; box-shadow: inset 0 0 0 3px #ffffff80; }
+.sy-koro { position: relative; width: 100%; display: grid; grid-template-columns: repeat(6, 1fr); row-gap: clamp(30px, 7vh, 70px); padding: 44px 6px 12px; }
+.sy-uye { grid-column: span 2; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; touch-action: manipulation; }
+.sy-uye:nth-child(4) { grid-column: 2 / span 2; }
+.sy-uye:nth-child(5) { grid-column: 4 / span 2; }
+.sy-sahne { position: relative; display: block; width: min(100%, 130px); aspect-ratio: 360 / 300; }
+.sy-yaprak-resim { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; filter: drop-shadow(0 4px 0 #1c5f9a55); transform-origin: 50% 60%; }
+.sy-zipla { position: absolute; left: 20%; bottom: 26%; width: 60%; transform-origin: 50% 100%; }
+.sy-kurbaga-k { display: block; width: 100%; filter: drop-shadow(0 4px 2px #00000035); }
+.sy-tik { position: absolute; right: 0; top: 4%; width: 26px; height: 26px; border-radius: 50%; display: none; place-items: center;
+  background: #2b8a3e; color: #fff; font-size: 15px; font-weight: 900; font-style: normal; box-shadow: 0 2px 0 #1b5e2a; }
+.sy-uye.calindi .sy-tik { display: grid; }
+.sy-rakam { margin-top: 4px; font-size: clamp(32px, 9vw, 46px); font-weight: 950; line-height: 1; color: var(--c);
+  -webkit-text-stroke: 6px #fff; paint-order: stroke fill; text-shadow: 0 3px 0 #00000030; }
+.sy-kelime { margin-top: 3px; padding: 1px 9px; border-radius: 10px; background: #ffffffe0; color: color-mix(in srgb, var(--c) 65%, #000);
+  font-size: 15px; font-weight: 900; }
+/* the speech bubble over the frog: the number's word */
+.sy-konus { position: absolute; left: 50%; bottom: 102%; z-index: 2; translate: -50% 0; padding: 4px 11px; border-radius: 14px; background: #fff;
+  color: color-mix(in srgb, var(--c) 70%, #000); font-size: 17px; font-weight: 950; white-space: nowrap; box-shadow: 0 3px 0 #00000025;
+  opacity: 0; scale: .5; transform-origin: 50% 120%; transition: opacity .18s, scale .18s; pointer-events: none; }
+.sy-konus::after { content: ''; position: absolute; left: 50%; top: 100%; translate: -50% -1px; border: 7px solid transparent; border-top-color: #fff; }
+.sy-konus.acik { opacity: 1; scale: 1; }
+
+/* 🫧 the final, Kabarcık Yakalama: the owner's pond, the frog in the middle, six number bubbles around it */
+.sy-gol2 { position: relative; flex: 1 1 auto; min-height: 380px; overflow: hidden; border-radius: 22px; background-color: #6dd0f5;
+  background-size: cover; background-position: center; box-shadow: inset 0 0 0 3px #ffffff80; }
+.sy-dil { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.sy-dil path { fill: none; stroke-linecap: round; }
+.sy-dil-kenar { stroke: #6b3a2a; stroke-width: 10.5; }
+.sy-dil-ic { stroke: #f4899b; stroke-width: 6.5; }
+.sy-dil-cizgi { stroke: #e0607a; stroke-width: 1.4; opacity: .6; }
+.sy-dil-kenar-uc { fill: #6b3a2a; }
+.sy-dil-uc { fill: #f7a1b0; }
+/* .sy-kk is the point the frog sits on (its jumps move it); .sy-kk-govde is the frog, centred on it; the pictures turn with --yon */
+/* above the bubbles, so the tongue (in the frog's box) is drawn over them; the bubbles never sit on the frog */
+.sy-kk { position: absolute; left: 50%; top: 53%; z-index: 5; width: 0; height: 0; }
+.sy-kk-govde { position: absolute; left: 0; top: 0; width: clamp(130px, 37vw, 190px); transform: translate(-50%, -50%); }
+.sy-kk img { display: block; width: 100%; transform: scaleX(var(--yon, 1)); filter: drop-shadow(0 5px 3px #0b4f7a40); }
+.sy-kk img.acik { position: absolute; inset: 0; opacity: 0; }
+.sy-kk.agiz img.acik { opacity: 1; }
+.sy-kk.agiz img.kapali { opacity: 0; }
+.sy-kab { position: absolute; z-index: 4; width: clamp(66px, 21%, 96px); aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2.5px solid #ffffffe6; transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 50% 55%, #ffffff10 0 55%, #bfe9ff80 78%, #ffffffb0 100%);
+  box-shadow: 0 6px 14px #0b4f7a33, inset 0 -6px 12px #74c0fc66; touch-action: manipulation; }
+.sy-kab::before { content: ''; position: absolute; left: 18%; top: 12%; width: 30%; height: 18%; border-radius: 50%; background: #ffffffd0; rotate: -30deg; }
+.sy-kab::after { content: ''; position: absolute; right: 20%; bottom: 16%; width: 9%; height: 9%; border-radius: 50%; background: #ffffffa0; }
+.sy-kab b { position: relative; font-size: clamp(28px, 8.5vw, 42px); font-weight: 950; line-height: 1; color: var(--c);
+  -webkit-text-stroke: 5px #fff; paint-order: stroke fill; text-shadow: 0 3px 0 #00000025; letter-spacing: -1px; }
+.sy-kab.yanlis { border-color: #ff6b6b; box-shadow: 0 0 0 4px #ff6b6b80, 0 6px 14px #0b4f7a33; animation: sy-salla .45s ease-in-out; }
+.sy-can { white-space: nowrap; }
+.sy-can i { font-style: normal; transition: opacity .2s, filter .2s; }
+.sy-can i.bos { opacity: .3; filter: grayscale(1); }
+.sy-halka { position: absolute; z-index: 1; width: 80px; height: 28px; margin: -14px 0 0 -40px; border-radius: 50%; border: 3px solid #ffffffd0; pointer-events: none; }
+/* the cards: won, or the frog fell into the water */
+.sy-kart { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 18px; background: #0b3d5c40; }
+.sy-kart-ic { display: grid; justify-items: center; gap: 8px; width: min(100%, 320px); padding: 22px 18px 18px; border-radius: 24px; background: #fffdf5;
+  box-shadow: 0 10px 0 #00000020, 0 18px 40px #00000030; text-align: center; }
+.sy-kart-simge { font-size: 54px; line-height: 1; }
+.sy-kart-ic strong { font-size: 26px; }
+.sy-kart-ic small { color: #506c66; font-weight: 800; font-size: 15px; }
+.sy-kart-dugmeler { display: grid; gap: 8px; width: 100%; margin-top: 6px; }
+.sy-kart-dugmeler:empty { display: none; }
+.sy-kart-dugmeler .primary { margin: 0; }
+.sy-kart-dugmeler .ikincil { border: 2px solid #a0c8b0; border-radius: 12px; background: #edf6ee; padding: 11px; font-weight: 850; }
+/* the word over the frog's head after a catch, in the bubble number's colour */
+.sy-soz { position: absolute; z-index: 6; pointer-events: none; white-space: nowrap; font-size: clamp(26px, 7.5vw, 36px); font-weight: 950; line-height: 1;
+  color: var(--c); -webkit-text-stroke: 6px #fff; paint-order: stroke fill; text-shadow: 0 3px 0 #00000030; opacity: 0; }
+/* a water drop (a popped bubble): a drop shape, light blue with a white glint and a thin blue edge */
+.sy-damla { position: absolute; z-index: 6; pointer-events: none; border-radius: 0 50% 50% 50%;
+  background: radial-gradient(circle at 62% 62%, #ffffff 0 16%, #e7f5ff 26%, #a5d8ff 62%, #74c0fc 100%);
+  border: 1.6px solid #1971c2; box-shadow: 0 2px 3px #0b4f7a30; }

@@ -1,0 +1,68 @@
+/* Sesli diyalog (app/english/sohbet.js): a chat like a messaging app. It fills the game window: the chat scrolls, the cards stay at the bottom. */
+dialog.soru-game[open]:has(.sh) { display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; height: min(calc(var(--vvh, 100dvh) - 32px), 900px); }
+@media (max-width: 650px), (max-height: 500px) { dialog.soru-game[open]:has(.sh) { height: var(--vvh, 100dvh); } }
+dialog.soru-game:has(.sh) .soru-close { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; float: none; z-index: 3; }
+.soru-game:has(.sh) .soru-stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.sh { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-bottom: clamp(8px, 2vh, 16px); font-family: 'Baloo 2', Nunito, sans-serif;
+  user-select: none; -webkit-user-select: none; }
+.sh-ust { padding-right: 48px; }
+.sh-ust h2 { margin: 0; font-size: 22px; }
+.sh-not { margin: 6px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: #506c66; font-weight: 800; }
+/* the step's label: 👂 listen in her colour (white with blue), 💬 answer in his (green); a tap says it */
+.sh-yon { padding: 5px 14px; border: 0; border-radius: 999px; background: #edf2f1; color: #506c66; font: 800 clamp(17px, 4.6vw, 20px)/1.2 'Baloo 2', Nunito, sans-serif; cursor: pointer; }
+.sh-yon.dinle { background: #e7f3ff; color: #1c6fc4; box-shadow: 0 0 0 2px #a5d8ff; }
+.sh-yon.cevap { background: #d3f9d8; color: #237958; box-shadow: 0 0 0 2px #8ce99a; }
+.sh-sayi { color: #237958; white-space: nowrap; }
+
+/* the chat: a soft patterned paper, bubbles from the top down */
+.sh-sohbet { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 14px 10px;
+  border-radius: 22px; background: #eef7f2 radial-gradient(#d6ebe0 1.2px, transparent 1.4px) 0 0 / 18px 18px; box-shadow: inset 0 0 0 2px #ffffffa0; }
+.sh-satir { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+.sh-satir.sag { align-self: flex-end; flex-direction: row-reverse; }
+.sh-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 2px 6px #0000002a; transition: transform .2s, box-shadow .2s; }
+.sh-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sh-satir.konusuyor .sh-avatar { transform: scale(1.14); box-shadow: 0 0 0 3px #fff, 0 0 0 7px #ffd43b, 0 0 16px 4px #ffd43b90; }
+.sh-govde { display: grid; gap: 3px; min-width: 0; }
+.sh-satir.sag .sh-govde { justify-items: end; }
+.sh-kim { font-size: 12px; font-weight: 800; color: #7b8a88; line-height: 1; padding: 0 6px; }
+.sh-balon { position: relative; max-width: 100%; padding: 9px 14px; border: 0; border-radius: 18px 18px 18px 6px; background: #fff; color: #1d2b2a; text-align: left;
+  font: 700 clamp(18px, 4.8vw, 22px)/1.25 'Baloo 2', Nunito, sans-serif; box-shadow: 0 2px 0 #0000001a; cursor: pointer; }
+.sh-satir.sag .sh-balon { border-radius: 18px 18px 6px 18px; background: #d3f9d8; }
+.sh-ses { font-size: .72em; opacity: .65; }
+/* a line not chosen yet: no words, a little sound wave */
+.sh-balon.gizli { min-width: 120px; color: #3b7fd9; background: #fff; box-shadow: 0 0 0 2px #a5d8ff, 0 2px 0 #0000001a; }
+.sh-dalga { display: inline-flex; align-items: center; gap: 3px; height: 18px; vertical-align: middle; }
+.sh-dalga i { width: 4px; height: 8px; border-radius: 2px; background: #74c0fc; }
+.sh-satir.konusuyor .sh-dalga i { animation: sh-dalga .6s ease-in-out infinite; }
+.sh-dalga i:nth-child(2) { animation-delay: .15s !important; }
+.sh-dalga i:nth-child(3) { animation-delay: .3s !important; }
+@keyframes sh-dalga { 50% { height: 18px; } }
+
+/* the cards: listening ones under her bubble, answer ones at the bottom on the child's side */
+.sh-alt { flex: none; min-height: 60px; display: grid; align-content: end; }
+.sh-kartlar { display: grid; gap: 8px; }
+.sh-kart-sira { display: flex; gap: 8px; align-items: stretch; }
+.sh-kart { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; cursor: pointer; text-align: left;
+  font: 700 clamp(17px, 4.6vw, 21px)/1.2 'Baloo 2', Nunito, sans-serif; }
+.sh-kart-yazi { flex: 1; min-width: 0; }
+.sh-kart:disabled { cursor: default; }
+/* 👂 what she said: small white cards in her column, like quick replies under her bubble */
+.sh-kartlar.duy { justify-items: start; margin-top: 4px; }
+.sh-kartlar.duy .sh-kart { padding: 7px 12px; border-radius: 6px 14px 14px 14px; background: #fff; color: #1c4f86; font-size: clamp(16px, 4.3vw, 19px);
+  box-shadow: 0 0 0 2px #a5d8ff, 0 2px 0 #a5d8ff; }
+.sh-kart-simge { font-size: .9em; }
+.sh-satir.sag .sh-kartlar.duy { justify-items: end; }
+.sh-satir.sag .sh-kartlar.duy .sh-kart { border-radius: 14px 6px 14px 14px; }
+/* 💬 the answer: green cards like his bubbles, on the right, each with his small avatar */
+.sh-kartlar.cevap { width: min(100%, 520px); justify-self: end; }
+.sh-kartlar.cevap .sh-kart { padding: 6px 14px 6px 6px; border-radius: 18px 18px 6px 18px; background: #d3f9d8; color: #1d2b2a; box-shadow: 0 0 0 2px #8ce99a, 0 3px 0 #69db7c; }
+.sh-kartlar.cevap .sh-avatar { width: 34px; height: 34px; box-shadow: 0 0 0 2px #fff; }
+/* the roles turned round (kim): the child answers as the other speaker, on the left, white like her bubbles */
+.sh-kartlar.cevap.sol { justify-self: start; }
+.sh-kartlar.cevap.sol .sh-kart { border-radius: 18px 18px 18px 6px; background: #fff; box-shadow: 0 0 0 2px #cfe0da, 0 3px 0 #b9cfc8; }
+.sh-kart:active:not(:disabled) { transform: translateY(2px); }
+.sh-kart.yanlis { background: #ffe3e3 !important; color: #a61e1e !important; box-shadow: 0 0 0 2px #e03131 !important; animation: sh-titre .4s; opacity: .6; }
+.sh-kart.dogru { background: #2f9b7f !important; color: #fff !important; box-shadow: 0 0 0 4px #2f9b7f4d !important; opacity: 1; }
+.sh-kulak { flex: none; width: 50px; border: 0; border-radius: 16px; background: #fff; font-size: 20px; box-shadow: 0 0 0 2px #cfe0da, 0 3px 0 #cfe0da; }
+.sh-bitir { width: auto; min-width: 200px; margin: 0; justify-self: center; }
+@keyframes sh-titre { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }

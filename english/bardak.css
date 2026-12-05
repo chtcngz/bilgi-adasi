@@ -1,0 +1,79 @@
+/* Sihirli Bardak (app/english/bardak.js). The window, the room's box and its mirrored copies, Next Stage and ⏭ Atla are
+   renkler.css's (.rk, .rk-alan, .rk-ileri, .rk-atla). */
+.bd .rk-alan { background: #1e2546; overflow: clip; }  /* (clip: a focused or tapped button never scrolls the room away) */
+/* the mirrored copies at the room's sides are darker: outside the room */
+.bd .rk-yansimalar i { filter: brightness(.5) saturate(.7); }
+.bd-buyucu { position: absolute; z-index: 1; pointer-events: none; transform-origin: 50% 95%; }
+.bd-buyucu img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; filter: drop-shadow(0 6px 4px #0005); }
+.bd-buyucu img.on { opacity: 1; }
+.bd-ust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none; }
+.bd-dokun { fill: transparent; pointer-events: all; cursor: pointer; }
+.bd-bardak-ic { transform-box: fill-box; }
+
+/* the platform: a violet disc with a gold edge, a soft light under it, gold stars going round its side */
+.bd-isik { fill: #b197fc; opacity: .3; }
+.bd-golge { fill: #1a0f08; opacity: .5; }
+.bd-yan { fill: #4b36a8; stroke: #1d2240; stroke-width: 4; }
+.bd-kenar { fill: none; stroke: #ffd43b; stroke-width: 5; }
+.bd-yildiz { fill: #ffe066; stroke: #8a5a00; stroke-width: 1; paint-order: stroke; }
+
+/* CLEAN's bubbles, DIRTY's flies, OLD's dust, FAST's wind */
+.bd-kopuk-tepe { fill: #fff; stroke: #cfe8f3; stroke-width: 4; filter: drop-shadow(0 2px 2px #7fb3c955); }
+.bd-kopuk-top { fill: #ffffff70; stroke: #fff; stroke-width: 7; }
+.bd-kanat { fill: #ffffffcc; stroke: #6c757d; stroke-width: .8; }
+.bd-toz { fill: #d9c59a; stroke: #8a7650; stroke-width: .6; }
+.bd-ruzgar-cizgi { fill: none; stroke: #fff; stroke-linecap: round; }
+.bd-isilti { stroke: #ffffff80; stroke-width: .5; }
+
+/* steam and snow */
+.bd-buhar-top { fill: #fff; }
+.bd-kar-tane { fill: none; stroke: #e7f5ff; stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 0 2px #74c0fc); }
+
+/* the potions: flasks on a dark wooden shelf, their words under them (2 rows of 3 on a narrow box, one row of 6 on a wide one) */
+.bd-raf { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(4px, 1.5vw, 10px); width: min(100%, 440px);
+  padding: clamp(6px, 1.8vw, 10px) clamp(8px, 2vw, 12px); border-radius: 18px; border: 3px solid #2a170b;
+  background: repeating-linear-gradient(176deg, #0000 0 9px, #00000018 9px 11px), linear-gradient(#5e3a22, #3f2414);
+  box-shadow: inset 0 3px 0 #85552f, inset 0 -3px 0 #24140a, 0 5px 12px #0006; }
+.bd-raf.genis { display: flex; justify-content: space-around; gap: clamp(10px, 2.5vw, 26px); width: min(100%, 760px); }
+/* a pair of opposites: one over the other on a narrow shelf, side by side on a wide one; a gold ↔ between them once both are tried */
+.bd-cift { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(2px, 1vw, 8px); }
+.bd-raf.genis .bd-cift { flex-direction: row; gap: clamp(6px, 1.6vw, 16px); }
+.bd-cift-ok { position: absolute; left: 14%; top: 50%; z-index: 1; --r: 90deg; transform: translate(-50%, -50%) rotate(var(--r)); font-style: normal;
+  font-size: clamp(18px, 5vw, 26px); font-weight: 950; line-height: 1; color: #ffe066; text-shadow: 0 0 6px #ffd43b, 0 2px 0 #24140a; opacity: 0; pointer-events: none; }
+.bd-raf.genis .bd-cift-ok { --r: 0deg; left: 50%; top: 38%; }
+.bd-cift.tamam .bd-cift-ok { opacity: 1; }
+.bd-dugme { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 2px 2px 4px; border: 0; border-radius: 12px;
+  background: none; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.bd-dugme::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: 20px; height: 6px; border-radius: 50%; background: #0000004d; z-index: -1; }
+.bd-dugme svg { width: clamp(30px, min(12.5vw, 8.6vh), 64px); height: clamp(36px, min(15vw, 10.3vh), 77px); display: block; overflow: visible;
+  filter: drop-shadow(0 3px 2px #0006); }
+.bd-dugme b { font-size: clamp(12px, min(3.4vw, 2.5vh), 16px); font-weight: 950; letter-spacing: .04em; color: #fff3dc; line-height: 1.15;
+  text-shadow: 0 2px 0 #24140a; }
+.bd-dugme:active svg { transform: translateY(2px) scale(.96); }
+.bd-dugme:focus-visible { outline: 3px solid #ffe066; outline-offset: 1px; }
+/* the hint before the first potion: a gold glow round the wiggling flask */
+.bd-dugme.ipucu svg { filter: drop-shadow(0 0 8px #ffd43b) drop-shadow(0 3px 2px #0006); }
+.bd-dugme .rk-tik { position: absolute; right: 4px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #40c057; color: #fff;
+  font-style: normal; font-size: 12px; font-weight: 900; line-height: 20px; text-align: center; box-shadow: 0 0 0 2px #fff; display: none; }
+.bd-dugme.yapildi .rk-tik { display: block; }
+.bd-cizgi { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; paint-order: stroke; }
+.bd-dolgu { fill: #fff; stroke: #1d2240; stroke-width: 2.2; stroke-linejoin: round; }
+.bd-iksir .bd-cizgi { stroke: #fff; filter: drop-shadow(0 0 1.2px #1d2240) drop-shadow(0 0 .6px #1d2240); }
+
+/* the spell scroll floating at the top in the middle: dark violet-blue, a gold edge, gold sparkles twinkling on its edge; its
+   writing is sized by its own width. Tapping it says the word again. */
+.bd-parsomen { position: absolute; top: 0; left: 50%; z-index: 4; width: 300px; aspect-ratio: 400 / 150; container-type: inline-size;
+  cursor: pointer; filter: drop-shadow(0 0 10px #ffd86b70) drop-shadow(0 5px 6px #0007); -webkit-tap-highlight-color: transparent; }
+.bd-ps-resim { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bd-ps-isiltilar i { position: absolute; font-style: normal; font-size: 7cqw; line-height: 1; color: #ffe8a3; text-shadow: 0 0 6px #ffd43b; opacity: 0; }
+.bd-ps-yazi { position: absolute; inset: 9% 11%; display: flex; align-items: center; justify-content: center; gap: 3cqw; }
+.bd-ps-iksir { flex: none; width: 15cqw; height: 18cqw; overflow: visible; filter: drop-shadow(0 0 4px #ffffff55); }
+.bd-ps-sozler { display: flex; flex-direction: column; align-items: center; line-height: 1; min-width: 0; }
+.bd-ps-sozler b { font-size: 13cqw; font-weight: 950; letter-spacing: .08em; color: var(--c); white-space: nowrap;
+  -webkit-text-stroke: 1.1cqw #120c2e; paint-order: stroke fill; text-shadow: 0 0 10px color-mix(in srgb, var(--c) 55%, transparent); }
+.bd-ps-sozler small { margin-top: 1.2cqw; font-size: 9.5cqw; font-weight: 900; color: #fff4dc; white-space: nowrap;
+  -webkit-text-stroke: .6cqw #120c2e; paint-order: stroke fill; }
+.bd-ps-davet { font-size: 8.5cqw; font-weight: 900; color: #fff4dc; text-align: center; line-height: 1.15; }
+
+/* the etap's round picture on the station's path */
+.en-renk .bd-rozet { width: 86%; height: 86%; object-fit: contain; }
