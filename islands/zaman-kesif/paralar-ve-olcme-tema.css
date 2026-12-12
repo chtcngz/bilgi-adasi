@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Bilgi Adası · Bölüm 4: Paralar ve Ölçme Adası (Ada Çarşısı) — painted design
+   "Bilge'nin Masalsı Kaşif Atölyesi": assets/images/genel-kultur/paralar-ve-olcme/
+   Only while the island is open: motor.js sets data-ada="pazar" on #kesif-game and cizim.js draws the painted
+   pictures (cizim.tema). The buttons, the round icons and the no-scroll window come from the shared kit
+   (core/css/bilgi-adasi-ortak-ui.css); this file holds only what is the market's own.
+   ========================================================================== */
+
+#kesif-game[data-ada="pazar"] { --ba-spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* ---------- 1. The market stall: one painted scene, its counter at the bottom ---------- */
+#kesif-game[data-ada="pazar"] #kz-sahne.kz-world {
+  border: 3px solid var(--ba-wood-mid, #D4A373);
+  outline: 0;
+  background: #F6E7CF;
+  box-shadow: 0 8px 20px rgba(74, 55, 40, .14);
+  contain: layout paint;
+}
+#kesif-game[data-ada="pazar"] #kz-arka > .ba-sahne-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 70%;
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+
+/* ---------- 2. Lira coins and notes: a soft shadow and a springy hop when touched ---------- */
+#kesif-game[data-ada="pazar"] .ba-para-banknot,
+#kesif-game[data-ada="pazar"] .ba-para-madeni { overflow: visible; }
+#kesif-game[data-ada="pazar"] .ba-para-banknot image { filter: drop-shadow(0 2px 2px rgba(74, 55, 40, .22)); }
+#kesif-game[data-ada="pazar"] .ba-para-madeni image { filter: drop-shadow(0 2px 2px rgba(74, 55, 40, .25)); }
+#kesif-game[data-ada="pazar"] :is(.cs-para-btn, .cs-para-sil, .gk-ornek-kart, .gk-secenek) .cz {
+  transition: transform .28s var(--ba-spring);
+}
+#kesif-game[data-ada="pazar"] :is(.cs-para-btn, .cs-para-sil):hover .cz { transform: translateY(-4px) scale(1.05); }
+#kesif-game[data-ada="pazar"] :is(.cs-para-btn, .cs-para-sil):active .cz { transform: scale(.94); }
+/* the till's tray and compartments: notes keep the shape of a real note */
+#kesif-game[data-ada="pazar"] .cs-para .cz,
+#kesif-game[data-ada="pazar"] #kz-aletler .cs-para-btn .cz { height: auto; }
+/* big enough for a child's finger and eye: the tray's coins and notes, the palette, the compartments */
+#kesif-game[data-ada="pazar"] .cs-tepsi .cs-para.madeni { width: clamp(50px, 6.6vw, 72px); }
+#kesif-game[data-ada="pazar"] .cs-tepsi .cs-para.kagit { width: clamp(96px, 12.5vw, 140px); }
+#kesif-game[data-ada="pazar"] .cs-tepsi-satir { gap: 4px 0; }
+/* pieces of one kind pile up a little on each other, as on a real tray */
+#kesif-game[data-ada="pazar"] .cs-tepsi-satir.madeniler .cs-para + .cs-para { margin-left: calc(clamp(50px, 6.6vw, 72px) * -.18); }
+#kesif-game[data-ada="pazar"] .cs-tepsi-satir.kagitlar .cs-para + .cs-para { margin-left: calc(clamp(96px, 12.5vw, 140px) * -.22); }
+#kesif-game[data-ada="pazar"] .cs-tepsi .cs-para:hover { z-index: 1; position: relative; }
+#kesif-game[data-ada="pazar"] #kz-aletler .cs-para-btn.madeni .cz { width: clamp(48px, 6vw, 66px); }
+#kesif-game[data-ada="pazar"] #kz-aletler .cs-para-btn.kagit .cz { width: clamp(88px, 11vw, 124px); }
+#kesif-game[data-ada="pazar"] .cs-goz-ic .cs-para.madeni .cz { width: clamp(42px, 5.4vw, 58px); }
+#kesif-game[data-ada="pazar"] .cs-goz-ic .cs-para.kagit .cz { width: clamp(78px, 9.6vw, 104px); }
+#kesif-game[data-ada="pazar"] .kz-world .cs-tepsi { width: min(86%, 680px); }
+/* the receipt keeps "38 lira 10 kuruş" on one line instead of a word per line over the tray */
+#kesif-game[data-ada="pazar"] .kz-world .cs-etiket { width: max-content; max-width: 96%; }
+#kesif-game[data-ada="pazar"] .cs-etiket strong { white-space: nowrap; }
+@media (max-width: 640px) {
+  #kesif-game[data-ada="pazar"] .kz-world .cs-etiket-ikili { gap: 8px; padding: 5px 10px; }
+  #kesif-game[data-ada="pazar"] .cs-etiket strong { font-size: 15px; gap: 4px; }
+  #kesif-game[data-ada="pazar"] .kz-world .cs-tepsi { width: 94%; padding: 8px; min-height: 44%; max-height: 62%; }
+  #kesif-game[data-ada="pazar"] .cs-palet { gap: 2px 6px; padding: 3px 4px; }
+  #kesif-game[data-ada="pazar"] .cs-palet-grup { gap: 2px; }
+  #kesif-game[data-ada="pazar"] #kz-aletler .cs-para-btn { padding: 2px; }
+  #kesif-game[data-ada="pazar"] #kz-aletler .cs-palet .cs-para-btn.madeni .cz { width: 44px; }
+  #kesif-game[data-ada="pazar"] #kz-aletler .cs-palet .cs-para-btn.kagit .cz { width: 58px; }
+  #kesif-game[data-ada="pazar"] .cs-tepsi .cs-para.madeni { width: 48px; }
+  #kesif-game[data-ada="pazar"] .cs-tepsi .cs-para.kagit { width: 88px; }
+}
+
+/* ---------- 3. Handled weights, fruit and baskets ---------- */
+#kesif-game[data-ada="pazar"] .ba-agirlik-sprite,
+#kesif-game[data-ada="pazar"] .ba-pazar-item { overflow: visible; }
+#kesif-game[data-ada="pazar"] .ba-agirlik-sprite image,
+#kesif-game[data-ada="pazar"] .ba-pazar-item image { filter: drop-shadow(0 2px 2px rgba(74, 55, 40, .2)); }
+#kesif-game[data-ada="pazar"] #kz-aletler .cs-agirlik-btn .cz { transition: transform .25s var(--ba-spring); }
+#kesif-game[data-ada="pazar"] #kz-aletler .cs-agirlik-btn:hover .cz { transform: translateY(-4px) scale(1.06); }
+
+/* ---------- 4. The live balance scale (cizim.teraziCanli): 60 fps transforms only ---------- */
+#kesif-game .ba-scale-svg { display: block; width: 100%; height: 100%; max-height: 100%; overflow: visible; }
+#kesif-game .ba-scale-beam {
+  transform-origin: 170px 87.5px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .65s var(--ba-spring);
+  will-change: transform;
+}
+#kesif-game .ba-scale-pan-left,
+#kesif-game .ba-scale-pan-right {
+  transform: rotate(calc(var(--tilt, 0deg) * -1));
+  transition: transform .65s var(--ba-spring);
+}
+#kesif-game .ba-scale-pan-left { transform-origin: 66px 95px; }
+#kesif-game .ba-scale-pan-right { transform-origin: 274px 95px; }
+#kesif-game .ba-balance-star {
+  opacity: 0;
+  transform-origin: 170px 34px;
+  transform: scale(.6);
+  transition: opacity .3s ease, transform .45s var(--ba-spring);
+}
+#kesif-game .ba-scale-svg.is-balanced .ba-balance-star { opacity: 1; transform: scale(1); }
+#kesif-game .ba-terazi.denge { filter: drop-shadow(0 0 12px rgba(82, 183, 136, .55)); }
+
+/* ---------- 5. The graduated pitcher: the liquid ripples to its level ---------- */
+#kesif-game .ba-pitcher-svg { overflow: visible; }
+#kesif-game .ba-liquid-level { transition: transform .6s var(--ba-spring); will-change: transform; }
+
+/* ---------- 6. The wooden ruler ---------- */
+#kesif-game[data-ada="pazar"] .ba-ruler-svg { display: block; width: 100%; height: auto; }
+#kesif-game[data-ada="pazar"] .cs-olcum { border-color: var(--ba-wood-mid, #D4A373); background: #FFFDF7f2; }
+
+@media (prefers-reduced-motion: reduce) {
+  #kesif-game .ba-scale-beam, #kesif-game .ba-scale-pan-left, #kesif-game .ba-scale-pan-right,
+  #kesif-game .ba-balance-star, #kesif-game .ba-liquid-level { transition: none !important; }
+}

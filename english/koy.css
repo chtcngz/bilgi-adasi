@@ -1,0 +1,182 @@
+/* English Koyu (app/english/koy.js): a station's etaps, small round pictures along a zigzag path, in the station's dialog. */
+/* the close button stays above the etaps (.en-etaplar is positioned, so it would cover the floated button); only on the etap path,
+   the games place it themselves (absolute, top right) */
+dialog.soru-game:has(.en-etaplar) .soru-close { position: relative; z-index: 2; }
+.en-etaplar { position: relative; text-align: center; padding: 4px 0 18px; }
+.en-ust { margin: 0; font-size: 13px; font-weight: 800; color: #5d7471; }
+.en-etaplar h2 { margin: 2px 0 0; font-size: 28px; font-weight: 950; letter-spacing: -.5px; outline: none; }
+.en-alt { margin: 4px 0 10px; font-size: 14px; font-weight: 800; color: #2f9b7f; }
+.en-yol { position: relative; z-index: 1; display: grid; gap: 26px; max-width: 440px; margin: 0 auto; padding: 6px 20px; }
+/* the path: soft dashed S-curves between the pictures' centres (koy.js, yolCiz), under everything; the walked part warm gold */
+.en-cizgi { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.en-cizgi path { fill: none; stroke-linecap: round; }
+.en-cizgi .en-kalan { stroke: #e9d6a8; stroke-width: 3; stroke-dasharray: 2 7; }
+.en-cizgi .en-yuruk { stroke: #eab54a; stroke-width: 4; stroke-dasharray: 5 7; }
+.en-etap { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; text-align: left;
+  animation: en-in .45s ease-out both; animation-delay: calc(var(--n) * 70ms); }
+.en-etap.sol { justify-self: start; }
+.en-etap.sag { justify-self: end; flex-direction: row-reverse; text-align: left; }
+.en-daire { position: relative; flex: none; width: 92px; height: 92px; border-radius: 50%; padding: 4px; background: #fff; box-shadow: 0 0 0 4px #f3d892, 0 6px 14px rgba(40, 60, 60, .18); }
+.en-daire img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #f6efe0; }
+.en-durum { position: absolute; right: -4px; bottom: -2px; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px;
+  background: #ffd15e; color: #604317; border: 3px solid #fff; font: 900 15px/1 Nunito, sans-serif; font-style: normal; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
+/* the etap's words: a compact card (light, rounded, a faint shadow), always left-aligned: the name, the English (no label: the
+   etap's number and kind are only in the button's aria-label) */
+.en-ad { display: grid; gap: 2px; min-width: 0; padding: 6px 11px 7px; border-radius: 16px; background: rgba(255, 255, 255, .85);
+  box-shadow: 0 2px 8px rgba(90, 70, 30, .08), 0 0 0 1px rgba(200, 180, 140, .12); text-align: left; }
+.en-ad strong { font-size: 12px; font-weight: 700; color: #2f9b7f; letter-spacing: .1px; }
+.en-ad small { overflow: hidden; font-size: 16px; font-weight: 600; color: #173f40; white-space: nowrap; text-overflow: ellipsis; }
+.en-etap.done .en-daire { box-shadow: 0 0 0 4px #51cf66, 0 6px 14px rgba(40, 60, 60, .18); }
+.en-etap.done .en-durum { background: #2f9b7f; color: #fff; }
+.en-etap.now .en-daire { box-shadow: 0 0 0 5px #ffb703, 0 0 0 11px rgba(255, 183, 3, .25), 0 6px 14px rgba(40, 60, 60, .2); animation: en-nabiz 1.6s ease-in-out infinite; }
+.en-etap.locked { cursor: default; }
+.en-etap.locked .en-daire img { filter: grayscale(1) opacity(.45); }
+/* a letter etap (Alfabe): its first letter on a coloured disc */
+.en-harf { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--c); color: #fff; font-size: 48px; font-weight: 950; line-height: 1; text-shadow: 0 3px 0 #00000030; }
+.en-etap.locked .en-harf { filter: grayscale(1) opacity(.45); }
+.en-etap.locked .en-durum { background: #e9ecef; color: #868e96; font-size: 13px; }
+.en-etap.locked .en-ad { opacity: .55; }
+.en-ben { position: absolute; top: -14px; left: -10px; font-size: 30px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); animation: en-zipla 1.2s ease-in-out infinite; }
+.en-etap.pop .en-daire { animation: en-pop .7s ease-out; }
+.en-etap.denied { animation: en-salla .4s; }
+.en-etap:focus-visible { outline: none; }
+.en-etap:focus-visible .en-daire { outline: 4px solid #ef9739; outline-offset: 4px; }
+@keyframes en-in { from { opacity: 0; transform: translateY(14px) scale(.9); } }
+@keyframes en-nabiz { 50% { transform: scale(1.05); } }
+@keyframes en-zipla { 50% { transform: translateY(-5px); } }
+@keyframes en-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: none; } }
+@keyframes en-salla { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .en-etap, .en-etap .en-daire, .en-ben { animation: none !important; } }
+@media (max-width: 420px) { .en-daire { width: 78px; height: 78px; } }
+/* the etap's English name, under its Turkish one */
+.en-ad em { font-size: 13px; font-weight: 600; font-style: italic; color: #5d7471; opacity: .75; }
+/* the etap's kind (koy.js, tur-*): the shape says the kind, the outline's colour (--kenar) still says the state.
+   A shaped etap (sekilli) cuts its picture itself to the shape (--sekil, a clip-path), and .en-icerik draws round it a thin white
+   line, the state's outline and a soft shadow (drop-shadows, so they follow any shape). The polygons are worked out in %, so they
+   fit every size. */
+.en-icerik { display: contents; }
+.en-etap { --kenar: #f3d892; }
+.en-etap.done { --kenar: #51cf66; }
+.en-etap.now { --kenar: #ffb703; }
+.en-etap.locked { --kenar: #e6dfcd; }
+.en-etap.sekilli .en-daire, .en-etap.sekilli.done .en-daire, .en-etap.sekilli.now .en-daire { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.sekilli .en-icerik { display: block; position: absolute; inset: 0;
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(2.5px 0 0 var(--kenar)) drop-shadow(-2.5px 0 0 var(--kenar)) drop-shadow(0 2.5px 0 var(--kenar)) drop-shadow(0 -2.5px 0 var(--kenar))
+    drop-shadow(0 5px 6px rgba(40, 60, 60, .2)); }
+.sekilli.now .en-icerik { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(3px 0 0 var(--kenar)) drop-shadow(-3px 0 0 var(--kenar)) drop-shadow(0 3px 0 var(--kenar)) drop-shadow(0 -3px 0 var(--kenar))
+    drop-shadow(0 0 8px rgba(255, 183, 3, .75)); }
+.en-etap.sekilli .en-icerik > *, .sekilli .en-icerik::after { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; clip-path: var(--sekil); }
+.sekilli .en-icerik > img { object-fit: cover; background: #f6efe0; }
+.sekilli .en-icerik::after { content: ''; pointer-events: none; }
+/* 📖 a story: an open book, the picture across both pages, the spine's shadow in the middle, a purple cover under the pages */
+.tur-hikaye { --sekil: polygon(1% 4%, 3.5% 3.6%, 5.9% 3.3%, 8.4% 3.1%, 10.8% 2.9%, 13.2% 2.9%, 15.7% 2.9%, 18.1% 3.1%, 20.6% 3.3%, 23% 3.6%, 25.5% 4%, 28% 4.5%, 30.4% 5.1%, 32.9% 5.8%, 35.3% 6.5%, 37.8% 7.4%, 40.2% 8.3%, 42.6% 9.4%, 45.1% 10.5%, 47.5% 11.7%, 50% 13%, 52.5% 11.7%, 54.9% 10.5%, 57.4% 9.4%, 59.8% 8.3%, 62.2% 7.4%, 64.7% 6.5%, 67.2% 5.8%, 69.6% 5.1%, 72% 4.5%, 74.5% 4%, 77% 3.6%, 79.4% 3.3%, 81.8% 3.1%, 84.3% 2.9%, 86.8% 2.9%, 89.2% 2.9%, 91.7% 3.1%, 94.1% 3.3%, 96.5% 3.6%, 99% 4%, 99% 87%, 98.8% 89.7%, 98.4% 92%, 97.6% 93.7%, 96.6% 95%, 95.2% 95.7%, 99% 96%, 96.5% 95.9%, 94.1% 95.9%, 91.7% 95.8%, 89.2% 95.8%, 86.8% 95.9%, 84.3% 95.9%, 81.8% 96%, 79.4% 96.2%, 77% 96.3%, 74.5% 96.5%, 72% 96.7%, 69.6% 97%, 67.2% 97.2%, 64.7% 97.5%, 62.2% 97.9%, 59.8% 98.2%, 57.4% 98.6%, 54.9% 99.1%, 52.5% 99.5%, 50% 100%, 47.5% 99.5%, 45.1% 99.1%, 42.6% 98.6%, 40.2% 98.2%, 37.8% 97.9%, 35.3% 97.5%, 32.9% 97.2%, 30.4% 97%, 27.9% 96.7%, 25.5% 96.5%, 23% 96.3%, 20.6% 96.2%, 18.1% 96%, 15.7% 95.9%, 13.2% 95.9%, 10.8% 95.8%, 8.4% 95.8%, 5.9% 95.9%, 3.5% 95.9%, 1% 96%, 6.5% 95.9%, 4.8% 95.7%, 3.4% 95%, 2.4% 93.7%, 1.6% 92%, 1.2% 89.7%); }
+.tur-hikaye .en-daire { width: 132px; height: 92px; }
+.tur-hikaye .en-icerik::after { background: linear-gradient(to right, rgba(255, 255, 255, .28), transparent 10%, transparent 43%, rgba(70, 45, 110, .3) 49.6%,
+  rgba(255, 255, 255, .45) 50.4%, transparent 57%, transparent 90%, rgba(255, 255, 255, .28)); }
+.en-kapak { position: absolute; left: -5px; right: -5px; top: 12px; bottom: -8px; clip-path: polygon(1% 4%, 3.5% 3.6%, 5.9% 3.3%, 8.4% 3.1%, 10.8% 2.9%, 13.2% 2.9%, 15.7% 2.9%, 18.1% 3.1%, 20.6% 3.3%, 23% 3.6%, 25.5% 4%, 28% 4.5%, 30.4% 5.1%, 32.9% 5.8%, 35.3% 6.5%, 37.8% 7.4%, 40.2% 8.3%, 42.6% 9.4%, 45.1% 10.5%, 47.5% 11.7%, 50% 13%, 52.5% 11.7%, 54.9% 10.5%, 57.4% 9.4%, 59.8% 8.3%, 62.2% 7.4%, 64.7% 6.5%, 67.2% 5.8%, 69.6% 5.1%, 72% 4.5%, 74.5% 4%, 77% 3.6%, 79.4% 3.3%, 81.8% 3.1%, 84.3% 2.9%, 86.8% 2.9%, 89.2% 2.9%, 91.7% 3.1%, 94.1% 3.3%, 96.5% 3.6%, 99% 4%, 99% 87%, 98.8% 89.7%, 98.4% 92%, 97.6% 93.7%, 96.6% 95%, 95.2% 95.7%, 99% 96%, 96.5% 95.9%, 94.1% 95.9%, 91.7% 95.8%, 89.2% 95.8%, 86.8% 95.9%, 84.3% 95.9%, 81.8% 96%, 79.4% 96.2%, 77% 96.3%, 74.5% 96.5%, 72% 96.7%, 69.6% 97%, 67.2% 97.2%, 64.7% 97.5%, 62.2% 97.9%, 59.8% 98.2%, 57.4% 98.6%, 54.9% 99.1%, 52.5% 99.5%, 50% 100%, 47.5% 99.5%, 45.1% 99.1%, 42.6% 98.6%, 40.2% 98.2%, 37.8% 97.9%, 35.3% 97.5%, 32.9% 97.2%, 30.4% 97%, 27.9% 96.7%, 25.5% 96.5%, 23% 96.3%, 20.6% 96.2%, 18.1% 96%, 15.7% 95.9%, 13.2% 95.9%, 10.8% 95.8%, 8.4% 95.8%, 5.9% 95.9%, 3.5% 95.9%, 1% 96%, 6.5% 95.9%, 4.8% 95.7%, 3.4% 95%, 2.4% 93.7%, 1.6% 92%, 1.2% 89.7%);
+  background: linear-gradient(#9775fa, #6741d9); filter: drop-shadow(0 4px 5px rgba(40, 60, 60, .18)); }
+.en-etap.locked .en-kapak { background: #ced4da; }
+/* 💬 a speech bubble (the question etaps, Konuşan Balonlar): one soft piece, its tail at the bottom towards the words */
+.tur-balon { --sekil: polygon(0% 26%, 0.4% 19.9%, 1.5% 14.6%, 3.4% 10.2%, 6% 6.5%, 9.4% 3.7%, 13.5% 1.6%, 18.4% 0.4%, 24% 0%, 76% 0%, 81.6% 0.4%, 86.5% 1.6%, 90.6% 3.7%, 94% 6.5%, 96.6% 10.2%, 98.5% 14.6%, 99.6% 19.9%, 100% 26%, 100% 54%, 99.6% 60.1%, 98.5% 65.4%, 96.6% 69.8%, 94% 73.5%, 90.6% 76.3%, 86.5% 78.4%, 81.6% 79.6%, 76% 80%, 76% 80%, 76.8% 81.6%, 77.5% 83.6%, 78.2% 85.9%, 79% 88.3%, 79.8% 90.8%, 80.5% 93.5%, 81.2% 96.2%, 82% 99%, 78% 93.5%, 74% 90.7%, 70% 88.5%, 66% 86.5%, 62% 84.7%, 58% 83%, 54% 81.5%, 50% 80%, 24% 80%, 18.4% 79.6%, 13.5% 78.4%, 9.4% 76.3%, 6% 73.5%, 3.4% 69.8%, 1.5% 65.4%, 0.4% 60.1%, 0% 54%); }
+.tur-balon.sag { --sekil: polygon(100% 54%, 99.6% 60.1%, 98.5% 65.4%, 96.6% 69.8%, 94% 73.5%, 90.6% 76.3%, 86.5% 78.4%, 81.6% 79.6%, 76% 80%, 50% 80%, 46% 81.5%, 42% 83%, 38% 84.7%, 34% 86.5%, 30% 88.5%, 26% 90.7%, 22% 93.5%, 18% 99%, 18.8% 96.2%, 19.5% 93.5%, 20.2% 90.8%, 21% 88.3%, 21.8% 85.9%, 22.5% 83.6%, 23.2% 81.6%, 24% 80%, 24% 80%, 18.4% 79.6%, 13.5% 78.4%, 9.4% 76.3%, 6% 73.5%, 3.4% 69.8%, 1.5% 65.4%, 0.4% 60.1%, 0% 54%, 0% 26%, 0.4% 19.9%, 1.5% 14.6%, 3.4% 10.2%, 6% 6.5%, 9.4% 3.7%, 13.5% 1.6%, 18.4% 0.4%, 24% 0%, 76% 0%, 81.6% 0.4%, 86.5% 1.6%, 90.6% 3.7%, 94% 6.5%, 96.6% 10.2%, 98.5% 14.6%, 99.6% 19.9%, 100% 26%); }
+.tur-balon .en-daire { width: 100px; height: 92px; }
+.tur-balon .en-durum { bottom: 10px; }
+/* 🔊 a chat (sesli sohbet): a cloud, a sound wave, its sides gently waving out */
+.tur-sohbet { --sekil: polygon(12% 7%, 16.8% 5.6%, 21.5% 4.3%, 26.2% 3.1%, 31% 2.1%, 35.8% 1.2%, 40.5% 0.5%, 45.2% 0.1%, 50% 0%, 54.8% 0.1%, 59.5% 0.5%, 64.2% 1.2%, 69% 2.1%, 73.8% 3.1%, 78.5% 4.3%, 83.2% 5.6%, 88% 7%, 91.6% 9.4%, 94.4% 11.8%, 96.8% 14.2%, 98.5% 16.6%, 99.6% 18.9%, 100% 21.3%, 99.6% 23.7%, 98.5% 26.1%, 96.8% 28.5%, 94.4% 30.9%, 91.6% 33.3%, 88% 35.7%, 91.6% 38.1%, 94.4% 40.4%, 96.8% 42.8%, 98.5% 45.2%, 99.6% 47.6%, 100% 50%, 99.6% 52.4%, 98.5% 54.8%, 96.8% 57.2%, 94.4% 59.6%, 91.6% 61.9%, 88% 64.3%, 91.6% 66.7%, 94.4% 69.1%, 96.8% 71.5%, 98.5% 73.9%, 99.6% 76.3%, 100% 78.7%, 99.6% 81.1%, 98.5% 83.4%, 96.8% 85.8%, 94.4% 88.2%, 91.6% 90.6%, 88% 93%, 83.2% 94.4%, 78.5% 95.7%, 73.8% 96.9%, 69% 97.9%, 64.2% 98.8%, 59.5% 99.5%, 54.8% 99.9%, 50% 100%, 45.2% 99.9%, 40.5% 99.5%, 35.8% 98.8%, 31% 97.9%, 26.2% 96.9%, 21.5% 95.7%, 16.8% 94.4%, 12% 93%, 8.4% 90.6%, 5.6% 88.2%, 3.2% 85.8%, 1.5% 83.4%, 0.4% 81.1%, 0% 78.7%, 0.4% 76.3%, 1.5% 73.9%, 3.2% 71.5%, 5.6% 69.1%, 8.4% 66.7%, 12% 64.3%, 8.4% 61.9%, 5.6% 59.6%, 3.2% 57.2%, 1.5% 54.8%, 0.4% 52.4%, 0% 50%, 0.4% 47.6%, 1.5% 45.2%, 3.2% 42.8%, 5.6% 40.4%, 8.4% 38.1%, 12% 35.7%, 8.4% 33.3%, 5.6% 30.9%, 3.2% 28.5%, 1.5% 26.1%, 0.4% 23.7%, 0% 21.3%, 0.4% 18.9%, 1.5% 16.6%, 3.2% 14.2%, 5.6% 11.8%, 8.4% 9.4%); }
+.tur-sohbet .en-daire { width: 106px; height: 90px; }
+/* 🎮 a game: a crystal, a hexagon with rounded corners and a soft shine */
+.tur-oyun { --sekil: polygon(42.1% 4.3%, 44.7% 3.1%, 47.4% 2.4%, 50% 2.1%, 52.6% 2.4%, 55.3% 3.1%, 57.9% 4.3%, 88.1% 20.7%, 90.5% 22.3%, 92.5% 24.1%, 94% 26.2%, 95.1% 28.5%, 95.8% 31.1%, 96% 34%, 96% 66%, 95.8% 68.9%, 95.1% 71.5%, 94% 73.8%, 92.5% 75.9%, 90.5% 77.7%, 88.1% 79.3%, 57.9% 95.7%, 55.3% 96.9%, 52.6% 97.6%, 50% 97.9%, 47.4% 97.6%, 44.7% 96.9%, 42.1% 95.7%, 11.9% 79.3%, 9.5% 77.7%, 7.5% 75.9%, 6% 73.8%, 4.9% 71.5%, 4.2% 68.9%, 4% 66%, 4% 34%, 4.2% 31.1%, 4.9% 28.5%, 6% 26.2%, 7.5% 24.1%, 9.5% 22.3%, 11.9% 20.7%); }
+.tur-oyun .en-daire { width: 90px; height: 98px; }
+.tur-oyun .en-icerik::after { background: linear-gradient(140deg, rgba(255, 255, 255, .6) 0 14%, rgba(255, 255, 255, .15) 26%, transparent 38%),
+  linear-gradient(320deg, rgba(255, 255, 255, .22), transparent 24%); }
+.tur-oyun .en-harf { font-size: 46px; }
+.en-etap.locked.sekilli .en-icerik::after { opacity: .4; }
+@media (max-width: 420px) {
+  .tur-hikaye .en-daire { width: 104px; height: 73px; }
+  .en-etap { gap: 10px; }
+  .tur-balon .en-daire { width: 86px; height: 79px; }
+  .tur-sohbet .en-daire { width: 92px; height: 78px; }
+  .tur-oyun .en-daire { width: 78px; height: 85px; }
+  .tur-oyun .en-harf { font-size: 40px; }
+}
+/* 🚂 a train: a wide ticket, the picture on the left, a torn-off stub with a dashed line on the right, a notch on either side */
+.tur-tren .en-daire { width: 124px; border-radius: 14px; padding: 5px 34px 5px 5px; background: #fff4e0; }
+.tur-tren .en-daire img { border-radius: 10px; }
+.tur-tren .en-daire::before { content: '🚂'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 26px; text-align: center;
+  font-size: 18px; line-height: 1; }
+.tur-tren .en-daire::after { content: ''; position: absolute; right: 30px; top: 6px; bottom: 6px; border-left: 3px dashed #a9713b; }
+.tur-tren .en-daire { background-image: radial-gradient(circle at 0 50%, #a9713b 0 7px, transparent 7.5px),
+  radial-gradient(circle at 100% 50%, #a9713b 0 7px, transparent 7.5px); }
+.tur-tren .en-daire { background-color: #fff4e0; }
+.en-etap.locked.tur-tren .en-daire::before, .en-etap.locked.tur-tren .en-daire::after { filter: grayscale(1) opacity(.45); }
+@media (max-width: 420px) {
+  .tur-tren .en-daire { width: 108px; height: 78px; padding-right: 30px; }
+  .tur-tren .en-daire::after { right: 27px; }
+}
+/* a drawn etap (ikonlu, etap-ikonlari.js: the bubble, the shell, the oyster, the train): the picture is its own frame, so the state
+   is a soft halo round it (gold and breathing now, light green done, grey locked) and the badge */
+.en-etap.ikonlu .en-daire, .en-etap.ikonlu.done .en-daire, .en-etap.ikonlu.now .en-daire { padding: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
+.ikonlu .en-icerik { display: block; position: absolute; inset: 0; }
+.ikonlu .en-icerik::after { content: none; }
+.ikonlu .ei { display: block; width: 100%; height: 100%; overflow: visible; }
+.ikonlu.done .ei { filter: drop-shadow(0 0 5px rgba(81, 207, 102, .55)); }
+.ikonlu.now .ei { filter: drop-shadow(0 0 7px rgba(255, 183, 3, .8)); animation: en-isik 1.8s ease-in-out infinite; }
+.ikonlu.locked .ei { filter: grayscale(.85) opacity(.55); }
+@keyframes en-isik { 50% { filter: drop-shadow(0 0 12px rgba(255, 183, 3, .95)); transform: scale(1.04); } }
+.tur-balon.ikonlu .en-daire, .tur-balon.ikonlu.sag .en-daire { width: 114px; height: 105px; }
+.tur-sohbet.ikonlu .en-daire { width: 130px; height: 100px; }
+.tur-hikaye.ikonlu .en-daire { width: 132px; height: 118px; }
+.tur-tren.ikonlu .en-daire { width: 150px; height: 103px; padding: 0; background: none; border-radius: 0; }
+.tur-tren.ikonlu .en-daire::before, .tur-tren.ikonlu .en-daire::after { content: none; }
+.ikonlu .en-durum { right: -2px; bottom: 0; }
+.tur-balon.ikonlu .en-durum { right: auto; left: -4px; bottom: 4px; }
+@media (prefers-reduced-motion: reduce) { .ikonlu .ei { animation: none !important; } }
+@media (max-width: 420px) {
+  .tur-balon.ikonlu .en-daire, .tur-balon.ikonlu.sag .en-daire { width: 98px; height: 90px; }
+  .tur-sohbet.ikonlu .en-daire { width: 112px; height: 86px; }
+  .tur-hikaye.ikonlu .en-daire { width: 108px; height: 96px; }
+  .tur-tren.ikonlu .en-daire { width: 130px; height: 89px; }
+}
+/* the island's game (app/english/kosu.js) after the last etap: a larger round picture with Tarçın the fox */
+.en-oyun { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px auto 0; padding: 0; border: 0; background: none; text-align: center;
+  animation: en-in .45s ease-out both; }
+.en-oyun .en-daire { width: 112px; height: 112px; padding: 0; background: radial-gradient(circle at 50% 70%, #ffe7b0, #ffc96b); box-shadow: 0 0 0 5px #ff9f43, 0 8px 18px rgba(40, 60, 60, .22); }
+.en-oyun canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.en-oyun .en-durum { background: #ff8a3d; color: #fff; }
+.en-oyun .en-ad { justify-items: center; text-align: center; }
+.en-oyun .en-ad strong { font-size: 19px; font-weight: 900; color: #173f40; }
+.en-oyun .en-ad small { font-size: 14px; font-weight: 700; color: #5d7471; }
+.en-oyun.locked .en-daire { filter: grayscale(.85) opacity(.6); box-shadow: 0 0 0 4px #d3cbb8, 0 6px 14px rgba(40, 60, 60, .12); }
+.en-oyun.locked .en-durum { background: #e9ecef; color: #868e96; }
+.en-oyun.locked .en-ad { opacity: .6; }
+.en-oyun:not(.locked) .en-daire { animation: en-nabiz 1.8s ease-in-out infinite; }
+.en-oyun.yeni .en-ad small { color: #e8590c; font-weight: 900; }
+.en-oyun.denied { animation: en-salla .4s; }
+.en-oyun:focus-visible { outline: none; }
+.en-oyun:focus-visible .en-daire { outline: 4px solid #ef9739; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .en-oyun, .en-oyun .en-daire { animation: none !important; } }
+/* the badge sits in the picture's bottom inner corner (towards the middle of the path); a speech bubble keeps it bottom left (its
+   peach bubble is bottom right) and a train bottom right (its free corner) */
+.en-etap.sag .en-durum { right: auto; left: -4px; }
+.en-etap.sag.ikonlu .en-durum { right: auto; left: -2px; bottom: 0; }
+.en-etap.tur-balon.ikonlu .en-durum { right: auto; left: -4px; bottom: 4px; }
+.en-etap.tur-tren.ikonlu .en-durum { left: auto; right: -2px; bottom: 0; }
+/* a name too long for the row (koy.js, genis): the card goes under the picture, tucked under its corner, across the row */
+.en-etap.genis { flex-wrap: wrap; row-gap: 0; }
+.en-etap.genis .en-ad { flex: 1 1 100%; margin: -12px 0 0 34px; }
+.en-etap.genis.sag .en-ad { margin: -12px 34px 0 0; }
+/* 0.278.0 (the owner): no badge on the icons; the etap's number is in its card, left of the two lines, vertically centred.
+   The number and the card's thin border are in the kind's colour: teal for word and question etaps, coral for stories and
+   trains, blue for chats and game etaps. Done: the number filled; now and open: outlined (a locked card is faded). */
+.en-etap { --vurgu: #2A8C9E; }
+.en-etap.tur-hikaye, .en-etap.tur-tren { --vurgu: #D96B52; }
+.en-etap.tur-sohbet, .en-etap.tur-oyun { --vurgu: #4A90E2; }
+.en-etap .en-durum { display: none; }
+.en-etap .en-ad { display: flex; align-items: center; gap: 9px; padding: 6px 12px 7px 8px; border: 1.5px solid var(--vurgu);
+  box-shadow: 0 2px 8px rgba(90, 70, 30, .08); }
+.en-yazi { display: grid; gap: 2px; min-width: 0; }
+.en-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--vurgu);
+  background: #fff; color: var(--vurgu); font: 900 14px/1 Nunito, sans-serif; }
+.en-etap.done .en-no { background: var(--vurgu); color: #fff; }

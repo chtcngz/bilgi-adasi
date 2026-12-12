@@ -1,0 +1,55 @@
+/* Hikâye sorusu (app/english/hikaye-sorusu.js): the scene strip, the picture, and the dialogue under the picture.
+   It fills the game window exactly (no scrolling): the picture takes the room the rest leaves (fit() in the game). */
+dialog.soru-game[open]:has(.hk) { display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; height: min(calc(var(--vvh, 100dvh) - 32px), 900px); }
+@media (max-width: 650px), (max-height: 500px) { dialog.soru-game[open]:has(.hk) { height: var(--vvh, 100dvh); } }
+dialog.soru-game:has(.hk) .soru-close { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; float: none; z-index: 3; }
+.soru-game:has(.hk) .soru-stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.hk { --hk-ara: clamp(8px, 1.5vh, 14px); flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: var(--hk-ara);
+  padding-bottom: clamp(8px, 2vh, 18px); font-family: 'Baloo 2', Nunito, sans-serif; user-select: none; -webkit-user-select: none; }
+.hk-ust, .hk-panel, .hk-alt, .hk-sahne-alan { flex: 0 0 auto; }
+.hk-alt { margin-bottom: auto; display: grid; gap: 8px; justify-items: center; }
+.hk-alt:empty { display: none; }
+
+/* the strip: the story's scenes as round stops on a line, the scene now in blue */
+.hk-ust { display: flex; align-items: center; gap: 10px; padding-right: 48px; }
+.hk-serit { flex: 1; display: flex; margin: 0; padding: 0; list-style: none; max-width: 460px; }
+.hk-serit li { position: relative; flex: 1; display: grid; justify-items: center; gap: 2px; }
+.hk-serit li + li::before { content: ''; position: absolute; top: 17px; right: calc(50% + 18px); width: calc(100% - 36px); height: 4px; border-radius: 2px; background: #e3dccd; }
+.hk-serit li.done + li::before, .hk-serit li.done + li.now::before { background: #8cc9a0; }
+.hk-nokta { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 3px solid #e3dccd; font-size: 17px; line-height: 1; filter: grayscale(.6); opacity: .7; }
+.hk-serit li.done .hk-nokta { border-color: #51cf66; filter: none; opacity: 1; }
+.hk-serit li.now .hk-nokta { border-color: #3b7fd9; box-shadow: 0 0 0 4px rgba(59, 127, 217, .2); filter: none; opacity: 1; }
+.hk-sahne-ad { font-size: 13px; font-weight: 700; color: #7b8a88; }
+.hk-serit li.now .hk-sahne-ad { color: #173f40; font-weight: 800; }
+.hk-sayi { flex: none; font: 800 13px Nunito, sans-serif; color: #7b8a88; }
+
+/* the picture: rounded, nothing drawn on it */
+.hk-sahne-alan { display: flex; justify-content: center; min-height: 0; }
+.hk-sahne { max-width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 18px rgba(23, 63, 64, .16); background: #f3ead7; }
+.hk-sahne img { display: block; width: 100%; height: auto; pointer-events: none; }
+
+/* the dialogue under the picture: its rows on the cream ground, no card (diyalog.css: the standard shared with Konuşan Balonlar) */
+.hk-panel { display: grid; gap: clamp(10px, 1.6vh, 14px); width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; outline: none; }
+.hk-avatar { display: grid; place-items: center; overflow: hidden; background: #ffe7a8; font-size: clamp(24px, 4vh, 30px); line-height: 1; }
+.hk-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hk-balon.cevap { animation: hk-gel .35s ease-out; }
+.hk-ses { font-size: .75em; opacity: .7; }
+.hk-sik.yanlis { animation: hk-titre .4s; }
+.hk-sik.dogru { animation: hk-nabiz 1s ease-in-out 2; }
+
+.hk-aciklama { margin: 0; max-width: 640px; padding: 8px 14px; border-radius: 14px; font: 500 clamp(15px, min(4.2vw, 2.2vh), 18px)/1.35 'Baloo 2', Nunito, sans-serif; color: #3e4f4d; }
+.hk-aciklama.iyi { background: #eafbf1; }
+.hk-aciklama.kotu { background: #fff4e0; }
+.hk-aciklama b { color: #1f7a5c; }
+.hk-devam { min-width: 160px; }
+@keyframes hk-titre { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes hk-nabiz { 50% { transform: scale(1.04); } }
+@keyframes hk-gel { from { transform: scale(.85); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .hk-sik, .hk-balon.cevap { animation: none !important; } }
+/* the game's title over the scenes ("7. Etap · Hikâyeyi Tamamla"), as the other games' headings */
+.hk-ust { flex-wrap: wrap; row-gap: 4px; }
+.hk-ust .en-oyun-ad { flex-basis: 100%; margin: 0; font-size: 22px; font-weight: 900; line-height: 1.2; }
+/* a colour pick: the colour words on stones, two rows of four */
+.hk-siklar.secim { grid-template-columns: repeat(4, 1fr); }
+.hk-siklar.secim .dy-tas { padding-inline: 6px; }
+@media (max-width: 420px) { .hk-siklar.secim { grid-template-columns: repeat(2, 1fr); } }

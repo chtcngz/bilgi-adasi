@@ -1,0 +1,155 @@
+/* Aile Ağacı (app/english/aile-agaci.js): Efe's family as a chart of game cards on the app's cream ground. The window and
+   Next Stage are renkler.css's (.rk, .rk-ileri). The chart keeps its shape (its own units, 100 wide and --H high) and is as big
+   as the screen lets it be; its cards and lines are placed in those units, the words sized to the chart (cqw). */
+.aa { gap: 8px; }
+
+/* the bar: it fills a step for every card; Next Stage ▶ comes beside it at the end */
+.aa-ust-satir { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.aa-ilerleme { display: flex; align-items: center; gap: 10px; flex: 1 1 170px; max-width: 420px; min-width: 0; padding: 7px 14px 7px 16px; border-radius: 999px;
+  background: #fffdf6; box-shadow: inset 0 0 0 2px #efe3c2, 0 2px 6px #8a6a2a14; }
+.aa-cubuk { position: relative; flex: 1 1 auto; height: 12px; margin: 0 10px 0 4px; border-radius: 999px; background: #f1ead8;
+  box-shadow: inset 0 1px 2px #0000001a; }
+.aa-dolu { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit;
+  background: linear-gradient(180deg, #ffe17a, #f2b630); transition: width .6s cubic-bezier(.3, .7, .3, 1); }
+.aa-adim { position: absolute; top: 50%; translate: -50% -50%; display: grid; place-items: center; }
+.aa-adim svg { display: block; width: clamp(18px, 5vw, 24px); height: auto; }
+.aa-adim:last-child svg { width: clamp(24px, 6.5vw, 30px); }
+.aa-adim path { fill: #fffdf6; stroke: #e2c66e; stroke-width: 1.6; stroke-linejoin: round; transition: fill .3s; }
+.aa-adim.dolu path { fill: #ffcf33; stroke: #d99a00; }
+.aa-adim.dolu svg { animation: aa-adim .6s cubic-bezier(.3, .7, .4, 1.6); }
+@keyframes aa-adim { 0% { transform: scale(.4) rotate(-30deg); } 70% { transform: scale(1.3); } 100% { transform: none; } }
+.aa-sayi { font-size: 15px; font-weight: 900; color: #6b5a2e; white-space: nowrap; }
+.rk-ileri.aa-ileri { flex: none; padding: 8px 16px; font-size: clamp(14px, 4vw, 19px); }
+.aa-ust-satir { flex-wrap: nowrap; }
+
+/* the screen: the app's cream, a few faint still leaves at its edges */
+.aa-alan { position: relative; flex: 1 1 auto; min-height: 280px; display: grid; place-items: center; overflow: hidden; overflow: clip;
+  border-radius: 22px; isolation: isolate; container-type: size; background: radial-gradient(ellipse at 50% 30%, #fffdf6, #faf6ea 70%);
+  padding-top: clamp(46px, 11vw, 58px); }
+/* the word band: the word of the card last tapped, big, in the space above the chart (the chart gives it its room) */
+.aa-bant { position: absolute; left: 50%; top: 8px; z-index: 6; translate: -50% 0; display: flex; align-items: baseline; gap: .35em; max-width: calc(100% - 16px);
+  margin: 0; padding: .18em .9em .24em; border-radius: 999px; white-space: nowrap; font-size: clamp(20px, 6vw, 30px); line-height: 1.15;
+  background: #fffdf6; box-shadow: inset 0 0 0 2px #f2cc66, 0 3px 10px #8a6a2a1f; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.aa-bant.dolu { opacity: 1; }
+.aa-bant.yeni { animation: aa-bant .45s cubic-bezier(.3, .7, .4, 1.5); }
+@keyframes aa-bant { 0% { scale: .85; } 100% { scale: 1; } }
+.aa-bant b { font-weight: 900; color: #2c4a63; }
+.aa-bant small { font-size: .7em; font-weight: 800; color: #8a6a3a; overflow: hidden; text-overflow: ellipsis; }
+.aa-sus { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .7; }
+
+/* the chart */
+.aa-agac { position: relative; z-index: 1; width: min(calc(100cqw - 14px), calc((100cqh - 14px) * 100 / var(--H))); aspect-ratio: 100 / var(--H);
+  container-type: inline-size; }
+.aa-dallar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.aa-dal { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* a line: thin, round, one soft pastel green-grey; dashed until its card opens, then solid */
+.aa-dal-govde .aa-dal { stroke: #b9cdaa; stroke-width: .75; stroke-dasharray: 1.6 1.6; }
+.aa-dal-govde .aa-dal.acik { stroke-dasharray: none; }
+.aa-dal-isik .aa-dal { stroke: #ffd23c; stroke-width: 1.6; opacity: 0; filter: url(#aa-isilti); transition: opacity .5s; }
+/* the light of descent flows along a person's own path, from the child's top up to the heart above, 1.3 s, then the next */
+.aa-dal-isik .aa-dal.akis { opacity: 1; stroke-dasharray: 1 1; animation: aa-akis 1.3s ease-in-out var(--g, 0s) both, aa-isik 1.6s ease-in-out infinite; }
+@keyframes aa-akis { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* going down (a grandparent, a parent or a ribbon tapped): the same path lit from the heart down to the child */
+.aa-dal-isik .aa-dal.akis.asagi { animation-name: aa-akis-asagi, aa-isik; }
+@keyframes aa-akis-asagi { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
+@keyframes aa-isik { 50% { stroke: #a6e36f; } }
+/* a person the light reaches glows */
+.aa-kart.soy .aa-yuz { box-shadow: 0 0 0 calc(var(--w) * .02cqw + 2px) #ffd23c, 0 0 calc(var(--w) * .1cqw + 6px) #ffd23caa; transition: box-shadow .4s; }
+.aa-aile.soy .aa-yuz { box-shadow: none; }
+.aa-aile.soy .aa-kurdele { filter: drop-shadow(0 0 8px #ffd23c); }
+/* the little flowers of the generations: at a split and over each child's card; they glow as the light passes */
+.aa-cicek-ic { transform-box: fill-box; transform-origin: 50% 50%; }
+.aa-cicek .orta { fill: #fff6d6; }
+.aa-cicek.sari .yaprak { fill: #ffd23c; } .aa-cicek.sari .orta { fill: #f29a1a; }
+.aa-cicek.mercan .yaprak { fill: #f7a08c; }
+.aa-cicek.mavi .yaprak { fill: #8cc8f0; }
+.aa-cicek.mor .yaprak { fill: #b48be0; }
+.aa-cicek.parla .aa-cicek-ic { animation: aa-cicek .9s ease-in-out; }
+@keyframes aa-cicek { 40% { transform: scale(1.6); filter: drop-shadow(0 0 1.2px #ffd23c) brightness(1.15); } 100% { transform: none; } }
+
+.aa-taraf { position: absolute; top: 0; translate: -50% -10%; padding: .3cqw 2cqw; border-radius: 999px; white-space: nowrap;
+  font-size: 2.7cqw; font-weight: 900; color: #7a6a3e; background: #fff8e6; box-shadow: inset 0 0 0 1px #efe0b8; }
+
+/* a card: placed on the chart by its middle; it turns over in its own place, a little forward while it turns (donuyor) */
+.aa-kart { position: absolute; z-index: 2; translate: -50% -50%; perspective: 700px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transform: scale(1); transition: transform .4s cubic-bezier(.2, .8, .25, 1); }
+.aa-kart.donuyor { z-index: 5; transform: scale(1.05); }
+/* the card tapped: a little bigger and forward, a gold glow, while its light flows; then softly back */
+.aa-kart.one { z-index: 6; transform: scale(1.12); transition-duration: .45s; }
+.aa-kart.one .aa-yuz { box-shadow: 0 0 0 calc(var(--w) * .02cqw + 2px) #ffd23c, 0 calc(var(--w) * .05cqw + 4px) calc(var(--w) * .12cqw + 8px) #c9900066; }
+.aa-aile.one .aa-yuz { box-shadow: none; }
+.aa-aile.one .aa-kurdele { filter: drop-shadow(0 0 8px #ffd23c); }
+.aa-kart:focus { outline: none; }
+.aa-kart:focus-visible .aa-yuz { outline: 3px solid #2f7cf6; outline-offset: 2px; }
+.aa-ic { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.3, .7, .3, 1); }
+.aa-kart.acik .aa-ic { transform: rotateY(180deg); }
+.aa-kart.ben .aa-ic, .aa-kart.ben .aa-arka { transform: none; }
+/* soft rounded corners and a little 3D depth along the bottom edge */
+.aa-yuz { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: calc(var(--w) * .12cqw); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 calc(var(--w) * .025cqw + 1px) 0 var(--kenar, #e6d6ac), 0 calc(var(--w) * .05cqw + 2px) calc(var(--w) * .06cqw + 2px) #6a5a2a26; }
+
+/* the closed side: warm cream and gold, the English big, its Turkish small, the beating Aç */
+.aa-on { --kenar: #e6c36a; gap: calc(var(--w) * .02cqw); padding: 4%; text-align: center; background: linear-gradient(170deg, #fffdf3, #fff0c9);
+  border: calc(var(--w) * .015cqw + 1px) solid #f2cc66; }
+.aa-on b { font-size: var(--fs); font-weight: 900; line-height: 1.05; color: #2c4a63; }
+.aa-on small { font-size: max(calc(var(--fs) * .62), 2.4cqw); font-weight: 800; line-height: 1.1; color: #8a6a3a; }
+.aa-ac { margin-top: 6%; padding: calc(var(--w) * .018cqw) calc(var(--w) * .09cqw); border-radius: 999px; font-style: normal;
+  font-size: calc(var(--w) * .07cqw + 3px); font-weight: 900; color: #fff; background: linear-gradient(180deg, #ffb340, #f0761c);
+  box-shadow: 0 2px 0 #b9520c; animation: aa-nabiz 1.4s ease-in-out infinite; }
+@keyframes aa-nabiz { 0%, 100% { transform: scale(1); box-shadow: 0 2px 0 #b9520c, 0 0 0 0 #ffa53a80; }
+  50% { transform: scale(1.09); box-shadow: 0 2px 0 #b9520c, 0 0 0 calc(var(--w) * .04cqw) #ffa53a00; } }
+
+/* the open side: the portrait fills a big round frame (blue a man or a boy, coral a woman or a girl, gold Efe), the words
+   under it; a tap on it hops it (zipla) */
+.aa-kart { --cerceve: #8fbde8; --zemin: #eaf3fc; }
+.aa-kart.cins-k { --cerceve: #f39a85; --zemin: #fdeee8; }
+.aa-kart.ben { --cerceve: #f2b630; --zemin: #fff5d6; }
+.aa-arka { --kenar: #e4dccb; transform: rotateY(180deg); justify-content: flex-start; padding-top: 7%; background: #fffefb;
+  border: calc(var(--w) * .012cqw + 1px) solid #efe7d6; }
+.aa-kart.ben .aa-arka { --kenar: #e0a520; background: linear-gradient(180deg, #fffbea, #fff1c4); border-color: #f2c34a; }
+.aa-kutu { position: relative; flex: 0 0 auto; width: 72%; aspect-ratio: 1; }
+.aa-cerceve { position: absolute; inset: 0; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: var(--zemin);
+  box-shadow: 0 0 0 calc(var(--w) * .03cqw + 1px) var(--cerceve), 0 calc(var(--w) * .02cqw) calc(var(--w) * .05cqw) calc(var(--w) * .02cqw) #6a5a2a22; }
+.aa-cerceve img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.aa-arka.zipla { animation: aa-zipla .55s cubic-bezier(.3, .7, .4, 1.4); }
+@keyframes aa-zipla { 0% { translate: 0 0; scale: 1; } 35% { translate: 0 -7%; scale: 1.04; } 60% { translate: 0 0; scale: .98 1.02; } 100% { translate: 0 0; scale: 1; } }
+.aa-rozet-ben { position: absolute; right: 5%; top: 4%; font-style: normal; font-size: calc(var(--w) * .13cqw); line-height: 1;
+  filter: drop-shadow(0 1px 1px #a0700033); }
+.aa-etiket { flex: 1 1 auto; min-height: 0; max-width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; line-height: 1.05; padding: 0 4%; }
+.aa-etiket b { font-size: calc(var(--fs) * .8); font-weight: 900; color: #2c4a63; }
+.aa-etiket small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(calc(var(--fs) * .52), 2.1cqw);
+  font-weight: 800; color: #8a7a5a; }
+.aa-kart.ben .aa-etiket b { font-size: calc(var(--w) * .15cqw); color: #a06a00; }
+.aa-kart.ben .aa-etiket small { font-size: calc(var(--w) * .09cqw); color: #b88a1a; }
+
+/* the family ribbon at the top of etap 1: asleep (muted) until the five are open, then it opens by itself and shines, gold
+   with rays; as wide as its words (never cut at its notched ends) */
+.aa-aile .aa-yuz { border: 0; background: none; box-shadow: none; overflow: visible; }
+.aa-kurdele { position: relative; display: flex; align-items: center; justify-content: center; gap: .35em; width: fit-content; max-width: 92%;
+  height: 78%; padding: 0 1.3em; font-size: var(--fs); clip-path: polygon(0 0, 100% 0, 93% 50%, 100% 100%, 0 100%, 7% 50%);
+  background: linear-gradient(180deg, #fff6d8, #f9e2a0); box-shadow: inset 0 0 0 2px #e9c45a; }
+.aa-kurdele::before { content: ''; position: absolute; inset: 7% 9%; border-radius: 6px; border: 1.5px solid #f6d77a; pointer-events: none; }
+.aa-kurdele > * { line-height: 1; white-space: nowrap; flex: none; }
+.aa-kurdele b { font-size: 1em; font-weight: 900; color: #7a5a14; }
+.aa-kurdele small { font-size: .78em; font-weight: 900; color: #8a6a22; }
+.aa-aile .aa-arka .aa-kurdele { background: linear-gradient(180deg, #ffe58a, #f6c234); }
+.aa-aile.kilit { cursor: default; filter: grayscale(.6) opacity(.55); }
+.aa-aile.parla .aa-arka { filter: drop-shadow(0 0 0 #ffd23c); animation: aa-parla 1.1s ease-in-out .5s 3; }
+@keyframes aa-parla { 50% { filter: drop-shadow(0 0 10px #ffd23c) brightness(1.08); } }
+.aa-isinlar { position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; translate: -50% -50%; z-index: -1; border-radius: 50%; opacity: 0;
+  pointer-events: none; background: repeating-conic-gradient(from 0deg, #ffe27a55 0 10deg, transparent 10deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); transition: opacity .8s; }
+.aa-aile.acik .aa-isinlar { opacity: 1; animation: aa-isinlar 18s linear infinite; }
+@keyframes aa-isinlar { to { rotate: 360deg; } }
+
+/* every card open: leaves and flowers fall */
+.aa-yagmur { position: absolute; inset: 0; z-index: 41; pointer-events: none; overflow: hidden; }
+.aa-yagmur i { position: absolute; top: -40px; font-style: normal; font-size: 26px; animation: aa-yagmur var(--t) ease-in var(--g) both; }
+@keyframes aa-yagmur { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--x), calc(100cqh + 60px)) rotate(400deg); opacity: .9; } }
+
+/* the etap's picture on the path */
+.aa-rozet { position: absolute; inset: 8%; display: grid; place-items: center; }
+.aa-rozet svg { width: 100%; height: 100%; }
+.en-etap.locked .aa-rozet { filter: grayscale(1) opacity(.45); }

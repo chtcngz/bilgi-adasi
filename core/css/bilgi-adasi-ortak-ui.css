@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Bilgi Adası · the shared button kit and the no-scroll window of Genel Kültür Koyu's seven islands
+   (Analog Saat, Dijital Saat, Yönler ve Harita, Paralar ve Ölçme, Takvim, Mevsimler, Romen Rakamları).
+   One file for all seven: every island's lessons and games run in #genel-game (the two clock islands) or
+   #kesif-game (the five topic islands), and every rule here is scoped to those two windows, so the rest of
+   the app (the map, Elif Ba, English, the question islands) keeps its own look and its own scrolling.
+   The kit's icons are files: assets/images/genel-kultur/ui/ (kapat, ses, ipucu, tekrar, defter, akvaryum,
+   geri, ileri, tik; gkSanat.kit(ad) gives one as an <img>). core/js/ortak-ui.js scales a window's content
+   down when even the shrunk scene cannot make it fit, so nothing ever scrolls.
+   ========================================================================== */
+
+:is(#genel-game, #kesif-game) {
+  --ba-cream: #FFF9F0;
+  --ba-card: #FFFDF7;
+  --ba-wood-light: #F3DEC0;
+  --ba-wood-mid: #D4A373;
+  --ba-wood-dark: #A67244;
+  --ba-ink: #4A3728;
+  --ba-ink-soft: #7A5C43;
+  --ba-gold: #FFB703;
+  --ba-gold-shadow: #C78200;
+  --ba-green: #52B788;
+  --ba-green-shadow: #2D7A56;
+  --ba-coral: #FF6B6B;
+  --ba-coral-shadow: #C44242;
+  --ba-sky: #4EA8DE;
+  --ba-sky-shadow: #2B72A1;
+  --ba-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ba-gap: clamp(6px, 1.2vmin, 12px);
+}
+
+/* ==========================================================================
+   1. No scrolling: the page behind is locked and the window always fits the screen
+   ========================================================================== */
+html:has(:is(#genel-game, #kesif-game)[open]),
+html:has(:is(#genel-game, #kesif-game)[open]) body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+:is(#genel-game, #kesif-game)[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(1040px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  /* fit-content, not auto: with inset 0 an auto height would stretch the window to the whole screen */
+  height: fit-content;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+:is(#genel-game, #kesif-game)[open] *,
+:is(#genel-game, #kesif-game)[open] *::before,
+:is(#genel-game, #kesif-game)[open] *::after { box-sizing: border-box; }
+
+/* the clock islands: the stage and its shell take the height the window has */
+#genel-game[open] > #genel-stage { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; overflow: hidden; }
+#genel-game[open] > #genel-stage > * { flex: none; }
+#genel-game[open] > #genel-stage > .gk-kabuk { flex: 1 1 auto; min-height: 0; }
+
+/* the topic islands: head, then the lesson, the game or the notebook */
+#kesif-game[open] > .kz-head { flex: none; }
+#kesif-game[open] > #kz-ders:not([hidden]),
+#kesif-game[open] > #kz-oyun:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+#kesif-game[open] > #kz-ders > * { flex: none; }
+#kesif-game[open] > #kz-ders > .gk-kabuk { flex: 1 1 auto; min-height: 0; }
+#kesif-game[open] #kz-oyun > * { flex: none; }
+#kesif-game[open] #kz-oyun > #kz-sahne { flex: 0 1 auto; min-height: 0; }
+/* the notebook is a list of every fact: only it may scroll, inside the window */
+#kesif-game[open] > #kz-defter:not([hidden]) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+/* a lesson shell: the scene gives up height first; the bars above and below keep theirs */
+:is(#genel-game, #kesif-game) .gk-kabuk { display: flex; flex-direction: column; min-height: 0; overflow: hidden; gap: var(--ba-gap); }
+:is(#genel-game, #kesif-game) .gk-kabuk > * { flex: none; min-width: 0; }
+:is(#genel-game, #kesif-game) .gk-kabuk > .gk-sahne { flex: 1 1 auto; min-height: 120px; }
+:is(#genel-game, #kesif-game) .gk-sahne-icerik { justify-content: safe center; align-content: safe center; }
+
+/* phones (and short landscape screens): the whole screen, the scene takes what the bars leave */
+@media (max-width: 640px), (max-height: 560px) {
+  :is(#genel-game, #kesif-game)[open] {
+    width: 100vw; max-width: 100vw;
+    height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh;
+    margin: 0; border-radius: 0; border-width: 0;
+    padding: 8px 10px 10px;
+  }
+  #kesif-game[open] #kz-oyun > #kz-sahne { flex: 1 1 auto; aspect-ratio: auto; min-height: 160px; max-height: 120vw; }
+  :is(#genel-game, #kesif-game) .gk-kabuk > .gk-sahne { min-height: 140px; }
+}
+
+/* ==========================================================================
+   2. Main buttons: Devam Et (honey), Kontrol Et (mint), Geri (wood), Tekrar İzle (sky)
+   ========================================================================== */
+:is(#genel-game, #kesif-game) :is(.ba-btn, .gk-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: clamp(44px, 6.2dvh, 54px);
+  padding: 0 clamp(16px, 3vw, 26px);
+  border-radius: 999px;
+  border: 2.8px solid var(--ba-ink);
+  font-weight: 800;
+  font-size: clamp(0.92rem, 2.2vmin, 1.12rem);
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .16s var(--ba-spring), box-shadow .16s ease, filter .16s ease;
+}
+:is(#genel-game, #kesif-game) :is(.ba-btn, .gk-btn):active:not(:disabled) { transform: translateY(2px); }
+:is(#genel-game, #kesif-game) :is(.ba-btn, .gk-btn):disabled { opacity: .5; cursor: not-allowed; }
+
+:is(#genel-game, #kesif-game) :is(.ba-btn-primary, .gk-btn-birincil) {
+  background: linear-gradient(180deg, #FFD45A 0%, #F4A91F 100%); color: #FFFDF7;
+  text-shadow: 0 1px 0 rgba(74, 55, 40, .35);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), 0 2px 0 color-mix(in srgb, var(--ba-gold-shadow) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+}
+:is(#genel-game, #kesif-game) :is(.ba-btn-primary, .gk-btn-birincil):active:not(:disabled) { box-shadow: 0 1px 0 color-mix(in srgb, var(--ba-gold-shadow) 45%, transparent); }
+
+:is(#genel-game, #kesif-game) .ba-btn-success {
+  background: linear-gradient(180deg, #74D39B 0%, #41A96E 100%); color: #FFFDF7;
+  text-shadow: 0 1px 0 rgba(34, 87, 58, .4);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 2px 0 color-mix(in srgb, var(--ba-green-shadow) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+}
+:is(#genel-game, #kesif-game) .ba-btn-success:active:not(:disabled) { box-shadow: 0 1px 0 color-mix(in srgb, var(--ba-green-shadow) 45%, transparent); }
+
+/* Geri is wood wherever it is (the lessons give it .gk-btn-ikincil .gk-geri) */
+:is(#genel-game, #kesif-game) :is(.ba-btn-wood, .gk-btn-hafif, .gk-btn.gk-geri) {
+  background: linear-gradient(180deg, #FFF5E2 0%, #E7CBA1 100%); color: var(--ba-ink); text-shadow: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 2px 0 color-mix(in srgb, var(--ba-wood-dark) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+}
+:is(#genel-game, #kesif-game) :is(.ba-btn-wood, .gk-btn-hafif, .gk-btn.gk-geri):active:not(:disabled) { box-shadow: 0 1px 0 color-mix(in srgb, var(--ba-wood-dark) 45%, transparent); }
+
+:is(#genel-game, #kesif-game) :is(.ba-btn-info, .gk-btn-ikincil):not(.gk-geri) {
+  background: linear-gradient(180deg, #7BC6F2 0%, #3E95CC 100%); color: #FFFDF7;
+  text-shadow: 0 1px 0 rgba(27, 79, 114, .4);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 2px 0 color-mix(in srgb, var(--ba-sky-shadow) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+}
+:is(#genel-game, #kesif-game) :is(.ba-btn-info, .gk-btn-ikincil):not(.gk-geri):active:not(:disabled) { box-shadow: 0 1px 0 color-mix(in srgb, var(--ba-sky-shadow) 45%, transparent); }
+
+/* ==========================================================================
+   3. Round wooden icon buttons: Kapat, Ses, İpucu, Tekrar, Defter, Akvaryum
+   ========================================================================== */
+:is(#genel-game, #kesif-game) :is(.ba-icon-btn, .soru-close, .gk-ses-btn, .kz-dinle, .kz-defter-ac) {
+  width: clamp(40px, 5.8vmin, 48px);
+  height: clamp(40px, 5.8vmin, 48px);
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid var(--ba-wood-dark);
+  display: inline-grid; place-items: center;
+  padding: 6px;
+  color: #FFFDF7;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), 0 2px 0 rgba(74, 55, 40, .12), 0 5px 12px -5px rgba(74, 55, 40, .38);
+  transition: transform .16s var(--ba-spring), box-shadow .16s ease;
+}
+:is(#genel-game, #kesif-game) :is(.ba-icon-btn, .soru-close, .gk-ses-btn, .kz-dinle, .kz-defter-ac):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(74, 55, 40, .25);
+}
+:is(#genel-game, #kesif-game) :is(.ba-icon-btn, .gk-ses-btn, .kz-dinle, .kz-defter-ac) > :is(img, svg) { width: 100%; height: 100%; display: block; }
+
+:is(#genel-game, #kesif-game) :is(.ba-icon-close, .soru-close) { background: linear-gradient(180deg, #FF8E84 0%, #E8584F 100%); }
+/* the close button's × is the kit's kapat.svg (base.css draws it as a mask of currentColor) */
+:is(#genel-game, #kesif-game) .soru-close::before {
+  width: 72%; height: 72%;
+  background: url("../../assets/images/genel-kultur/ui/kapat.svg") center / contain no-repeat;
+  -webkit-mask: none; mask: none;
+}
+:is(#genel-game, #kesif-game) :is(.ba-icon-sound, .gk-ses-btn, .kz-dinle) { background: linear-gradient(180deg, #7AC6F2 0%, #3F96CD 100%); }
+:is(#genel-game, #kesif-game) .ba-icon-hint { background: linear-gradient(180deg, #FFE285 0%, #F4B942 100%); }
+:is(#genel-game, #kesif-game) .ba-icon-replay { background: linear-gradient(180deg, #F8E8CC 0%, #DFBD8C 100%); }
+:is(#genel-game, #kesif-game) :is(.ba-icon-notebook, .kz-defter-ac) { background: linear-gradient(180deg, #6BD4C8 0%, #2AA89B 100%); }
+:is(#genel-game, #kesif-game) .ba-icon-aquarium { background: linear-gradient(180deg, #88D8F7 0%, #4EA8DE 100%); }
+/* speaking: the sound button's rings keep the kit's sky colour */
+:is(#genel-game, #kesif-game) .gk-ses-btn.konusuyor::before,
+:is(#genel-game, #kesif-game) .gk-ses-btn.konusuyor::after { border-color: var(--ba-sky); }
+
+/* ==========================================================================
+   4. Option cards (A/B/C/D) and the game's tool buttons
+   ========================================================================== */
+:is(#genel-game, #kesif-game) .gk-secenekler { gap: clamp(8px, 1.3vmin, 12px); }
+:is(#genel-game, #kesif-game) :is(.gk-secenek, #kz-aletler > button:not(.primary):not(.primary-action)) {
+  min-height: clamp(46px, 6.4dvh, 58px);
+  border-radius: 18px;
+  border: 2.8px solid var(--ba-wood-mid);
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF0DE 100%);
+  color: var(--ba-ink);
+  font-weight: 800;
+  box-shadow: 0 2px 0 rgba(201, 169, 129, .5), 0 6px 14px -6px rgba(74, 55, 40, .3);
+  transition: transform .16s var(--ba-spring), box-shadow .16s ease;
+}
+:is(#genel-game, #kesif-game) :is(.gk-secenek, #kz-aletler > button):active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(201, 169, 129, .5);
+}
+#kesif-game #kz-aletler > :is(button.primary, button.primary-action) {
+  border-radius: 999px;
+  border: 2.8px solid var(--ba-ink);
+  background: linear-gradient(180deg, #FFD45A 0%, #F4A91F 100%);
+  color: #FFFDF7; text-shadow: 0 1px 0 rgba(74, 55, 40, .35);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), 0 2px 0 color-mix(in srgb, var(--ba-gold-shadow) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+}
+:is(#genel-game, #kesif-game) :is(.gk-secenek.gk-dogru, #kz-aletler button.dogru) {
+  background: linear-gradient(180deg, #E8FAEE 0%, #C7F0D6 100%);
+  border-color: var(--ba-green);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--ba-green-shadow) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+  color: #1B4D30;
+}
+:is(#genel-game, #kesif-game) :is(.gk-secenek.gk-yanlis, #kz-aletler button.yanlis) {
+  background: #FFF0EE;
+  border-color: var(--ba-coral);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--ba-coral-shadow) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+  color: var(--ba-ink);
+}
+/* the till's Geri al / Temizle / Tamam row: the kit's pills (wood, Tamam honey), soft shadows */
+#kesif-game .cs-islemler > button {
+  min-height: clamp(42px, 6dvh, 50px);
+  padding: 0 clamp(14px, 2.6vw, 22px);
+  border-radius: 999px;
+  border: 2.4px solid var(--ba-wood-dark);
+  background: linear-gradient(180deg, #FFF8EA 0%, #EED7B3 100%);
+  color: var(--ba-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 2px 0 color-mix(in srgb, var(--ba-wood-dark) 40%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .35);
+  transition: transform .16s var(--ba-spring), box-shadow .16s ease, filter .16s ease;
+}
+#kesif-game .cs-islemler > button:hover:not(:disabled) { background: linear-gradient(180deg, #FFFBF2 0%, #F2DEBE 100%); filter: none; }
+#kesif-game .cs-islemler > button.primary-action {
+  border-color: var(--ba-gold-shadow);
+  background: linear-gradient(180deg, #FFD45A 0%, #F4A91F 100%);
+  color: #FFFDF7; text-shadow: 0 1px 0 rgba(74, 55, 40, .35);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), 0 2px 0 color-mix(in srgb, var(--ba-gold-shadow) 45%, transparent), 0 6px 14px -6px rgba(74, 55, 40, .38);
+}
+#kesif-game .cs-islemler > button.primary-action:hover:not(:disabled) { background: linear-gradient(180deg, #FFDB70 0%, #F6B232 100%); }
+#kesif-game .cs-islemler > button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(74, 55, 40, .15); }
+
+/* ==========================================================================
+   5. Bilge, the guide: the painted picture stays in its own place, never over the question
+   ========================================================================== */
+#kesif-game #kz-rehber { overflow: visible; }
+#kesif-game #kz-rehber > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+:is(#genel-game, #kesif-game) .gk-maskot > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+:is(#genel-game, #kesif-game) .gk-rehber-bar { position: relative; }
+:is(#genel-game, #kesif-game) .gk-rehber-bar > .gk-balon { position: relative; z-index: 1; min-width: 0; }
+#kesif-game .kz-mission > #kz-gorev { position: relative; z-index: 1; min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#genel-game, #kesif-game) :is(.ba-btn, .gk-btn, .ba-icon-btn, .gk-secenek, #kz-aletler > button) { transition: none !important; }
+}

@@ -1,0 +1,321 @@
+/* ==========================================================================
+   BİLGİ ADASI · BÖLÜM 1: ANALOG SAAT ADASI — "MASALSI KAŞİF ATÖLYESİ" TEMASI
+   Mobil 60fps & Dokunsal (Tactile) Çocuk UI Katmanı
+   ========================================================================== */
+
+:root {
+  --ba-bg-cream: #FFF9F0;
+  --ba-bg-card: #FFFDF7;
+  --ba-bg-wood: #E8D5B7;
+  --ba-ink: #4A3728;
+  --ba-ink-soft: #7A5C43;
+  --ba-akrep: #FF6B6B;      /* Kısa & Kalın Mercan — SAAT */
+  --ba-yelkovan: #2EC4B6;   /* Uzun & Zarif Turkuaz — DAKİKA */
+  --ba-bal: #FFB703;
+  --ba-yesil: #52B788;
+  --ba-gok: #4EA8DE;
+  --ba-border-dashed: #D9C3A3;
+  --ba-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ba-shadow-soft: 0 8px 20px rgba(74, 55, 40, 0.12);
+  --ba-shadow-btn: 0 5px 0 #B87630;
+}
+
+/* Kart & Sahne Kabuğu */
+.ba-analog-stage {
+  position: relative;
+  border-radius: 24px;
+  border: 3px dashed var(--ba-border-dashed);
+  background-color: var(--ba-bg-cream);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--ba-shadow-soft);
+  overflow: hidden;
+  contain: layout paint; /* Mobil repaint izolasyonu */
+}
+
+/* 60fps Saat İbreleri */
+.saat-analog {
+  touch-action: none; /* Mobilde ibre çevirirken sayfanın kaymasını engeller */
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 8px 14px rgba(74, 55, 40, 0.16));
+}
+
+.saat-el {
+  transform-origin: 0px 0px;
+  transition: transform 0.55s var(--ba-spring);
+  will-change: transform;
+}
+
+/* Sürüklerken anlık tepki (gecikmesiz parmak takibi) */
+.saat-analog.is-dragging .saat-el {
+  transition: none;
+}
+
+/* Hedef Sayı İpucu Parıltısı (GPU opacity + scale) */
+@keyframes ba-pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+.saat-hedef-halka {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ba-pulse-glow 1.6s ease-in-out infinite;
+}
+
+/* Bilge Maskot Tepki Animasyonları */
+@keyframes ba-bilge-hop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-14px) scale(1.06); }
+  75% { transform: translateY(2px) scale(0.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes ba-bilge-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.ba-bilge {
+  width: clamp(88px, 18vw, 136px);
+  height: auto;
+  will-change: transform;
+  animation: ba-bilge-float 3.6s ease-in-out infinite;
+}
+.ba-bilge.is-celebrating {
+  animation: ba-bilge-hop 0.65s var(--ba-spring) 2;
+}
+
+/* Dokunsal (Tactile) 3D Çocuk Butonları (min 48px dokunma alanı) */
+.ba-btn-choice {
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: 18px;
+  border: 3px solid var(--ba-ink);
+  background: var(--ba-bg-card);
+  color: var(--ba-ink);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.6vw, 1.2rem);
+  box-shadow: 0 5px 0 #D9C3A3;
+  transition: transform 0.18s var(--ba-spring), box-shadow 0.18s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+.ba-btn-choice:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #D9C3A3;
+}
+.ba-btn-choice.is-correct {
+  background: #D8F3DC;
+  border-color: var(--ba-yesil);
+  box-shadow: 0 5px 0 var(--ba-yesil);
+}
+.ba-btn-choice.is-wrong {
+  background: #FFE5E5;
+  border-color: var(--ba-akrep);
+  animation: ba-gentle-shake 0.35s ease;
+}
+
+@keyframes ba-gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Saat Kulesi + Canlı SVG Saat Yerleşimi
+   Ölçüm (saat-kulesi-cerceve.webp, 768×1024): boş krem pencere x 309–463, y 404–557 → merkez %50.26 / %46.92,
+   çap görsel genişliğinin %20.2'si. Saat bu boyda okunamayacak kadar küçük kaldığı için çerçeve kulenin üst kısmını
+   (x 190–580, y 20–660: çatı, fırıldak, saat katı) gösterir; yuva kadranın krem yüzünü (r 90 / 112) pencereye oturtur. */
+.ba-clock-tower-wrap {
+  position: relative;
+  width: min(320px, 84vw);
+  aspect-ratio: 390 / 640;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.ba-clock-tower-bg {
+  position: absolute;
+  left: -48.72%;          /* -190 / 390 */
+  top: -3.125%;           /* -20 / 640 */
+  width: 196.92%;         /* 768 / 390 */
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+/* Kuledeki boş dairesel pencerenin kesin konumu (kırpılmış çerçevede) */
+.ba-clock-tower-dial-slot {
+  position: absolute;
+  left: 50.32%;           /* (386 - 190) / 390 */
+  top: 71.88%;            /* (480 - 20) / 640 */
+  width: 49.5%;           /* 154 px pencere × 112/90 → 193 / 390 */
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+}
+
+/* Dar ya da kısa ekranda (telefon, 1280×800 tablet/TV) kule daha sıkı kırpılır: çatının alt kısmı ve saat katı (x 190–580, y 300–640),
+   böylece saat, Bilge'nin balonu ve düğmelerle birlikte tek ekrana sığar. */
+@media (max-width: 560px), (max-height: 900px) {
+  .ba-clock-tower-wrap { aspect-ratio: 390 / 340; }
+  .ba-clock-tower-bg { top: -88.24%; }          /* -300 / 340 */
+  .ba-clock-tower-dial-slot { top: 52.94%; }   /* (480 - 300) / 340 */
+}
+
+/* ==========================================================================
+   Tek ekran düzeni (0.328.1): pencere ekranı doldurur ve hiç kaymaz. Başlık, Bilge'nin balonu, görev alanı ve
+   alt düğmeler kendi boylarını alır; sahne kalan yeri doldurur (container: gksahne) ve saat ya da kule sahneye
+   sığacak kadar büyür ya da küçülür. Saat hep kare kalır: ibreye dokunma ve sürükleme ölçüleri bozulmaz.
+   ========================================================================== */
+#genel-game[open]:has(> .soru-stage > .gk-kabuk.ba-analog) {
+  display: flex;
+  flex-direction: column;
+  height: min(820px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 20px 24px;
+  overflow: hidden;
+}
+/* kapatma düğmesi köşede durur: yüzen düğme kabuğu 44 px daraltıyordu */
+#genel-game:has(> .soru-stage > .gk-kabuk.ba-analog) > .soru-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 5;
+  float: none;
+  margin: 0;
+}
+#genel-game:has(> .soru-stage > .gk-kabuk.ba-analog) > .soru-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* this layout always fits, so gkMotor's zoom-down fallback (ekranaSigdir) must not shrink it by a pixel's rounding */
+.gk-kabuk.ba-analog { flex: 1 1 auto; min-height: 0; zoom: 1 !important; }
+.ba-analog > .gk-sahne {
+  flex: 1 1 0;
+  min-height: 120px;
+  container: gksahne / size;
+}
+.ba-analog > .gk-alan, .ba-analog > .gk-alt-bar, .ba-analog > .gk-ust, .ba-analog > .gk-rehber-bar { flex: none; }
+.ba-analog .gk-sahne-icerik {
+  --pay: 0px;
+  min-height: 0;
+  height: 100%;
+  padding: 10px;
+  align-content: center;
+  overflow: hidden;
+}
+/* saat ve kule, sahnenin boyuna ve enine sığar; --pay saatin altındaki etiket ve düğmeye ayrılan yer */
+.ba-analog .saat-sahne-kolon { gap: 8px; }
+.ba-analog .saat-sahne-kolon:has(> .saat-etiket-kutu, > .kule-dijital-rozet) { --pay: 56px; }
+/* "Tekrar izle" sahnenin sağ üst köşesinde durur: saatin altından yer yemez */
+.ba-analog .gk-sahne-icerik .saat-mini-btn { position: absolute; top: 8px; right: 8px; z-index: 2; min-height: 38px; padding: 4px 10px; font-size: 13.5px; }
+.ba-analog .gk-sahne-icerik .saat-mini-btn .gk-btn-ikon { width: 18px; height: 18px; }
+.ba-analog .gk-atla { min-height: 34px; padding: 2px 10px; }
+.ba-analog .gk-ornek-secici { gap: 4px; }
+.ba-analog .saat-ikili-etiket:has(> .saat-etiket-kutu) { --pay: 54px; }
+.ba-analog .saat-etiket-kutu { font-size: 14.5px; padding: 6px 12px; max-width: 100%; }
+.ba-analog .gk-sahne-icerik .saat-analog { width: min(300px, 100cqw - 20px, 100cqh - 20px - var(--pay)); }
+.ba-analog .gk-sahne-icerik .saat-ikili { flex-wrap: nowrap; gap: 10px; }
+.ba-analog .gk-sahne-icerik .saat-ikili .saat-analog { width: min(210px, 50cqw - 20px, 100cqh - 20px - var(--pay)); }
+.ba-analog .gk-sahne-icerik .saat-ikili .saat-dijital { width: min(212px, 50cqw - 20px); }
+/* kule: kırpılmış saat katı (390 × 340); sahne uzunsa çatısıyla birlikte (390 × 640) */
+.ba-analog .ba-clock-tower-wrap { aspect-ratio: 390 / 340; }
+.ba-analog .ba-clock-tower-bg { top: -88.24%; }
+.ba-analog .ba-clock-tower-dial-slot { top: 52.94%; }
+.ba-analog div.ba-clock-tower-wrap,
+.ba-analog div.ba-clock-tower-wrap.kucuk { width: min(300px, 100cqw - 20px, (100cqh - 20px - var(--pay)) * 1.147); }
+@container gksahne (min-height: 560px) {
+  .ba-analog .ba-clock-tower-wrap { aspect-ratio: 390 / 640; }
+  .ba-analog .ba-clock-tower-bg { top: -3.125%; }
+  .ba-analog .ba-clock-tower-dial-slot { top: 71.88%; }
+  .ba-analog div.ba-clock-tower-wrap,
+  .ba-analog div.ba-clock-tower-wrap.kucuk { width: min(300px, 100cqw - 20px, (100cqh - 20px - var(--pay)) * 0.609); }
+}
+/* görev alanı sıkı durur: sahneye, yani saate yer kalsın */
+.ba-analog .saat-kur-alt { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; }
+/* cevap verilince yalnızca doğru seçenek (ve yanlış seçilen) kalır, tek sıraya dizilir: açıklama kartı saati küçültmez */
+.ba-analog .gk-secenekler:has(.gk-dogru) .gk-secenek:not(.gk-dogru):not(.gk-yanlis) { display: none; }
+.ba-analog .gk-secenekler:has(.gk-dogru) { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+/* durak sonu: kupa yıldızların yanında, bilgiler ve düğmeler sıkı; hepsi tek ekrana sığar */
+.ba-analog .gk-kutlama {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "kupa yildiz" "kupa sonuc";
+  align-items: center;
+  justify-items: center;
+  gap: 4px 14px;
+  padding: 10px 18px;
+  max-height: 100%;
+}
+.ba-analog .gk-kutlama-kupa { grid-area: kupa; width: min(86px, 100cqh - 44px); height: min(86px, 100cqh - 44px); }
+.ba-analog .gk-kutlama-yildizlar { grid-area: yildiz; }
+.ba-analog .gk-kutlama-yildizlar span { width: min(40px, 30cqh); height: min(40px, 30cqh); }
+.ba-analog .gk-kutlama-yildizlar span:nth-child(2) { width: min(48px, 36cqh); height: min(48px, 36cqh); }
+.ba-analog .gk-kutlama-sonuc { grid-area: sonuc; font-size: 18px; }
+.ba-analog .saat-sonuc-ek { gap: 6px; }
+.ba-analog .saat-sonuc-bilgi { padding: 6px 12px; font-size: 14.5px; line-height: 1.3; }
+.ba-analog .saat-sonuc-butonlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ba-analog .saat-sonuc-butonlar > :first-child, .ba-analog .saat-sonuc-butonlar > :last-child:nth-child(even) { grid-column: 1 / -1; }
+.ba-analog .saat-sonuc-butonlar .gk-btn { min-height: 46px; padding: 6px 10px; font-size: 15.5px; }
+
+/* telefon: pencere bütün ekranı kaplar (sağda arka sayfa görünmez) */
+@media (max-width: 650px), (max-height: 500px) {
+  #genel-game[open]:has(> .soru-stage > .gk-kabuk.ba-analog) {
+    height: var(--vvh, 100dvh);
+    max-height: var(--vvh, 100dvh);
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+  #genel-game:has(> .soru-stage > .gk-kabuk.ba-analog) > .soru-close { top: max(12px, env(safe-area-inset-top)); right: 12px; }
+  .gk-kabuk.ba-analog { gap: 9px; }
+  .ba-analog .gk-rehber-bar { gap: 8px; }
+  .ba-analog .gk-maskot { width: 58px; height: 58px; }
+  .ba-analog .gk-balon { font-size: 15.5px; line-height: 1.32; padding: 8px 11px; min-height: 46px; }
+  .ba-analog .gk-ses-btn { width: 46px; height: 46px; padding: 8px; }
+  .ba-analog .gk-ipucu-kart, .ba-analog .saat-aciklama-kart { gap: 8px; padding: 7px 10px; }
+  .ba-analog .gk-ipucu-kart p, .ba-analog .saat-aciklama-kart p { font-size: 14.5px; line-height: 1.3; }
+  .ba-analog .gk-ipucu-ikon, .ba-analog .saat-aciklama-ikon { width: 28px; height: 28px; }
+  .ba-analog .saat-aciklama-ses { width: 36px; height: 36px; padding: 6px; }
+  .ba-analog .gk-btn { min-height: 48px; }
+  .ba-analog .gk-alt-bar { min-height: 48px; }
+  /* örnek kartları: simge yanında ad, iki sütun */
+  .ba-analog .gk-ornek-kartlar, .ba-analog .gk-ornek-kartlar[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .ba-analog .gk-ornek-kartlar[data-n="3"] > :last-child { grid-column: 1 / -1; }
+  .ba-analog .gk-ornek-kart { flex-direction: row; text-align: left; min-height: 48px; padding: 5px 10px; gap: 8px; font-size: 14px; }
+  .ba-analog .gk-ornek-ikon { width: 32px; height: 32px; }
+  .ba-analog .gk-ornek-sayac { font-size: 12.5px; }
+  .ba-analog .gk-secenek { min-height: 50px; }
+}
+/* yatay telefon: sahne solda, balon, görev ve düğmeler sağda (iki sütun); aşama şeridi yalnızca simgeler, Bilge küçük */
+@media (max-height: 500px) and (min-aspect-ratio: 4/3) {
+  .gk-kabuk.ba-analog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "ust ust" "sahne bar" "sahne alan" "sahne alt";
+    gap: 8px 12px;
+  }
+  .ba-analog > .gk-ust { grid-area: ust; }
+  .ba-analog > .gk-rehber-bar { grid-area: bar; }
+  .ba-analog > .gk-sahne { grid-area: sahne; min-height: 0; }
+  .ba-analog > .gk-alan { grid-area: alan; min-height: 0; overflow-y: auto; justify-content: center; }
+  .ba-analog > .gk-alt-bar { grid-area: alt; }
+  .ba-analog .gk-balon { font-size: 14.5px; }
+  .ba-analog .saat-sonuc-butonlar > :first-child, .ba-analog .saat-sonuc-butonlar > :last-child:nth-child(even) { grid-column: auto; }
+  .ba-analog .saat-sonuc-butonlar .gk-btn { min-height: 40px; font-size: 14px; line-height: 1.1; }
+  .ba-analog .saat-sonuc-bilgi { font-size: 13.5px; padding: 3px 10px; line-height: 1.25; }
+  .ba-analog .saat-sonuc-ek { gap: 4px; }
+}
+@media (max-height: 500px) {
+  .ba-analog .gk-asama-ad { display: none; }
+  .ba-analog .gk-asama-ikon { width: 28px; height: 28px; }
+  .ba-analog .gk-maskot { width: 46px; height: 46px; }
+  .ba-analog .gk-ust { flex-direction: row; align-items: center; gap: 12px; padding-right: 48px; }
+  .ba-analog .gk-ust-baslik { padding-right: 0; font-size: 17px; flex: none; max-width: 45%; }
+  .ba-analog .gk-asama-serit { flex: 1; }
+}
+
+/* Hareket Hassasiyeti Desteği */
+@media (prefers-reduced-motion: reduce) {
+  .saat-el, .ba-bilge, .saat-hedef-halka {
+    animation: none !important;
+    transition: none !important;
+  }
+}

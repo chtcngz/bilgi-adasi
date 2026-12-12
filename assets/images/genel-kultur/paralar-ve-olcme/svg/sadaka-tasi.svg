@@ -1,0 +1,8 @@
+<svg viewBox="0 0 80 110" width="80" height="110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sadaka Taşı">
+  <rect x="16" y="92" width="48" height="12" rx="5" fill="#D5C7B4" stroke="#4A3728" stroke-width="2.8"/>
+  <path d="M24 32 H56 L58 92 H22 Z" fill="#EAE0D0" stroke="#4A3728" stroke-width="2.8" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="30" rx="22" ry="10" fill="#F6EFE4" stroke="#4A3728" stroke-width="2.8"/>
+  <ellipse cx="40" cy="30" rx="13" ry="5" fill="#C9B9A3" stroke="#4A3728" stroke-width="2"/>
+  <circle cx="38" cy="29" r="4" fill="#FFB703" stroke="#4A3728" stroke-width="1.8"/>
+  <circle cx="44" cy="31" r="4" fill="#FFD166" stroke="#4A3728" stroke-width="1.8"/>
+</svg>

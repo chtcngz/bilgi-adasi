@@ -1,0 +1,40 @@
+/* Sihirli Değnek Atölyesi (app/english/degnek.js). The window, the room's box, Next Stage and ⏭ Atla are renkler.css's (.rk,
+   .rk-alan, .rk-ileri, .rk-atla); the wizard and the spell scroll are bardak.css's (.bd-buyucu, .bd-parsomen). */
+.dg .rk-alan { background: #3a2f2a; }
+.dg .rk-yansimalar i { filter: brightness(.6) saturate(.8); }
+.dg-ayi { position: absolute; z-index: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 5px 4px #0004); }
+.dg-buyucu { z-index: 2; }
+/* the gold glow round the bear when the spell lands */
+.dg-hale { position: absolute; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, #fff3bfee, #ffd43b99 45%, #ffd43b00); }
+/* the spark flying from the wand's star to the bear */
+.dg-kivilcim { position: absolute; left: 0; top: 0; z-index: 5; width: 26px; height: 26px; pointer-events: none; font-style: normal;
+  border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, #ffe066 45%, #ffd43b00 70%); box-shadow: 0 0 14px 6px #ffe06699; }
+.dg-kivilcim::after { content: '✦'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; line-height: 1; color: #ffd43b; }
+
+/* the progress: a dot per pair (1) or per question (2) */
+.dg-noktalar { display: flex; gap: 6px; justify-content: center; padding: 3px 8px; border-radius: 999px; background: #1d224099; }
+.dg-noktalar i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff55; box-shadow: inset 0 0 0 1.5px #fff8; transition: background .3s, transform .3s; }
+.dg-noktalar i.simdi { background: #fff; transform: scale(1.25); }
+.dg-noktalar i.tamam { background: #ffd43b; box-shadow: 0 0 6px #ffd43b; }
+
+/* the wands: bardak.css's shelf (.bd-raf, .bd-cift, .bd-dugme), four pairs: two rows of four on a narrow box, one row of eight on
+   a wide one (.genis) */
+.dg .bd-raf { grid-template-columns: repeat(4, 1fr); width: min(100%, 480px); }
+.dg .bd-raf.genis { width: min(100%, 900px); gap: clamp(6px, 1.6vw, 18px); }
+.dg .bd-dugme svg { width: clamp(30px, min(12vw, 7.6vh), 60px); height: clamp(36px, min(14.4vw, 9.1vh), 72px); }
+.dg .bd-dugme b { font-size: clamp(11px, min(3.2vw, 2.3vh), 15px); }
+/* 2: the right wand green, a wrong one red and shaking, the others dim while the spell goes; after two wrong ones the right one glows */
+.dg .bd-dugme.dogru { background: #51cf6655; box-shadow: 0 0 0 3px #8ce99a; }
+.dg .bd-dugme.yanlis { background: #ff6b6b55; box-shadow: 0 0 0 3px #ff8787; opacity: .7; animation: dg-salla .45s; }
+.dg .bd-dugme.sondu { opacity: .45; }
+.dg .bd-dugme.ipucu-kalici svg { animation: dg-parla 1.1s ease-in-out infinite; }
+@keyframes dg-salla { 0%, 100% { translate: 0 0; } 20% { translate: -7px 0; } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 4px 0; } }
+@keyframes dg-parla { 0%, 100% { filter: drop-shadow(0 3px 2px #0006); transform: scale(1); } 50% { filter: drop-shadow(0 0 10px #ffe066) drop-shadow(0 0 4px #fff); transform: scale(1.12); } }
+/* the etap's picture on the path */
+.en-renk.dg-rozet { background: radial-gradient(circle at 50% 70%, #f3e3c3, #d9c3a0); }
+.en-renk.dg-rozet img { width: 74%; height: 84%; object-fit: contain; margin-top: 6%; }
+.en-etap.locked .dg-rozet img { filter: grayscale(1) opacity(.5); }
+
+/* İleri / Next Stage floats over the floor above the buttons, so the room keeps its size when it shows */
+.dg .rk-alt .rk-ileri { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; }

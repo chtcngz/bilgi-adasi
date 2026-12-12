@@ -1,0 +1,194 @@
+/* Soru adaları (Din Bilgisi, Fen Bilimleri, Sosyal Bilgiler): the game window, shared by every question island.
+   Their bays on Keşif Haritası are drawn by core/js/harita.js. */
+.soru-stars { display: inline-flex; gap: 2px; margin-top: 4px; font-size: 24px; line-height: 1; }
+.soru-stars i { font-style: normal; color: #ddd3bd; }
+.soru-stars i.won { color: #f2b234; text-shadow: 0 2px 0 #c98c1a55; }
+.soru-action { min-height: 48px; border: 0; border-radius: 15px; padding: 10px 20px; background: #176d60; box-shadow: 0 4px #0c5146; color: white; font-weight: 850; }
+.soru-action.quiet { background: white; color: #176d60; box-shadow: 0 3px #b2d5c4; border: 2px solid #b2d5c4; }
+
+/* The game (a mood keeps the window's colour under its gradient: without it the colour faded in from transparent and the
+   page showed through for a moment) */
+.soru-game { width: min(600px, 95vw); background: #fffcf4; transition: background-color .3s; }
+.soru-game[data-mood=good] { background: linear-gradient(#e6f7ec, #fffcf4 45%) #fffcf4; }
+.soru-game[data-mood=bad] { background: linear-gradient(#fff0ef, #fffcf4 45%) #fffcf4; }
+.soru-game[data-mood=win] { background: radial-gradient(circle at 50% 0, #fff0b3, #fffcf4 62%) #fffcf4; }
+.soru-close { float: right; }
+.soru-top { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-right: 54px; }
+.soru-where { flex: 1; font-weight: 900; font-size: 15px; color: #345a56; }
+.soru-hearts { display: inline-flex; gap: 2px; font-size: 22px; line-height: 1; }
+.soru-hearts i { font-style: normal; }
+.soru-hearts i.lost { opacity: .55; }
+.soru-hearts.denied { animation: shake .4s; }
+.soru-dots { clear: both; }
+.soru-step { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 8px 0 6px; font-weight: 800; color: #47635f; font-size: 14px; }
+.soru-step span:not(.soru-streak) { color: #6a807b; font-weight: 700; }
+.soru-streak { margin-left: auto; padding: 2px 10px; border-radius: 20px; background: #ffe7c2; color: #8a4b13; font-weight: 900; animation: pop .4s; }
+.soru-passage { white-space: pre-line; margin: 8px 0 10px; padding: 12px 14px; border-inline-start: 5px solid #e1b866; border-radius: 6px 16px 16px 6px; background: #fff5dc; font-weight: 650; line-height: 1.5; font-size: 17px; color: #3b3424; }
+.soru-prompt { clear: both; margin: 10px 0 14px; font-size: clamp(20px, 3.6vw, 24px); line-height: 1.3; letter-spacing: -.4px; }
+.soru-prompt u, .soru-review-item summary u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.soru-options { display: grid; gap: 10px; }
+.soru-option { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px 10px 10px; text-align: left; border: 2px solid #cfe1d6; border-radius: 16px; background: #fff; box-shadow: 0 3px #cfe1d6; color: #173f40; font-weight: 750; font-size: 17px; line-height: 1.3; transition: transform .1s, background .15s, opacity .2s; }
+.soru-option > b { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e7f2ec; color: #1d6f6c; font-weight: 950; }
+.soru-option:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px #cfe1d6; }
+@media (hover: hover) { .soru-option:not(:disabled):hover { border-color: #16716e; } }
+.soru-option:disabled { cursor: default; }
+.soru-option.right { border-color: #2f9b7f; background: #e1f6e5; box-shadow: 0 3px #2f9b7f; animation: soru-right .4s ease-out; }
+@keyframes soru-right { 45% { transform: scale(1.025); } }
+.soru-option.right > b { background: #2f9b7f; color: #fff; }
+.soru-option.wrong { border-color: #d9534f; background: #fde4e1; box-shadow: 0 3px #d9534f; }
+.soru-option.wrong > b { background: #d9534f; color: #fff; }
+.soru-option.missed { animation: shake .4s; }
+.soru-option.picked { border-color: #3a5fb0; background: #eaf0ff; box-shadow: 0 3px #3a5fb0; }
+.soru-option.picked > b { background: #3a5fb0; color: #fff; }
+.soru-option.gone { opacity: .25; text-decoration: line-through; }
+.soru-option:disabled:not(.right):not(.wrong):not(.gone) { opacity: .6; }
+.soru-feedback { margin: 12px 0 0; border-radius: 16px; }
+.soru-feedback:empty { display: none; }
+.soru-feedback.good, .soru-feedback.bad { padding: 12px 14px; animation: rise .25s ease-out both; }
+.soru-feedback.good { background: #e1f6e5; border: 2px solid #a8dbb9; color: #1d5e46; }
+.soru-feedback.bad { background: #fde9e6; border: 2px solid #efbcb4; color: #7d3028; }
+.soru-feedback strong { display: block; font-size: 18px; }
+.soru-feedback p { margin: 8px 0 0; color: #2f4743; font-weight: 650; line-height: 1.45; }
+.soru-feedback p.soru-year, .soru-review-item p.soru-year { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 12px; background: #eef1fb; color: #3d4a86; font-size: 14px; font-weight: 750; }
+.soru-fire { display: inline-block; margin-left: 4px; font-size: 15px; color: #a5561a; }
+.soru-next-q { margin-top: 14px; font-size: 18px; }
+.soru-next-q:disabled { opacity: .5; cursor: default; }
+
+/* Results */
+.soru-stage:has(.soru-prize) { text-align: center; }
+.soru-prize { clear: both; font-size: 72px; line-height: 1.1; margin-top: 8px; animation: pop-in .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.soru-won { position: relative; display: flex; justify-content: center; }
+.soru-won .soru-stars { font-size: 48px; gap: 6px; }
+.soru-won .soru-stars i.won { animation: pop-in .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.soru-won .soru-stars i:nth-child(2) { animation-delay: .15s; }
+.soru-won .soru-stars i:nth-child(3) { animation-delay: .3s; }
+.soru-score-big { font-size: 20px; font-weight: 800; color: #345a56; }
+.soru-score-big b { font-size: 38px; color: #1d6f6c; }
+.soru-unlock { padding: 8px 12px; border-radius: 14px; background: #fff3c4; color: #6b4b12; font-weight: 750; }
+.soru-small { color: #5a6f6a; font-size: 14px; font-weight: 650; }
+.soru-result-actions { display: grid; gap: 8px; margin-top: 16px; }
+.soru-result-actions .primary { margin: 0; font-size: 18px; }
+.soru-facts { margin: 6px 0 10px; }
+.soru-h3 { text-align: left; margin: 18px 0 8px; font-size: 18px; }
+.soru-by-stop { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+.soru-by-stop li { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+.soru-bar { height: 10px; border-radius: 8px; background: #e7e1d2; overflow: hidden; }
+.soru-bar i { display: block; height: 100%; border-radius: 8px; background: #2f9b7f; }
+.soru-review-item { text-align: left; margin: 8px 0; padding: 10px 12px; border: 2px solid #efd9cc; border-radius: 14px; background: #fff; }
+.soru-review-item summary { font-weight: 800; cursor: pointer; line-height: 1.35; }
+.soru-review-item p { margin: 8px 0 0; line-height: 1.45; }
+.soru-yours { color: #a3343f; font-weight: 750; }
+.soru-right { color: #1d6f50; font-weight: 800; }
+
+/* a quoted sentence and the question about it, on two lines */
+.soru-quote { display: block; color: #1d4f72; font-weight: 900; line-height: 1.3; }
+.soru-ask { display: block; margin-top: 8px; color: #b35c1e; font-size: .82em; font-weight: 800; line-height: 1.3; }
+/* On a phone the game window fills the whole screen instead of sitting low like a sheet */
+@media (max-width: 650px), (max-height: 500px) {
+  dialog.soru-game { width: 100%; max-width: 100%; height: var(--vvh, 100dvh); max-height: var(--vvh, 100dvh); margin: 0; border-radius: 0;
+    padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 580px) {
+  .soru-game { padding: 18px 14px; }
+  .soru-option { font-size: 16px; min-height: 54px; }
+  .soru-passage { font-size: 16px; }
+  .soru-by-stop li { grid-template-columns: minmax(0, 1fr) 56px auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soru-prize, .soru-won .soru-stars i.won, .soru-option.right, .soru-streak, .soru-feedback.good, .soru-feedback.bad { animation: none; }
+}
+
+/* Fractions written as in the book ({3/8} in a question's text) and a question's drawing (c, islands/matematik/cizim.js) */
+.kesir-yazi { display: inline-flex; align-items: center; gap: .12em; vertical-align: middle; white-space: nowrap; }
+.kesir { display: inline-flex; flex-direction: column; align-items: center; font-size: .82em; line-height: 1.05; margin: 0 .08em; }
+.kesir > span { padding: 0 .18em; }
+.kesir > span:first-child { border-bottom: .12em solid currentColor; }
+.soru-cizim { margin: 6px 0 10px; text-align: center; }
+.soru-cizim svg { display: inline-block; width: 100%; max-width: 440px; height: auto; max-height: 300px; }
+.soru-review-item .soru-cizim svg { max-width: 320px; }
+
+/* Learned questions */
+.soru-meter { display: block; height: 8px; margin-top: 8px; border-radius: 8px; background: #00000012; overflow: hidden; }
+.soru-meter i { display: block; height: 100%; border-radius: 8px; background: #2f9b7f; transition: width .4s; }
+.soru-learn-line { margin: 10px 0 0; font-weight: 800; color: #1d5e4e; }
+.soru-units { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px; }
+.soru-units li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 70px auto; align-items: center; gap: 8px; font-size: 14px; }
+.soru-units li > span:first-child { font-size: 20px; }
+.soru-units b { display: block; font-size: 14px; }
+.soru-units small { display: block; color: #5a6f6a; font-weight: 650; overflow-wrap: anywhere; }
+.soru-units .soru-meter { margin: 0; }
+.soru-units em { font-style: normal; font-weight: 800; color: #2b5e52; white-space: nowrap; }
+
+/* English islands: the 🔊 button, a listening question, and Yanlış Avı's cards */
+.soru-say { display: inline-grid; place-items: center; width: 40px; height: 40px; margin: 0 0 0 4px; padding: 0; vertical-align: middle; border: 2px solid #b9d6ea; border-radius: 50%; background: #eef7fd; box-shadow: 0 3px #b9d6ea; font-size: 20px; line-height: 1; }
+.soru-say:active { transform: translateY(2px); box-shadow: 0 1px #b9d6ea; }
+.soru-say.big { width: 96px; height: 96px; font-size: 46px; border-width: 3px; box-shadow: 0 5px #9ec6e2; }
+.soru-listen { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 0 16px; }
+.soru-heard { font-size: 22px; font-weight: 900; color: #1d5f8a; }
+.soru-feedback p.soru-said { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.soru-said span[lang] { font-size: 18px; font-weight: 900; color: #1d5f8a; }
+.soru-hunt-left { font-weight: 850; color: #1d6f6c; }
+.soru-hunt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+.soru-hunt-col { display: grid; gap: 10px; align-content: start; }
+.soru-card { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 12px; text-align: left; border: 2px solid #cfe1d6; border-radius: 16px; background: #fff; box-shadow: 0 3px #cfe1d6; color: #173f40; font-weight: 800; font-size: 16px; line-height: 1.25; transition: transform .1s, background .15s, opacity .3s; }
+.soru-card.en { border-color: #b9d6ea; box-shadow: 0 3px #b9d6ea; background: #f6fbff; color: #1d4f72; }
+.soru-card > i { flex: none; font-style: normal; font-size: 20px; }
+.soru-card > span { min-width: 0; overflow-wrap: anywhere; }
+.soru-card:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px #cfe1d6; }
+.soru-card.picked { border-color: #3a5fb0; background: #eaf0ff; box-shadow: 0 3px #3a5fb0; }
+.soru-card.wrong { border-color: #d9534f; background: #fde4e1; box-shadow: 0 3px #d9534f; animation: shake .4s; }
+.soru-card.matched { border-color: #2f9b7f; background: #e1f6e5; box-shadow: 0 3px #2f9b7f; opacity: .55; cursor: default; }
+@media (max-width: 520px) { .soru-card { font-size: 15px; min-height: 54px; padding: 8px 9px; } .soru-say.big { width: 84px; height: 84px; font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .soru-card.wrong { animation: none; } }
+
+/* 🐢 the slow voice, next to 🔊 */
+.soru-says { display: inline-flex; gap: 6px; vertical-align: middle; }
+.soru-listen .soru-says { align-items: center; gap: 12px; }
+.soru-say.slow { width: 40px; height: 40px; font-size: 20px; border-color: #c9e3b8; background: #f2fae9; box-shadow: 0 3px #c9e3b8; }
+.soru-listen .soru-say.slow { width: 60px; height: 60px; font-size: 30px; }
+
+/* Kitapçık (Matematik, Din Bilgisi, Fen Bilimleri, Sosyal Bilgiler): the questions as the Tevfik İleri exam booklet prints them. Its Helvetica Neue where the
+   device has it (local(), by the font's own name: a family name in font-family can be stood in for by another font, as
+   Linux does with Inter), else Liberation Sans (assets/fonts/liberation-sans, OFL), which has the same shapes and widths as Arial;
+   the question's number in front (pink in Matematik, red in the others), a text to read in a dashed box tinted as each
+   subject's pages are, the sentences that tell in plain type, the question sentence in bold, and the options written
+   "A) 22", short ones side by side. The game's top bar and feedback keep their own look. */
+@font-face { font-family: "Kitapcik Sans"; src: local("Helvetica Neue"), local("HelveticaNeue"), url("../../assets/fonts/liberation-sans/LiberationSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kitapcik Sans"; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), url("../../assets/fonts/liberation-sans/LiberationSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+.soru-game.kitapcik { --kitap: "Kitapcik Sans", Arial, sans-serif; --kitap-ink: #231f20; --kitap-no: #d22027; --kutu: #eef7e7; --kutu-cizgi: #8cc56b; background: #fff; }
+#mat-game.kitapcik { --kitap-no: #ec008c; --kutu: #e8f5fc; --kutu-cizgi: #7cc3e6; }
+#turkce-game.kitapcik { --kutu: #fff1e0; --kutu-cizgi: #f0a95b; }
+#din-game.kitapcik { --kutu: #e1e4f5; --kutu-cizgi: #8d92c9; }
+#fen-game.kitapcik { --kutu: #fdeef6; --kutu-cizgi: #e48cbd; }
+.soru-game.kitapcik[data-mood=good] { background: linear-gradient(#e8f7ed, #fff 40%) #fff; }
+.soru-game.kitapcik[data-mood=bad] { background: linear-gradient(#fff0ef, #fff 40%) #fff; }
+.soru-game.kitapcik[data-mood=win] { background: radial-gradient(circle at 50% 0, #fff0b3, #fff 62%) #fff; }
+.kitapcik .soru-madde { clear: both; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .55em; margin: 16px 0 4px;
+  font-family: var(--kitap); font-size: 19px; line-height: 1.5; color: var(--kitap-ink); }
+.kitapcik .soru-no { min-width: 1.4em; color: var(--kitap-no); font-weight: 700; }
+.kitapcik .soru-prompt { margin: 0 0 16px; font: inherit; letter-spacing: 0; color: inherit; }
+.kitapcik .soru-prompt:focus { outline: none; }
+.kitapcik .soru-bilgi { display: block; margin-bottom: .6em; font-weight: 400; }
+.kitapcik .soru-sor { display: block; font-weight: 700; }
+.kitapcik .soru-passage { margin: 0 0 16px; padding: 12px 14px; border: 1.5px dashed var(--kutu-cizgi); border-radius: 2px; background: var(--kutu);
+  font: inherit; font-size: .94em; line-height: 1.55; color: inherit; }
+.kitapcik .soru-cizim { margin: 2px 0 14px; }
+.kitapcik .soru-cizim svg { font-family: var(--kitap); }
+.kitapcik .soru-cizim text { font-weight: 400; }
+.kitapcik .kesir { font-size: .8em; }
+.kitapcik .soru-options { gap: 8px; }
+.kitapcik .soru-options.kisa { grid-template-columns: 1fr 1fr; }
+.kitapcik .soru-option { gap: .35em; min-height: 50px; padding: 8px 14px; border: 1.5px solid #e2e2e2; border-radius: 10px; background: #fff; box-shadow: none;
+  font-family: var(--kitap); font-size: 18px; font-weight: 400; line-height: 1.35; color: var(--kitap-ink); }
+.kitapcik .soru-option > b { display: block; width: auto; height: auto; border-radius: 0; background: none; color: inherit; font-weight: 400; }
+.kitapcik .soru-option > b::after { content: ")"; }
+.kitapcik .soru-option:active:not(:disabled) { box-shadow: none; background: #f4f4f4; }
+@media (hover: hover) { .kitapcik .soru-option:not(:disabled):hover { border-color: #9a9a9a; } }
+.kitapcik .soru-option.right { border-color: #2f9b7f; background: #e1f6e5; box-shadow: none; }
+.kitapcik .soru-option.wrong { border-color: #d9534f; background: #fde4e1; box-shadow: none; }
+.kitapcik .soru-option.picked { border-color: #3a5fb0; background: #eaf0ff; box-shadow: none; }
+.kitapcik .soru-option.right > b { background: none; color: #1d7a4f; font-weight: 700; }
+.kitapcik .soru-option.wrong > b { background: none; color: #b3302b; font-weight: 700; }
+.kitapcik .soru-option.picked > b { background: none; color: #2c4c95; font-weight: 700; }
+@media (min-width: 560px) { .kitapcik .soru-options.cok-kisa { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 580px) { .kitapcik .soru-madde { font-size: 18px; } .kitapcik .soru-option { font-size: 17px; } }

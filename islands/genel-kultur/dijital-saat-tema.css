@@ -1,0 +1,439 @@
+/* ==========================================================================
+   BİLGİ ADASI · BÖLÜM 2: DİJİTAL SAAT ADASI — "MASALSI KAŞİF ATÖLYESİ" TEMASI
+   Mobil 60fps, Sıfır Hayalet Çizgili Dijital Saat, Ahşap Tuş Takımı & Soru Kutucukları
+   (bolum-02-dijital-saat-tam-paket, adapted: the digital clock, the keypad, the day strip and the ruler are drawn the
+   same everywhere; the stage bar, the speech bubble and the A/B/C/D tiles only on the Dijital Saat island, whose
+   gkMotor shell carries .ba-dijital, so the other islands of the bay keep their look)
+   ========================================================================== */
+
+:root {
+  --ba-bg-cream: #FFF9F0;
+  --ba-bg-card: #FFFDF7;
+  --ba-wood-light: #F3DEC0;
+  --ba-wood-mid: #D4A373;
+  --ba-wood-dark: #A67244;
+  --ba-ink: #4A3728;
+  --ba-ink-soft: #7A5C43;
+  --ba-saat: #FF6B6B;        /* Mercan — SAAT (the akrep's colour) */
+  --ba-dakika: #2EC4B6;      /* Turkuaz — DAKİKA (the yelkovan's colour) */
+  --ba-digit-gold: #FFE082;  /* the clean warm gold digits */
+  --ba-bal: #FFB703;
+  --ba-yesil: #52B788;
+  --ba-border-dashed: #D9C3A3;
+  --ba-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. THE DIGITAL CLOCK: the painted case and a live screen with no ghost segments
+   -------------------------------------------------------------------------- */
+.ba-dijital-saat { position: relative; }
+.ba-digital-clock-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout paint;
+}
+.ba-digital-clock-shell {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 14px rgba(74, 55, 40, 0.16));
+}
+/* the empty screen of dijital-saat-kasa.webp, measured to the pixel */
+.ba-digital-screen-slot {
+  position: absolute;
+  left: 13.74%;
+  top: 29.39%;
+  width: 72.47%;
+  height: 45.32%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3% 4%;
+  box-sizing: border-box;
+}
+.ba-digital-screen-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* KRİTİK PEDAGOJİK KURAL: the dim "8" segments are never drawn (and never shown, should one ever be) */
+.saat-dijital .son,
+.ba-digital-screen-svg .son { opacity: 0 !important; visibility: hidden !important; }
+
+.ba-digital-screen-svg .yan { fill: var(--ba-digit-gold); transition: fill 0.2s ease; }
+.ba-digital-screen-svg .dj-rakamlar { filter: drop-shadow(0 0 2px rgba(255, 224, 130, 0.55)); }
+/* the pair a hint points at wears its hand's colour: hours coral like the akrep, minutes turquoise like the yelkovan */
+.ba-digital-screen-svg .dj-saat .yan { fill: var(--ba-saat); }
+.ba-digital-screen-svg .dj-dakika .yan { fill: var(--ba-dakika); }
+.dj-vurgu { stroke-width: 2.5; stroke-dasharray: 6 4; animation: ba-vurgu-nefes 1.6s ease-in-out infinite; }
+.dj-vurgu-saat { fill: rgba(255, 107, 107, 0.16); stroke: var(--ba-saat); }
+.dj-vurgu-dakika { fill: rgba(46, 196, 182, 0.16); stroke: var(--ba-dakika); }
+@keyframes ba-vurgu-nefes { 50% { opacity: 0.55; } }
+/* the right time typed: the digits glow mint */
+.saat-yaz-ekran.dogru .ba-digital-screen-svg .yan { fill: #B7F5C8; }
+
+/* the colon blinks softly (opacity only) */
+@keyframes ba-colon-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+.dj-iki { fill: var(--ba-bal); animation: ba-colon-blink 1.4s ease-in-out infinite; will-change: opacity; }
+
+/* the typing cursor of Dijitali Kur: a clean glowing underline (no ghost 8) */
+@keyframes ba-cursor-pulse {
+  0%, 100% { opacity: 1; transform: scaleX(1); }
+  50% { opacity: 0.35; transform: scaleX(0.86); }
+}
+.dj-imlec { fill: var(--ba-bal); transform-box: fill-box; transform-origin: center; animation: ba-cursor-pulse 0.95s ease-in-out infinite; }
+
+/* a digit just typed springs in */
+.dj-hane.dj-yeni { transform-box: fill-box; transform-origin: center; animation: ba-rakam-gir 0.32s var(--ba-spring); }
+@keyframes ba-rakam-gir {
+  0% { transform: scale(0.7); opacity: 0.3; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* the SAAT and DAKİKA pills under the clock */
+.ba-digital-pills { display: flex; justify-content: center; gap: 12px; margin-top: 6px; }
+.ba-pill-saat,
+.ba-pill-dakika {
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ba-ink);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.6px;
+  color: #FFFDF7;
+  box-shadow: 0 3px 0 rgba(74, 55, 40, 0.25);
+  transition: transform 0.25s var(--ba-spring);
+}
+.ba-pill-saat { background: var(--ba-saat); }
+.ba-pill-dakika { background: var(--ba-dakika); }
+.ba-pill-saat.is-active,
+.ba-pill-dakika.is-active { transform: scale(1.1); }
+.saat-dijital.kucuk .ba-digital-pills { gap: 6px; }
+.saat-dijital.kucuk :is(.ba-pill-saat, .ba-pill-dakika) { padding: 2px 9px; font-size: 0.7rem; }
+
+/* 15 − 12 = 3: the number the akrep shows on the face is ringed in the akrep's coral too */
+.ba-12-bag .saat-hedef-halka circle { fill: rgba(255, 107, 107, 0.24); stroke: var(--ba-saat); }
+
+/* --------------------------------------------------------------------------
+   2. THE WOODEN 0–9 KEYPAD (.saat-pad: Dijitali Kur and the guided tasks)
+   -------------------------------------------------------------------------- */
+.pad.saat-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(270px, 86vw);
+  padding: 14px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #E2B887 0%, #C58F5B 100%);
+  border: 3.5px solid var(--ba-ink);
+  box-shadow: inset 0 3px 0 rgba(255, 245, 225, 0.45), 0 8px 0 #8F5E34, 0 12px 22px rgba(74, 55, 40, 0.18);
+  margin: 0 auto 8px;
+  box-sizing: border-box;
+}
+.pad.saat-pad button {
+  min-height: 54px;
+  margin: 0;
+  padding: 0;
+  border-radius: 16px;
+  border: 2.8px solid var(--ba-ink);
+  background: linear-gradient(180deg, #FFFDF7 0%, #F2E3C9 100%);
+  color: var(--ba-ink);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+  box-shadow: 0 5px 0 #B6936B;
+  transition: transform 0.12s var(--ba-spring), box-shadow 0.12s ease;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pad.saat-pad button:active { transform: translateY(4px); box-shadow: 0 1px 0 #B6936B; }
+.pad.saat-pad button img { display: block; width: 30px; height: 30px; pointer-events: none; }
+.pad.saat-pad button.sil { background: linear-gradient(180deg, #FF998A 0%, #EB6B5B 100%); box-shadow: 0 5px 0 #B84233; color: #FFFDF7; }
+.pad.saat-pad button.onay { background: linear-gradient(180deg, #74D39B 0%, #41A96E 100%); box-shadow: 0 5px 0 #267549; color: #FFFDF7; }
+.pad.saat-pad button.sil:active { box-shadow: 0 1px 0 #B84233; }
+.pad.saat-pad button.onay:active { box-shadow: 0 1px 0 #267549; }
+.pad.saat-pad button:focus-visible { outline: 3px solid var(--ba-bal); outline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   3. THE 24-HOUR DAY PANORAMA (Durak 3) and its walking pin
+   -------------------------------------------------------------------------- */
+.ba-day-strip-wrap {
+  position: relative;
+  width: min(100%, 640px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid var(--ba-ink);
+  box-shadow: 0 6px 16px rgba(74, 55, 40, 0.16);
+  margin: 0 auto;
+  background: var(--ba-bg-card);
+}
+.ba-day-strip-resim { position: relative; overflow: hidden; }
+.ba-day-strip-img { display: block; width: 100%; height: auto; max-width: none; }
+/* in the day-cycle lesson the strip is a slimmer band (top sky and bottom path cut), so the clocks fit above it */
+.ba-day-strip-wrap.ince .ba-day-strip-img { aspect-ratio: 3.4 / 1; object-fit: cover; object-position: center 58%; }
+.ba-day-pin-ray { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.ba-day-pin {
+  position: absolute;
+  left: 0;
+  top: 8%;
+  bottom: 14%;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #FFF6C8;
+  box-shadow: 0 0 10px 3px rgba(255, 214, 90, 0.85);
+}
+.ba-day-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--ba-bal);
+  border: 3px solid #FFFDF7;
+  box-shadow: 0 0 0 2px var(--ba-ink), 0 0 12px rgba(255, 183, 3, 0.9);
+}
+.ba-day-strip-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px 6px;
+  background: var(--ba-bg-card);
+  border-top: 2px solid var(--ba-border-dashed);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  color: var(--ba-ink-soft);
+}
+.ba-day-strip-labels span { display: grid; justify-items: center; }
+.ba-day-strip-labels span:first-child { justify-items: start; }
+.ba-day-strip-labels span:last-child { justify-items: end; }
+.ba-day-strip-labels b { color: var(--ba-ink); font-weight: 900; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+/* --------------------------------------------------------------------------
+   4. THE TIME-JUMP RULER: the jumps draw themselves from left to right (0.7 s)
+   -------------------------------------------------------------------------- */
+.ba-yay-maske { fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ba-yay-ciz 0.7s ease-out forwards; }
+@keyframes ba-yay-ciz { to { stroke-dashoffset: 0; } }
+.ba-yay-etiket { opacity: 0; animation: ba-yay-belir 0.3s ease-out forwards; }
+@keyframes ba-yay-belir { to { opacity: 1; } }
+
+/* --------------------------------------------------------------------------
+   5. DAILY-LIFE PICTURES
+   -------------------------------------------------------------------------- */
+.ba-daily-icon { display: block; width: clamp(68px, 16vw, 108px); height: auto; filter: drop-shadow(0 5px 10px rgba(74, 55, 40, 0.15)); -webkit-user-drag: none; }
+.gk-ornek-ikon .ba-daily-icon { width: 100%; height: 100%; object-fit: contain; filter: none; }
+.saat-ikon-sahne:has(.ba-daily-icon) { width: clamp(96px, 26vw, 128px); height: auto; aspect-ratio: 1; }
+
+/* --------------------------------------------------------------------------
+   6. ONLY ON THE DIJITAL SAAT ISLAND (.ba-dijital): stage bar, stage, bubble, A/B/C/D tiles
+   -------------------------------------------------------------------------- */
+.ba-dijital .gk-sahne { border: 3px dashed var(--ba-border-dashed); border-radius: 24px; box-shadow: 0 8px 20px rgba(74, 55, 40, 0.12); background-color: var(--ba-bg-cream); }
+
+/* the 4-stage bar: round wooden pills, a green tick when done, a glowing gold one now */
+.ba-dijital .gk-asama-serit { gap: 12px; }
+.ba-dijital .gk-asama {
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFDF7 0%, #F4E6CE 100%);
+  border: 2.5px solid var(--ba-wood-dark);
+  box-shadow: 0 3px 0 rgba(166, 114, 68, 0.35);
+  color: var(--ba-ink-soft);
+  font-weight: 800;
+  opacity: 1;
+}
+.ba-dijital .gk-asama:not(:last-child)::after { left: calc(100% + 3px); right: auto; width: 6px; border-top: 3px solid #C9A981; }
+.ba-dijital .gk-asama-ikon { order: 2; width: 18px; height: 18px; padding: 0; background: none; border: 0; box-shadow: none; filter: none; transform: none; }
+.ba-dijital .gk-asama-ikon > svg { display: none; }
+.ba-dijital .gk-asama-tik { position: static; display: block; width: 18px; height: 18px; }
+.ba-dijital .gk-asama:not([data-durum=bitti]) .gk-asama-ikon { display: none; }
+.ba-dijital .gk-asama[data-durum=aktif] {
+  background: linear-gradient(180deg, #FFE48F 0%, #F4B942 100%);
+  border-color: #B8761A;
+  color: var(--ba-ink);
+  box-shadow: 0 4px 0 #B8761A, 0 0 12px rgba(255, 183, 3, 0.45);
+}
+.ba-dijital .gk-asama[data-durum=aktif] .gk-asama-ad { color: var(--ba-ink); font-size: 1em; }
+.ba-dijital .gk-asama[data-durum=bitti] { background: linear-gradient(180deg, #F3FBF5 0%, #DFF4E6 100%); border-color: var(--ba-yesil); color: #22573A; }
+.ba-dijital .gk-asama[data-durum=bitti]:not(:last-child)::after { border-top-color: var(--ba-yesil); }
+.ba-dijital .gk-asama[data-durum=bekliyor] { opacity: 0.8; }
+
+/* Bilge's speech bubble */
+.ba-dijital .gk-balon {
+  border-radius: 20px;
+  border: 2.8px solid var(--ba-wood-mid);
+  background: var(--ba-bg-card);
+  box-shadow: 0 4px 12px rgba(74, 55, 40, 0.1);
+  color: var(--ba-ink);
+}
+
+/* the A/B/C/D tiles: cream wooden tactile cards, a round wooden letter badge on the left */
+.ba-dijital .gk-secenekler:not(.saat-resimli):not(.resimli) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ba-dijital .gk-secenekler[data-n="3"]:not(.saat-resimli):not(.resimli) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .ba-dijital .gk-secenekler:not(.saat-resimli):not(.resimli),
+  .ba-dijital .gk-secenekler[data-n="3"]:not(.saat-resimli):not(.resimli) { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+}
+.ba-dijital .gk-secenek.ba-btn-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: 3px solid var(--ba-wood-mid);
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF0DE 100%);
+  color: var(--ba-ink);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.98rem, 2.5vw, 1.15rem);
+  box-shadow: 0 5px 0 #C9A981;
+  transition: transform 0.18s var(--ba-spring), box-shadow 0.18s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+.ba-dijital .gk-secenek.ba-btn-choice.saat-resim-secenek { justify-content: center; }
+@media (hover: hover) {
+  .ba-dijital .gk-secenek.ba-btn-choice:not(:disabled):hover { transform: translateY(-2px); border-color: var(--ba-wood-dark); }
+}
+.ba-dijital .gk-secenek.ba-btn-choice:not(:disabled):active { transform: translateY(4px); box-shadow: 0 1px 0 #C9A981; }
+.ba-dijital .saat-harf-rozet {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFDF7, #F3DEC0);
+  border: 3px solid var(--ba-wood-dark);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.8), 0 2px 0 rgba(74, 55, 40, 0.2);
+  color: var(--ba-ink);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.ba-dijital .gk-secenek.saat-resim-secenek .saat-harf-rozet { width: 30px; height: 30px; font-size: 0.9rem; border-width: 2.5px; }
+
+/* right: soft mint, a little gold star and a green tick */
+.ba-dijital .gk-secenek.ba-btn-choice.is-correct {
+  background: linear-gradient(180deg, #E8FAEE 0%, #C7F0D6 100%);
+  border-color: var(--ba-yesil);
+  box-shadow: 0 5px 0 #2F9359;
+  color: #1B4D30;
+  opacity: 1;
+}
+.ba-dijital .gk-secenek.is-correct .saat-harf-rozet { background: var(--ba-yesil); border-color: #22714A; color: #FFFDF7; }
+.ba-dogru-isaret { display: none; }
+.ba-dijital .gk-secenek.is-correct .ba-dogru-isaret {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  flex: none;
+  animation: ba-isaret-gir 0.45s var(--ba-spring);
+}
+.ba-dijital .gk-secenek.saat-resim-secenek.is-correct .ba-dogru-isaret { position: absolute; right: 8px; top: 8px; }
+.ba-dogru-isaret svg { width: 24px; height: 24px; }
+@keyframes ba-isaret-gir { 0% { transform: scale(0.3) rotate(-25deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+
+/* wrong: soft pink and a gentle 6 px shake */
+.ba-dijital .gk-secenek.ba-btn-choice.is-wrong,
+.ba-dijital .gk-secenek.ba-btn-choice.gk-yanlis {
+  background: #FFF0EE;
+  border-color: var(--ba-saat);
+  box-shadow: 0 4px 0 #C94A38;
+}
+.ba-dijital .gk-secenek.gk-yanlis .saat-harf-rozet { background: #FFE0DB; border-color: #C94A38; color: #8A2E22; }
+.ba-dijital .gk-secenek.is-wrong { animation: ba-gentle-shake 0.35s ease; }
+@keyframes ba-gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Dijitali Kur: the clock and the wooden keypad side by side, as on the reference screen, so both fit one phone screen
+   without scrolling (while the keypad is there; once the answer is in, the shell goes back to one column) */
+.ba-dijital.gk-kabuk:has(.saat-pad) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 10px;
+  align-items: start;
+}
+.ba-dijital.gk-kabuk:has(.saat-pad) > *,
+.ba-dijital.gk-kabuk:has(.saat-pad) > .gk-alan > *,
+.ba-dijital.gk-kabuk:has(.saat-pad) .gk-gorev > * { grid-column: 1 / -1; min-width: 0; }
+.ba-dijital.gk-kabuk:has(.saat-pad) > .gk-alan,
+.ba-dijital.gk-kabuk:has(.saat-pad) > .gk-alan > .gk-gorev:has(> .saat-yaz) { display: contents; }
+.ba-dijital.gk-kabuk:has(.saat-pad) > .gk-sahne { grid-column: 1; grid-row: 3; align-self: stretch; min-height: 0; }
+.ba-dijital.gk-kabuk:has(.saat-pad) .gk-alan .saat-yaz { grid-column: 2; grid-row: 3; align-self: center; width: auto; }
+.ba-dijital.gk-kabuk:has(.saat-pad) .gk-sahne-icerik { padding: 10px 8px; }
+.ba-dijital.gk-kabuk:has(.saat-pad) :is(.saat-sahne-kolon, .saat-yaz-ekran) { width: 100%; min-width: 0; }
+.ba-dijital.gk-kabuk:has(.saat-pad) .gk-sahne .gk-sahne-icerik .saat-dijital { width: min(100%, 300px, 34dvh * 4 / 3); max-width: 100%; }
+.ba-dijital.gk-kabuk:has(.saat-pad) .saat-ikili { flex-direction: column; gap: 6px; }
+.ba-dijital.gk-kabuk:has(.saat-pad) .saat-ikili .saat-analog { width: min(100%, 170px, 22dvh); }
+.ba-dijital.gk-kabuk:has(.saat-pad) .saat-etiket-kutu { font-size: 14px; padding: 6px 10px; text-align: center; }
+.ba-dijital .saat-yaz-not:empty { display: none; }
+@media (max-width: 560px) {
+  .ba-dijital.gk-kabuk:has(.saat-pad) { column-gap: 8px; }
+  .ba-dijital .pad.saat-pad { width: min(164px, 46vw); gap: 5px; padding: 7px; border-radius: 16px; }
+  .ba-dijital.gk-kabuk:has(.saat-pad) .gk-sahne-icerik { padding: 8px 5px; }
+  .ba-dijital.gk-kabuk:has(.saat-pad) .saat-etiket-kutu { font-size: 12px; padding: 5px 7px; }
+  .ba-dijital .pad.saat-pad button { font-size: 1.3rem; border-radius: 13px; }
+  .ba-dijital .pad.saat-pad button img { width: 26px; height: 26px; }
+  .ba-dijital.gk-kabuk:has(.saat-pad) .ba-digital-pills { gap: 4px; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  .ba-dijital.gk-kabuk:has(.saat-pad) :is(.ba-pill-saat, .ba-pill-dakika) { padding: 2px 7px; font-size: 0.62rem; letter-spacing: 0; }
+}
+
+/* One screen on every size: the scene and the clocks on the answer tiles take their height from the screen's height */
+.ba-dijital .gk-sahne { min-height: clamp(170px, 26dvh, 320px); }
+.ba-dijital .gk-secenek.saat-resim-secenek .saat-dijital.kucuk { width: min(38vw, 162px, 13dvh * 4 / 3); }
+.ba-dijital .gk-sahne-icerik .saat-analog { width: min(62vw, 250px, 26dvh); }
+/* a wide screen puts four clock tiles in one row, so the question fits without shrinking */
+@media (min-width: 900px) {
+  .ba-dijital .gk-secenekler:has(> .saat-resim-secenek:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Phone: one screen, no scrolling. Two clocks stand side by side, the scene is only as tall as its clocks, an empty
+   caption takes no room (gk-motor's ekranaSigdir zooms the rest down when a step is still too tall) */
+@media (max-width: 640px) {
+  .ba-dijital .gk-ust-baslik { font-size: 17px; }
+  .ba-dijital .gk-sahne { min-height: 0; }
+  .ba-dijital .gk-sahne-icerik { padding: 10px; gap: 8px; }
+  .ba-dijital .saat-ikili { flex-wrap: nowrap; gap: 10px; width: 100%; }
+  .ba-dijital .saat-ikili > * { flex: 1 1 0; min-width: 0; }
+  .ba-dijital .saat-ikili .saat-dijital,
+  .ba-dijital .gk-sahne-icerik .saat-ikili .saat-dijital { width: min(100%, 24dvh * 4 / 3); margin-inline: auto; }
+  .ba-dijital .saat-ikili .saat-analog,
+  .ba-dijital .gk-sahne-icerik .saat-ikili .saat-analog { width: min(100%, 24dvh); margin-inline: auto; }
+  .ba-dijital .gk-sahne-icerik > .saat-dijital,
+  .ba-dijital .gk-sahne-icerik .saat-sahne-kolon > .saat-dijital { width: min(100%, 250px, 30dvh * 4 / 3); }
+  .ba-dijital .saat-etiket-kutu:empty { display: none; }
+  .ba-dijital .gk-secenekler { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dj-iki, .dj-imlec, .dj-vurgu, .dj-hane.dj-yeni, .ba-dijital .gk-secenek.is-wrong, .ba-dogru-isaret, .ba-pill-saat, .ba-pill-dakika {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ba-yay-maske { animation: none; stroke-dashoffset: 0; }
+  .ba-yay-etiket { animation: none; opacity: 1; }
+}

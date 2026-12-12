@@ -1,0 +1,199 @@
+/* Genel Kültür Koyu · Saat: the clocks, the lessons and the answers of its game window (the window itself is the
+   question islands' .soru-game, core/css/quiz.css). */
+.saat-game { width: min(640px, 95vw); }
+
+/* ---------- The analog clock ---------- */
+.saat-analog { display: block; width: min(64vw, 286px, 40dvh); height: auto; overflow: visible; -webkit-tap-highlight-color: transparent; }
+.gk-sahne-icerik .saat-analog { width: min(62vw, 256px, 36dvh); }
+.gk-sahne-icerik .saat-ikili .saat-analog { width: min(38vw, 194px, 30dvh); }
+.saat-cizgi { stroke: #B59B82; stroke-width: 1.4; stroke-linecap: round; }
+.saat-cizgi.buyuk { stroke: #4A3728; stroke-width: 2.6; }
+.saat-sayi { font: 800 16.5px Nunito, "Trebuchet MS", system-ui, sans-serif; fill: #7A5C43; text-anchor: middle; dominant-baseline: central;
+  transform-box: fill-box; transform-origin: center; transition: fill .2s; }
+.saat-sayi.ana { font-size: 21px; font-weight: 900; fill: #4A3728; }
+.saat-sayi.hedef { fill: #4A3728; }
+/* the hands turn by their transform attribute (oynat, kurulabilir's spring): no CSS transition may chase them */
+.saat-analog .saat-el { transition: none; }
+/* only a clock a finger turns keeps the page from scrolling under it */
+.saat-analog:not(.kurulur) { touch-action: manipulation; }
+.saat-halka-sayi { font: 900 8.5px Nunito, "Trebuchet MS", system-ui, sans-serif; fill: #4A3728; text-anchor: middle; dominant-baseline: central;
+  transform-box: fill-box; transform-origin: center; }
+.saat-saniye line { stroke: #FFB703; stroke-width: 2; stroke-linecap: round; }
+.saat-saniye circle { fill: #FFB703; stroke: #4A3728; stroke-width: 1.5; }
+.saat-tut { stroke: transparent; stroke-width: 36; stroke-linecap: round; pointer-events: stroke; }
+.saat-tut.saat-tutamac { stroke: none; pointer-events: all; }
+/* the slices: the minutes gone (turquoise) and left (honey) */
+.saat-yay { fill: #2EC4B647; stroke: #2EC4B6; stroke-width: 2.5; stroke-linejoin: round; }
+.saat-kalan { fill: #FFB7034D; stroke: #E09A00; stroke-width: 2.5; stroke-linejoin: round; }
+.saat-yari { fill: #DCEEF9; opacity: .78; }
+.saat-ceyrek { fill: #FFE7B3; animation: saat-belir .5s both; animation-delay: calc(var(--n) * .35s); }
+.saat-ceyrek:nth-child(even) { fill: #D4F0E2; }
+@keyframes saat-belir { from { opacity: 0; } }
+
+/* what a lesson points at */
+/* a hand a lesson points at: a honey halo behind it breathes (opacity only) */
+.saat-el .el-hale { fill: none; stroke: #FFB703; stroke-width: 9; stroke-linejoin: round; opacity: 0; }
+[data-vurgu=akrep] .saat-akrep .el-hale, [data-vurgu=yelkovan] .saat-yelkovan .el-hale { animation: saat-parla-el 1.4s ease-in-out infinite; }
+@keyframes saat-parla-el { 50% { opacity: .85; } }
+[data-vurgu=sayilar] .saat-sayi { animation: saat-sayi 4.8s ease-in-out infinite; animation-delay: calc(var(--n) * .3s); }
+@keyframes saat-sayi { 0%, 12% { scale: 1; } 5% { scale: 1.45; } }
+[data-vurgu=halka] .saat-halka-sayi { animation: saat-halka 4.8s ease-in-out infinite; animation-delay: calc(var(--n) * .3s); }
+@keyframes saat-halka { 0%, 12% { scale: 1; } 5% { scale: 1.6; } }
+[data-vurgu=cizgiler] .saat-cizgi:not(.buyuk) { animation: saat-cizgi 3s ease-in-out infinite; animation-delay: calc(var(--n) * .05s); }
+@keyframes saat-cizgi { 0%, 20% { opacity: 1; } 8% { opacity: .25; } }
+
+/* turning the hands */
+.saat-analog.kurulur { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: 50%; }
+.saat-analog.kurulur:focus-visible { outline: 4px solid #F0933C; outline-offset: 4px; }
+.saat-analog.tutuluyor { cursor: grabbing; }
+.saat-analog.tut-m .saat-yelkovan .el-hale, .saat-analog.tut-h .saat-akrep .el-hale { opacity: .7; }
+.saat-analog.kilitli { cursor: default; touch-action: auto; }
+/* tapping a hand */
+.saat-analog.dokunulur { cursor: pointer; }
+.saat-analog .dogru-el .el { animation: saat-dogru 1s ease-in-out 3; }
+@keyframes saat-dogru { 50% { fill: #52B788; stroke: #52B788; stroke-width: 5; } }
+.saat-analog .yanlis-el { opacity: .35; }
+
+/* ---------- The digital clock (Bölüm 2: the painted case; its screen, colours and motion: dijital-saat-tema.css) ---------- */
+/* the case is 4:3, so the clock is a little narrower than the old 2:1 drawing to keep the same height */
+.saat-dijital { display: block; flex: none; width: min(66vw, 264px, 34dvh * 4 / 3); max-width: 100%; }
+.gk-sahne-icerik .saat-dijital { width: min(62vw, 250px, 32dvh * 4 / 3); }
+.saat-dijital.kucuk, .gk-sahne-icerik .saat-dijital.kucuk { width: min(42vw, 176px, 24dvh * 4 / 3); }
+
+/* ---------- The question & scenes ---------- */
+.saat-ikili { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; max-width: 100%; }
+.saat-ikili .saat-analog { width: min(40vw, 200px, 30dvh); }
+.saat-ikili .saat-dijital, .gk-sahne-icerik .saat-ikili .saat-dijital { width: min(42vw, 204px, 26dvh * 4 / 3); }
+.saat-ikon-sahne { width: 92px; height: 92px; }
+.saat-ikon-sahne svg, .saat-ikon-sahne img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* the painted Clock Tower (its window's place: analog-saat-tema.css); sized to fit one screen with the bubble and buttons */
+div.ba-clock-tower-wrap { flex: none; width: min(250px, 66vw, 34dvh); max-width: 100%; }
+div.ba-clock-tower-wrap.kucuk { width: min(220px, 58vw, 30dvh); }
+@media (max-width: 560px), (max-height: 900px) {
+  div.ba-clock-tower-wrap { width: min(250px, 70vw, 38dvh); }
+  div.ba-clock-tower-wrap.kucuk { width: min(230px, 64vw, 34dvh); }
+}
+.gk-sahne-icerik img.ba-clock-tower-bg { max-width: none; }
+.ba-clock-tower-dial-slot { display: grid; place-items: center; }
+.gk-sahne-icerik .ba-clock-tower-dial-slot .saat-analog, .ba-clock-tower-dial-slot .saat-analog { width: 100%; max-width: 100%; }
+.saat-kuleli { gap: 6px; }
+
+/* lesson scene badges & controls inside gk-sahne */
+.saat-sahne-kolon { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; }
+.saat-etiket-kutu { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #FFFDF6EE;
+  border: 2px solid #E5CE9A; box-shadow: 0 3px 0 #DFC68E; font-weight: 900; font-size: 15px; color: #4A3222; text-align: center; }
+.saat-etiket-kutu.akrep { border-color: #E86A4A; color: #B43D22; background: #FFF4F0; }
+.saat-etiket-kutu.yelkovan { border-color: #2A7CE0; color: #195199; background: #F0F7FF; }
+.saat-ikili-etiket { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.saat-mini-btn { min-height: 40px; padding: 6px 14px; font-size: 14.5px; }
+
+/* Analog & Dijital Saat inside gkMotor shell: top pill, explanation card, option badge, result details */
+.saat-ust-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.saat-durum-hap { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #FFF6DC;
+  border: 2px solid #EBD49A; font-weight: 900; font-size: 13.5px; color: #7A5219; }
+.saat-seri-hap { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: #FFEBC2;
+  border: 2px solid #F4B942; font-weight: 900; font-size: 13.5px; color: #9A4D12; animation: pop .4s; }
+.saat-seri-hap svg { width: 18px; height: 18px; }
+.saat-aciklama-kart { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: #FFFDF6;
+  border: 2.5px solid #EAD9B4; box-shadow: 0 3px 0 #E3D0A6; animation: gk-yukari .35s cubic-bezier(.2, .9, .3, 1.2) both; }
+.saat-aciklama-kart.dogru { background: #E9F8EE; border-color: #7CC49A; box-shadow: 0 3px 0 #6BB288; }
+.saat-aciklama-kart p { margin: 0; flex: 1; font-weight: 800; font-size: 15.5px; line-height: 1.4; color: #3B2A1E; }
+.saat-aciklama-kart b { color: #B35C1E; font-weight: 900; }
+.saat-aciklama-ikon { flex: none; width: 34px; height: 34px; }
+.saat-aciklama-ikon svg { width: 100%; height: 100%; }
+.saat-aciklama-ses { flex: none; width: 40px; height: 40px; padding: 7px; border-radius: 50%; background: #FFF3E0;
+  border: 2px solid #F0933C; box-shadow: 0 2px 0 #D9782A; }
+.saat-aciklama-ses svg { width: 100%; height: 100%; }
+.saat-aciklama-ses:active { transform: translateY(2px); box-shadow: none; }
+
+.gk-secenek.saat-harfli { flex-direction: row; justify-content: flex-start; text-align: left; gap: 10px; padding: 10px 14px; }
+.saat-harf-rozet { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: #FAF0D7; border: 2px solid #E5CE9A; color: #176D6B; font-weight: 950; font-size: 15px; }
+.gk-secenek.gk-dogru .saat-harf-rozet { background: #2F9359; border-color: #22714A; color: #FFFFFF; }
+.gk-secenek.gk-yanlis .saat-harf-rozet { background: #F0933C; border-color: #D9782A; color: #FFFFFF; }
+
+/* options with a clock in them inside gkMotor */
+.gk-secenek-resim:has(.saat-dijital) { width: min(148px, 100%); height: auto; }
+.gk-secenekler.saat-resimli { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gk-secenek.saat-resim-secenek { position: relative; flex-direction: column; justify-content: center; align-items: center; padding: 12px 10px; min-height: 112px; }
+.gk-secenek.saat-resim-secenek .saat-harf-rozet { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; font-size: 13.5px; }
+.gk-secenek.saat-resim-secenek .saat-resim-kutu { display: flex; justify-content: center; align-items: center; width: 100%; }
+.gk-secenek.saat-resim-secenek .saat-analog { width: min(32vw, 134px); }
+.gk-secenek.saat-resim-secenek .saat-dijital.kucuk { width: min(38vw, 162px); }
+
+.saat-sonuc-ek { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.saat-sonuc-bilgi { margin: 0; padding: 9px 14px; border-radius: 14px; background: #FFF6DC; border: 2px solid #EBD49A;
+  color: #6B4614; font-weight: 800; font-size: 15px; line-height: 1.4; width: 100%; }
+.saat-sonuc-bilgi b { color: #B35C1E; }
+.saat-sonuc-butonlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+
+/* Clock Tower form controls inside gk-alan */
+.kule-vakit { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; border: 2.5px solid #EAD9B4; border-radius: 16px; background: #FFFDF6; padding: 8px 14px 10px; margin: 0 auto; max-width: 440px; }
+.kule-vakit legend { font-weight: 900; font-size: 14px; color: #5B3D14; padding: 0 8px; }
+.kule-vakit label { position: relative; cursor: pointer; }
+.kule-vakit input { position: absolute; opacity: 0; }
+.kule-vakit span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 14px; border: 2.5px solid #DFCFA8; background: #FAF3E0; font-weight: 900; color: #3B2A1E; transition: background .15s, border-color .15s, transform .1s; }
+.kule-vakit span svg { width: 26px; height: 26px; flex: none; }
+.kule-vakit input:checked + span { background: #289693; border-color: #176D6B; color: #FFFFFF; box-shadow: 0 3px 0 #0F4E4C; }
+.kule-saat-form { display: flex; align-items: end; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0 auto; padding: 12px 16px; border-radius: 18px; background: #FFF9E8; border: 2.5px solid #EAD9B4; max-width: 460px; }
+.kule-saat-form label { display: grid; gap: 4px; text-align: center; font-weight: 900; font-size: 13px; color: #5B3D14; }
+.kule-saat-form input { width: 4.5ch; font: 900 24px Nunito, sans-serif; text-align: center; padding: 8px 6px; border-radius: 12px; border: 2.5px solid #D4BC88; background: #FFFFFF; color: #3B2A1E; }
+.kule-saat-form .kule-iki { font-size: 28px; font-weight: 950; color: #8A6424; padding-bottom: 8px; }
+.kule-dijital-rozet { padding: 8px 16px; border-radius: 14px; background: #FFFDF6EE; border: 2.5px solid #F4B942; box-shadow: 0 3px 0 #D8A030;
+  font: 900 22px Nunito, sans-serif; color: #176D6B; letter-spacing: 1px; }
+
+/* the hands' buttons under a clock to set */
+.saat-kur-alt { display: grid; gap: 8px; justify-items: center; }
+.saat-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+.saat-dg { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 30px; background: #fff; border: 2px solid var(--c); }
+.saat-dg.akrep { --c: #f2b3a1; } .saat-dg.yelkovan { --c: #aac6f2; }
+.saat-dg i { font-style: normal; font-weight: 900; font-size: 15px; margin-right: 2px; }
+.saat-dg.akrep i { color: #c2421d; } .saat-dg.yelkovan i { color: #1f58b5; }
+.saat-dg button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #f4f1e8; font-size: 22px; font-weight: 900; line-height: 1; }
+.saat-dg button:active { transform: translateY(2px); }
+.saat-kur-ipucu { margin: 0; color: #5a6f6a; font-size: 14px; font-weight: 700; text-align: center; }
+
+/* typing the digital time (keypad) */
+.saat-yaz { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.saat-yaz-ekran { position: relative; }
+.saat-yaz-not { min-height: 0; margin: 0; color: #B35C1E; font-weight: 800; font-size: 14.5px; text-align: center; }
+
+/* 24-hour panorama, visual time-units cards & time-jump ruler */
+.saat-serit-wrap { width: min(100%, 620px); }
+.saat-cetvel-wrap { width: min(100%, 560px); }
+.saat-cetvel-svg { display: block; width: 100%; height: auto; }
+.saat-tablo-wrap { width: min(100%, 580px); }
+.saat-tablo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.saat-birim-kart { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: #FFFDF6F2;
+  border: 2.5px solid #EAD9B4; box-shadow: 0 3px 0 #DFC68E; }
+.saat-birim-kart:last-child { grid-column: 1 / -1; justify-self: center; min-width: min(100%, 270px); }
+.saat-birim-ikon { width: 42px; height: 42px; flex: none; }
+.saat-birim-metin { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; font-size: 15.5px; line-height: 1.25; }
+.saat-birim-metin b { color: #B35C1E; font-weight: 900; }
+.saat-birim-metin i { font-style: normal; font-weight: 900; color: #8A7658; }
+.saat-birim-metin strong { color: #176D6B; font-weight: 900; }
+
+/* the painted design's star over a question: it fills when the answer is right */
+.saat-soru-yildiz { display: inline-block; width: 30px; height: 30px; margin-left: auto; }
+.saat-soru-yildiz svg { width: 100%; height: 100%; }
+.saat-soru-yildiz.dolu { animation: saat-yildiz-dol .5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes saat-yildiz-dol { 0% { transform: scale(.4) rotate(-30deg); } 100% { transform: scale(1) rotate(0); } }
+
+/* the lessons' buttons in the island's panel */
+.saat-dersler { flex-wrap: wrap; gap: 6px; }
+.saat-dersler button { display: inline-flex; align-items: center; gap: 6px; }
+.saat-dersler img { width: 24px; height: 24px; border-radius: 50%; }
+
+@media (max-width: 560px) {
+  .gk-secenek.ba-btn-choice { padding: 10px 10px; }
+  .saat-dg button { width: 40px; height: 40px; }
+  .saat-tablo { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .saat-birim-kart:last-child { grid-column: auto; justify-self: stretch; min-width: 0; }
+  .saat-birim-ikon { width: 36px; height: 36px; }
+  .saat-birim-metin { font-size: 14.5px; }
+  .gk-secenek.saat-resim-secenek { min-height: 98px; padding: 10px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .saat-ceyrek, .saat-hedef-halka, [data-vurgu] .saat-sayi, [data-vurgu] .saat-halka-sayi, [data-vurgu] .saat-cizgi, [data-vurgu] .el-hale,
+  .saat-analog .dogru-el .el, .saat-soru-yildiz { animation: none !important; }
+}

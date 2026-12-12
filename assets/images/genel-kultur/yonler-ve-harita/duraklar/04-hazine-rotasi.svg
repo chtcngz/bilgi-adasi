@@ -1,0 +1,6 @@
+<svg viewBox="0 0 80 80" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hazine Rotası ve Ara Yönler">
+  <circle cx="40" cy="43" r="34" fill="#4A3728" opacity="0.14"/>
+  <circle cx="40" cy="40" r="34" fill="#2EC4B6" stroke="#4A3728" stroke-width="3.2"/>
+  <circle cx="40" cy="40" r="27" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.4"/>
+  <path d="M24 52 Q36 30 54 28" stroke="#FF6B6B" stroke-width="3.2" stroke-dasharray="4 4" stroke-linecap="round"/><circle cx="24" cy="52" r="4.5" fill="#2EC4B6" stroke="#4A3728" stroke-width="2"/><path d="M50 24 L58 32 M58 24 L50 32" stroke="#FF6B6B" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

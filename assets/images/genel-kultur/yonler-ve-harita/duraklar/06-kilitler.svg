@@ -1,0 +1,6 @@
+<svg viewBox="0 0 80 80" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sandığın Kilitleri">
+  <circle cx="40" cy="43" r="34" fill="#4A3728" opacity="0.14"/>
+  <circle cx="40" cy="40" r="34" fill="#F4A261" stroke="#4A3728" stroke-width="3.2"/>
+  <circle cx="40" cy="40" r="27" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.4"/>
+  <path d="M32 37 V30 A8 8 0 0 1 48 30 V37" stroke="#A67244" stroke-width="4" stroke-linecap="round"/><rect x="26" y="36" width="28" height="22" rx="6" fill="#FFB703" stroke="#4A3728" stroke-width="2.4"/><circle cx="40" cy="46" r="3" fill="#4A3728"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg viewBox="0 0 80 80" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dijitali Kur">
+  <circle cx="40" cy="43" r="34" fill="#4A3728" opacity="0.14"/>
+  <circle cx="40" cy="40" r="34" fill="#FFB703" stroke="#4A3728" stroke-width="3.2"/>
+  <circle cx="40" cy="40" r="27" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.4"/>
+  <rect x="22" y="22" width="36" height="36" rx="8" fill="#E8D5B7" stroke="#4A3728" stroke-width="2.4"/><rect x="27" y="27" width="8" height="8" rx="2" fill="#FFFDF7" stroke="#4A3728" stroke-width="1.6"/><rect x="36" y="27" width="8" height="8" rx="2" fill="#FFFDF7" stroke="#4A3728" stroke-width="1.6"/><rect x="45" y="27" width="8" height="8" rx="2" fill="#FFFDF7" stroke="#4A3728" stroke-width="1.6"/><rect x="27" y="37" width="8" height="8" rx="2" fill="#FFFDF7" stroke="#4A3728" stroke-width="1.6"/><rect x="36" y="37" width="8" height="8" rx="2" fill="#52B788" stroke="#4A3728" stroke-width="1.6"/><rect x="45" y="37" width="8" height="8" rx="2" fill="#FFFDF7" stroke="#4A3728" stroke-width="1.6"/><rect x="27" y="47" width="26" height="6" rx="3" fill="#FF6B6B" stroke="#4A3728" stroke-width="1.6"/>
+</svg>

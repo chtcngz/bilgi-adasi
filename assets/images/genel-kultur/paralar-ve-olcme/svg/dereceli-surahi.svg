@@ -1,0 +1,32 @@
+<svg class="ba-pitcher-svg" viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dereceli Ölçü Sürahisi">
+  <defs>
+    <clipPath id="ba-pitcher-clip">
+      <path d="M44 42 H144 L136 174 C135 182 128 188 120 188 H68 C60 188 53 182 52 174 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Ahşap Kulp -->
+  <path d="M142 58 H168 C180 58 188 68 186 82 L178 134 C176 146 168 152 156 152 H138" stroke="#C68B59" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M142 58 H168 C180 58 188 68 186 82 L178 134 C176 146 168 152 156 152 H138" stroke="#4A3728" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Cam Gövde Arka -->
+  <path d="M30 42 H146 L138 176 C137 185 129 192 120 192 H68 C59 192 51 185 50 176 L42 56 Z" fill="#EBF6FC" stroke="#4A3728" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Canlı Sıvı Katmanı (JS ile transform: translateY ayarlanır; varsayılan 500 ml = %50) -->
+  <g clip-path="url(#ba-pitcher-clip)">
+    <g class="ba-liquid-level" style="transform: translateY(50%);">
+      <path d="M34 42 Q64 34 94 42 T154 42 V200 H34 Z" fill="#FFB703"/>
+      <path d="M34 46 Q64 38 94 46 T154 46 V200 H34 Z" fill="#F4A261" opacity="0.55"/>
+    </g>
+  </g>
+
+  <!-- Net Ölçü Çizgileri (250 ml, 500 ml, 750 ml, 1 L) -->
+  <g stroke="#4A3728" stroke-width="2.4" stroke-linecap="round" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="11.5" fill="#4A3728">
+    <line x1="88" y1="68" x2="104" y2="68"/><text x="108" y="72" stroke="none">1 L</text>
+    <line x1="92" y1="98" x2="104" y2="98"/><text x="108" y="102" stroke="none" font-size="9.5">750 ml</text>
+    <line x1="88" y1="128" x2="104" y2="128"/><text x="108" y="132" stroke="none">500 ml</text>
+    <line x1="92" y1="158" x2="104" y2="158"/><text x="108" y="162" stroke="none" font-size="9.5">250 ml</text>
+  </g>
+
+  <!-- Cam Parlaması -->
+  <path d="M56 60 L60 168" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+</svg>

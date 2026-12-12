@@ -1,0 +1,91 @@
+/* Kim O? (app/english/kapi.js): the entrance hall. The window and Next Stage are renkler.css's (.rk, .rk-ileri). The hall picture
+   keeps its shape (2 : 3, --sw its width) and is as big as the room lets it be; around it the same hall, soft and blurred. Every
+   place in it is in % of the picture; a person stands with their feet at (--x, --y) and is --h tall. */
+.ko-alan { position: relative; flex: 1 1 auto; min-height: 0; overflow: clip; border-radius: 22px;
+  isolation: isolate; background: #c98d58; box-shadow: inset 0 0 0 3px #ffffff60; }
+.ko-alan::before { content: ''; position: absolute; inset: 0; scale: 1.15; z-index: -1; background: url(../assets/images/english/kapi/hol.webp?v=1) center / cover;
+  filter: blur(16px) saturate(1.05) brightness(.92); }
+.ko-sahne { position: absolute; left: 50%; top: 50%; translate: -50% -50%; container-type: size; overflow: hidden; border-radius: 18px; box-shadow: 0 6px 24px #0004; }
+.ko-hol { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* the door: its leaf (the closed picture's) over the opening; it opens inwards, to the left, on its hinges on the left */
+.ko-kapi { position: absolute; left: 44.47%; top: 19.39%; width: 20.67%; height: 33.97%; z-index: 5; cursor: pointer;
+  perspective: calc(var(--sw, 400px) * 1.3); perspective-origin: 60% 55%; -webkit-tap-highlight-color: transparent; }
+.ko-kanat { position: absolute; inset: 0; transform-origin: 0 50%; transition: transform .8s cubic-bezier(.45,.05,.3,1); will-change: transform; }
+.ko-kanat img { display: block; width: 100%; height: 100%; }
+.ko-kapi.acik { cursor: default; }
+.ko-kapi.acik .ko-kanat { transform: rotateY(-76deg); filter: brightness(.9); transition: transform .8s cubic-bezier(.45,.05,.3,1), filter .8s; }
+/* the little arched window: it glows while the one behind the door speaks */
+.ko-cam { position: absolute; left: 14%; top: 6%; width: 71%; height: 16%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: 0;
+  background: radial-gradient(ellipse at 50% 90%, #fff8d6, #ffd76acc 45%, #ffb02e00 75%); mix-blend-mode: screen; pointer-events: none; }
+.ko-kanat.konus .ko-cam { animation: ko-cam 1.6s ease-out; }
+@keyframes ko-cam { 0% { opacity: 0; } 20% { opacity: 1; } 60% { opacity: .85; } 100% { opacity: 0; } }
+/* the bell: a little tremble; a wrong card: the door rattles, shut */
+.ko-kanat.zil { animation: ko-zil .5s ease-in-out 2; }
+@keyframes ko-zil { 0%, 100% { translate: 0 0; } 25% { translate: .6% 0; } 75% { translate: -.6% 0; } }
+.ko-kanat.salla { animation: ko-salla .55s ease-out; }
+@keyframes ko-salla { 0%, 100% { transform: rotateY(0); translate: 0 0; } 15% { transform: rotateY(-5deg); translate: 1.5% 0; }
+  35% { transform: rotateY(2deg); translate: -1.5% 0; } 55% { transform: rotateY(-3deg); translate: 1% 0; } 75% { transform: rotateY(1deg); translate: -.5% 0; } }
+
+/* the voice behind the door: while the word is said, the frame and the door glow warm yellow and blink, the door trembles (the light
+   is a frame-sized shape behind the door, its glow spilling over the wall; over the leaf a warm wash). These keep moving with the
+   phone's "reduce motion" on too (base.css: .ko-alan) */
+.ko-isik { position: absolute; left: 40.6%; top: 16.8%; width: 28.1%; height: 37.6%; z-index: 4; border-radius: 1.2cqw; pointer-events: none; opacity: 0;
+  background: #ffe9a0; box-shadow: 0 0 2.4cqw 1.6cqw #ffd84d, 0 0 7cqw 4cqw #ffc83dcc, 0 0 14cqw 6cqw #ffb83066; }
+.ko-isik.konus { animation: ko-isik .8s ease-in-out infinite; }
+@keyframes ko-isik { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+.ko-kanat::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%, #fff6c8d0, #ffe27aa0 50%, #ffd04f70); }
+.ko-kapi.konus .ko-kanat::after { animation: ko-isik-ic .8s ease-in-out infinite; }
+@keyframes ko-isik-ic { 0%, 100% { opacity: .1; } 50% { opacity: .75; } }
+.ko-kapi.konus .ko-cam { opacity: 1; }
+.ko-kapi.konus .ko-kanat { animation: ko-zil .28s ease-in-out 5; }
+
+/* a person (and Efe): feet at (--x, --y), --h tall, walking smoothly from place to place */
+.ko-kisi, .ko-efe { position: absolute; left: calc(var(--x) * 1%); top: calc((var(--y) - var(--h)) * 1%); height: calc(var(--h) * 1%); width: 0;
+  transition: left 1s ease-in-out, top 1s ease-in-out, height 1s ease-in-out; pointer-events: none; }
+.ko-kisi img, .ko-efe img { position: absolute; bottom: 0; left: 0; height: 100%; width: auto; translate: -50% 0; display: block;
+  transform-origin: 50% 100%; filter: drop-shadow(0 .6cqw .5cqw #3a241440); }
+.ko-kisi::after, .ko-efe::after { content: ''; position: absolute; left: 0; bottom: -1%; width: calc(var(--h) * .28cqh); height: 2.2%; translate: -50% 0;
+  border-radius: 50%; background: radial-gradient(#3a241455, #3a241400 70%); z-index: -1; }
+.ko-kisi.yuruyor img, .ko-efe.yuruyor img.on { animation: ko-yuru .36s ease-in-out infinite alternate; }
+@keyframes ko-yuru { from { translate: -50% 0; rotate: -1.5deg; } to { translate: -50% -3%; rotate: 1.5deg; } }
+.ko-kisi.misafir img { animation: ko-nefes 3.2s ease-in-out infinite; animation-delay: var(--gecikme, 0s); }
+@keyframes ko-nefes { 50% { scale: 1 1.018; } }
+.ko-kisi.zipla img, .ko-efe.zipla img { animation: ko-zipla .5s cubic-bezier(.3,.7,.4,1) var(--zg, 0s) 3; }
+@keyframes ko-zipla { 50% { translate: -50% -9%; } }
+.ko-efe img { opacity: 0; transition: opacity .25s; }
+.ko-efe img.on { opacity: 1; }
+
+/* the speech bubbles (the owner, 0.313.2): an SVG cartoon cloud (kapi.js BALON) in a warm off-white #FFFDF7 with a 2.4px mid-brown
+   line #6B4423, the words dark brown, bold and round (the site's Nunito). Efe's sits over the right of his head, in front of the right
+   arch, never over the door; the guest's over their head on the threshold (its bottom is set in the code from their height) */
+.ko-balon { position: absolute; z-index: 95; isolation: isolate; padding: .5em .65em 1.35em; text-align: center;
+  font-family: "Nunito", system-ui, sans-serif; font-weight: 900; line-height: 1.05; color: #4A2E18; }
+.ko-balon span { position: relative; display: block; }
+.ko-balon-sekil { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .8cqw 1.2cqw #3a241430); }
+.ko-balon-sekil path { fill: #FFFDF7; stroke: #6B4423; stroke-width: 2.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ko-balon.efe { right: 1.5%; bottom: 54.8%; white-space: nowrap; font-size: 4.5cqw; padding-inline: .55em; transform-origin: 38% 100%; }
+.ko-balon.misafir { left: 54.8%; translate: -50% 0; white-space: nowrap; font-size: 5.4cqw; padding-inline: .9em; transform-origin: 50% 100%; }
+.ko-balon.yeni { animation: ko-pop .4s cubic-bezier(.3,.7,.4,1.4); }
+@keyframes ko-pop { from { scale: .5; opacity: 0; } }
+
+/* the three portrait cards, on the floor at the bottom of the hall: big, for a thumb */
+.ko-kartlar { position: absolute; left: 0; right: 0; bottom: 3%; z-index: 100; display: flex; justify-content: center; gap: 4cqw; padding: 0 4cqw; }
+.ko-kart { position: relative; flex: none; width: 27cqw; aspect-ratio: 1; padding: 0; border: 0; border-radius: 22%; cursor: pointer; overflow: hidden;
+  background: #fff8ec; box-shadow: 0 0 0 1.4cqw #fff, 0 2cqw 0 1.4cqw #b9875a, 0 3cqw 4cqw #0005; -webkit-tap-highlight-color: transparent;
+  animation: ko-kart-gel .45s cubic-bezier(.3,.7,.4,1.3) calc(var(--i) * .09s) backwards; transition: opacity .3s, scale .3s, filter .3s; }
+.ko-kart img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ko-kart:active:not(:disabled) { translate: 0 1.2cqw; box-shadow: 0 0 0 1.4cqw #fff, 0 .8cqw 0 1.4cqw #b9875a, 0 1.5cqw 2cqw #0004; }
+@keyframes ko-kart-gel { from { translate: 0 60%; opacity: 0; scale: .7; } }
+.ko-kartlar.gizli .ko-kart { opacity: 0; scale: .6; pointer-events: none; }
+.ko-kart.yanlis { filter: grayscale(.85) brightness(.85); opacity: .6; cursor: default; animation: ko-hayir .45s ease-out; }
+@keyframes ko-hayir { 20% { translate: -6% 0; } 45% { translate: 5% 0; } 70% { translate: -3% 0; } }
+.ko-kart.ipucu { animation: ko-ipucu 1.1s ease-in-out infinite; }
+@keyframes ko-ipucu { 50% { box-shadow: 0 0 0 1.4cqw #ffd43b, 0 0 0 3cqw #ffd43b80, 0 3cqw 4cqw #0005; scale: 1.05; } }
+.ko-kart.dogru { box-shadow: 0 0 0 1.4cqw #51cf66, 0 0 0 3cqw #51cf6670, 0 3cqw 4cqw #0005; animation: ko-dogru .45s cubic-bezier(.3,.7,.4,1.4); }
+@keyframes ko-dogru { 50% { scale: 1.12; } }
+.ko-kart.sondu { opacity: .25; scale: .85; }
+
+/* Next Stage, under the family */
+.rk-ileri.ko-ileri { position: absolute; left: 50%; bottom: 6%; z-index: 120; translate: -50% 0; }

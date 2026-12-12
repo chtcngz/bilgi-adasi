@@ -1,0 +1,104 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Ebeveyn Paneli (ebeveyn/): a page of the app, opened from "Ebeveyn girişi" on the game's first screen or from Settings → Oyuncu.
+     A parent signs in (Google or e-mail), adds their children by player code and sees and manages only them: play time and
+     the daily limit, progress, resets. <base> makes the game's files load from their own addresses. -->
+<base href="../">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14635e">
+<title>Ebeveyn Paneli · Bilgi Adası</title>
+<link rel="stylesheet" href="ebeveyn/ebeveyn.css?v=2">
+</head><body>
+<header class="ust">
+  <div class="ust-sol"><button type="button" id="oyuna" class="oyuna" aria-label="Oyuna dön"><span aria-hidden="true">‹</span> Oyun</button>
+  <div class="marka"><span class="marka-simge" aria-hidden="true">⛵</span><span>Bilgi Adası <b>Ebeveyn</b></span></div></div>
+  <div class="ust-sag">
+    <button type="button" id="hesap" class="hesap" aria-haspopup="menu" aria-expanded="false" hidden></button>
+    <div id="hesap-menu" class="hesap-menu" role="menu" hidden>
+      <p><b id="hesap-ad"></b><small id="hesap-eposta"></small></p>
+      <button type="button" role="menuitem" id="menu-oyun">⛵ Oyuna dön</button>
+      <button type="button" role="menuitem" id="cikis">↩️ Çıkış yap</button>
+    </div>
+  </div>
+</header>
+
+<!-- ---------- Sign-in ---------- -->
+<main id="giris" class="giris" hidden>
+  <section class="giris-kart">
+    <div class="giris-resim" aria-hidden="true"><span>👨‍👩‍👧</span><i>⏱</i><i>📊</i><i>🔄</i></div>
+    <h1>Ebeveyn <span>Paneli</span></h1>
+    <p class="giris-alt">Çocuklarınızın oyun süresini ve ilerlemesini tek yerden izleyin, yönetin.</p>
+    <div id="google-kutu" class="google-kutu" hidden><div id="google"></div><p class="ayrac"><span>ya da e-postayla</span></p></div>
+    <div class="sekmeler" role="tablist">
+      <button type="button" role="tab" id="sekme-gir" aria-selected="true">Giriş yap</button>
+      <button type="button" role="tab" id="sekme-kayit" aria-selected="false">Hesap oluştur</button>
+    </div>
+    <form id="giris-form" class="form" novalidate>
+      <label id="ad-alan" hidden>Adınız<input id="giris-ad" autocomplete="name" maxlength="40" placeholder="Örneğin Ayşe"></label>
+      <label>E-posta<input id="giris-eposta" type="email" autocomplete="username" required></label>
+      <label>Şifre<input id="giris-sifre" type="password" autocomplete="current-password" minlength="6" required></label>
+      <label class="hatirla"><input type="checkbox" id="hatirla" checked> <span>Bu cihazda oturumum açık kalsın</span></label>
+      <p id="hatirla-not" class="ipucu" hidden>Bu cihazda çocuklar da oynuyor: işiniz bitince çıkış yapın, yoksa çocuklar da panele girebilir.</p>
+      <button class="dugme ana genis" id="giris-dugme">Giriş yap</button>
+      <button type="button" class="metin-dugme" id="sifre-unuttum">Şifremi unuttum</button>
+      <p id="giris-not" class="not" role="alert"></p>
+    </form>
+  </section>
+  <p class="giris-dip">Bilgi Adası · <button type="button" class="metin-dugme" id="giris-oyun">Oyuna dön</button></p>
+</main>
+
+<!-- ---------- Home: the children ---------- -->
+<main id="ana" class="sayfa" hidden>
+  <section class="selam">
+    <div><h1 id="selam-baslik">Merhaba</h1><p id="selam-alt">Çocuklarınızın bugünkü durumu</p></div>
+    <button type="button" id="yenile" class="yuvarlak" aria-label="Yenile" title="Yenile">🔄</button>
+  </section>
+  <p id="ana-not" class="not" role="status"></p>
+  <div id="cocuklar" class="cocuklar"></div>
+</main>
+
+<!-- ---------- A child ---------- -->
+<main id="cocuk" class="sayfa" hidden>
+  <div class="cocuk-ust">
+    <button type="button" id="geri" class="yuvarlak" aria-label="Çocuklarım">‹</button>
+    <span id="c-yuz" class="yuz buyuk" aria-hidden="true"></span>
+    <div class="cocuk-ad"><h1 id="c-ad"></h1><p id="c-alt"></p></div>
+    <button type="button" id="c-yenile" class="yuvarlak" aria-label="Yenile" title="Yenile">🔄</button>
+  </div>
+  <div class="segment" role="tablist">
+    <button type="button" role="tab" data-sekme="sure" aria-selected="true">⏱ Süre</button>
+    <button type="button" role="tab" data-sekme="ilerleme" aria-selected="false">📊 İlerleme</button>
+    <button type="button" role="tab" data-sekme="aile" aria-selected="false">👨‍👩‍👧 Aile</button>
+  </div>
+  <section id="p-sure" class="panel"></section>
+  <section id="p-ilerleme" class="panel" hidden></section>
+  <section id="p-aile" class="panel" hidden></section>
+</main>
+
+<!-- ---------- Adding a child ---------- -->
+<dialog id="ekle" class="pencere" aria-labelledby="ekle-baslik">
+  <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+  <h2 id="ekle-baslik">Çocuk ekle</h2>
+  <form id="ekle-form" class="form">
+    <label>Oyuncu kodu ya da davet kodu<input id="ekle-kod" class="kod-girdi" required maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH"></label>
+    <button class="dugme ana genis" id="ekle-bul">Bul</button>
+  </form>
+  <div id="ekle-bulunan" class="bulunan" hidden></div>
+  <p id="ekle-not" class="not" role="status"></p>
+  <ol class="adimlar">
+    <li><b>Oyuncu kodu:</b> çocuğun oynadığı cihazda oyunu açın, <b>⚙ Ayarlar → Oyuncu</b> bölümünde <b>🔑 Oyuncu kodu</b> yazar (örneğin ABCD-EFGH). Oradaki <b>🔐 Ebeveyn Paneli</b> düğmesi kodu buraya kendisi getirir.</li>
+    <li><b>Davet kodu:</b> çocuğun başka bir ebeveyni panelde <b>Aile → Diğer ebeveyni ekle</b> deyince 6 harflik bir kod alır; o kodu buraya yazın.</li>
+  </ol>
+</dialog>
+
+<!-- ---------- Asking once more ---------- -->
+<dialog id="onay" class="pencere kucuk" aria-labelledby="onay-baslik">
+  <h2 id="onay-baslik"></h2>
+  <p id="onay-metin"></p>
+  <div class="dugmeler"><button type="button" class="dugme" id="onay-hayir">Vazgeç</button><button type="button" class="dugme tehlike" id="onay-evet"></button></div>
+</dialog>
+
+<div id="bildirim" class="bildirim" role="status" hidden></div>
+
+<script src="core/js/bulut-ayar.js?v=4"></script>
+<script src="ebeveyn/ebeveyn.js?v=37"></script>
+</body></html>

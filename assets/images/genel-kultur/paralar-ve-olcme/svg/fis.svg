@@ -1,0 +1,7 @@
+<svg viewBox="0 0 72 90" width="72" height="90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alışveriş Fişi">
+  <path d="M10 10 H62 V80 L54 74 L46 80 L38 74 L30 80 L22 74 L10 80 Z" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.8" stroke-linejoin="round"/>
+  <line x1="20" y1="26" x2="52" y2="26" stroke="#D4A373" stroke-width="3" stroke-linecap="round"/>
+  <line x1="20" y1="38" x2="46" y2="38" stroke="#7A5C43" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="20" y1="50" x2="50" y2="50" stroke="#7A5C43" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="20" y1="62" x2="42" y2="62" stroke="#52B788" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
