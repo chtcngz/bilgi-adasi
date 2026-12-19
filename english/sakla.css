@@ -1,0 +1,34 @@
+/* Bukalemunu Sakla! (app/english/sakla.js): the meadow, the bushes, the bird. The window, the forest box and its mirrored copies,
+   the chameleon's layers and Next Stage are renkler.css's (.rk, .rk-alan, .rk-kare, .rk-ileri). */
+.sk .rk-alan { background: #b5e4fb; }
+.sk-arka, .sk-on, .sk-kus { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sk-on { z-index: 3; }
+.sk-kus { z-index: 4; }
+.sk-cali { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sk-cali:focus { outline: none; }
+.sk-dokun { fill: transparent; }
+
+/* the chameleon: it turns round its feet; hidden in a bush only its head shows (the rest is clipped) */
+.sk-bk { position: absolute; z-index: 2; pointer-events: none; transform-origin: 47% 94.7%; }
+.sk-bk-ic { position: absolute; inset: 0; }
+.sk-bk-ic.sakli { clip-path: ellipse(22% 36% at 74% 32%); }
+.sk-bk .rk-kare.acik { opacity: 0; }
+.sk-bk.agiz .rk-kare.acik { opacity: 1; }
+.sk-bk.agiz .rk-kare.kapali { opacity: 0; }
+
+/* the colour's word in the middle of the sky over the FINISH sign */
+.sk-gok { position: absolute; z-index: 5; pointer-events: none; white-space: nowrap; font-size: calc(var(--s, .45) * 96px); font-weight: 950; line-height: 1;
+  color: var(--c); -webkit-text-stroke: calc(var(--s, .45) * 16px) #fff; paint-order: stroke fill; text-shadow: 0 3px 0 #00000030; opacity: 0; }
+.sk-gok.beyaz { -webkit-text-stroke-color: #5c6b78; }
+
+/* the Turkish line at the start: a big green leaf, every word in a bright colour with a thick white edge */
+.sk-yaprak { position: absolute; z-index: 6; pointer-events: none; width: clamp(250px, calc(var(--s, .45) * 680px), 360px); aspect-ratio: 400 / 175;
+  display: grid; place-items: center; opacity: 0; filter: drop-shadow(0 4px 4px #0004); }
+.sk-yaprak-resim { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sk-yaprak p { position: relative; margin: 0; padding: 0 16% 0 14%; text-align: center; font-weight: 950; line-height: 1.12;
+  font-size: clamp(15px, calc(var(--s, .45) * 40px), 20px); -webkit-text-stroke: 5px #fff; paint-order: stroke fill; }
+
+/* 🔊 on the grass at the bottom */
+.sk-dinle { width: clamp(48px, min(14vw, 10vh), 62px); height: clamp(48px, min(14vw, 10vh), 62px); padding: 8px; border: 3px solid #c9d1d6; border-radius: 50%;
+  background: #f4f6f7; box-shadow: 0 4px 10px #0004; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sk-dinle svg { width: 100%; height: 100%; display: block; }

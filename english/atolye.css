@@ -1,0 +1,53 @@
+/* Kunduzun Atölyesi (app/english/atolye.js). The window, the meadow box and its mirrored copies, Next Stage, ⏭ Atla and the
+   floating word are renkler.css's (.rk, .rk-alan, .rk-ileri, .rk-atla, .rk-soz); the leaf is sakla.css's (.sk-yaprak). */
+.at-bk { position: absolute; z-index: 1; pointer-events: none; transform-origin: 50% 90%; }
+.at-bk img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .12s; }
+.at-bk img.on { opacity: 1; }
+.at-tezgah { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.at-ust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible; pointer-events: none; }
+.at-sekil { pointer-events: auto; cursor: pointer; }
+.at-dokun { fill: transparent; }
+
+/* the shapes' buttons: wooden blocks in a dark wooden carpenter's tray (2 rows of 3 on a tall box, one row on a wide one) */
+.at-dugmeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 1.8vw, 10px); width: min(100%, 440px); padding: clamp(7px, 2vw, 11px);
+  border-radius: 18px; border: 3px solid #3a2414;
+  background: repeating-linear-gradient(176deg, #0000 0 9px, #00000014 9px 11px), linear-gradient(#6b4226, #4e2e18);
+  box-shadow: inset 0 3px 0 #8a5a36, inset 0 -3px 0 #2c1a0d, inset 0 0 0 5px #5a3720, 0 5px 12px #0005; }
+.at-dugmeler.genis { grid-template-columns: repeat(6, 1fr); width: min(100%, 760px); }
+.at-dugme { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 4px 6px; border: 0; border-radius: 12px;
+  background: repeating-linear-gradient(172deg, #0000 0 7px, #b4874f1f 7px 9px), linear-gradient(#f6dfb4, #e8c48f);
+  box-shadow: inset 0 2px 0 #fff3dc, inset 0 -3px 0 #c99a62, 0 3px 0 #3a2414, 0 4px 6px #0004;
+  cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.at-dugme:active { transform: translateY(2px); box-shadow: inset 0 2px 0 #fff3dc, inset 0 -2px 0 #c99a62, 0 1px 0 #3a2414; }
+.at-dugme svg { width: clamp(30px, min(9vw, 6.5vh), 46px); height: clamp(28px, min(8vw, 6vh), 42px); display: block; overflow: visible; }
+.at-dugme b { font-size: clamp(12px, min(3.4vw, 2.6vh), 16px); font-weight: 900; color: #3b2412; line-height: 1.1; text-shadow: 0 1px 0 #fff3dc; }
+.at-dugme .rk-tik { position: absolute; right: -6px; top: -6px; width: 22px; height: 22px; border-radius: 50%; background: #40c057; color: #fff;
+  font-style: normal; font-size: 13px; font-weight: 900; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px #fff; display: none; }
+.at-dugme.yapildi { box-shadow: inset 0 2px 0 #fff3dc, inset 0 -3px 0 #c99a62, 0 3px 0 #3a2414, 0 0 0 3px #51cf66, 0 4px 6px #0004; }
+.at-dugme.yapildi .rk-tik { display: block; }
+
+/* the etap's round picture on the station's path */
+.en-renk .at-rozet { width: 84%; height: 84%; }
+
+/* the shadow under the log on the workbench */
+.at-golge { fill: #3b2a1a; opacity: .28; }
+
+/* the sign hanging on two ropes in the middle of the sky, the writing carved in its wood (dark brown, a light edge under it) */
+.at-tabela { position: absolute; top: 56px; left: 50%; z-index: 4; width: min(64%, 300px); aspect-ratio: 400 / 130; transform-origin: 50% 0;
+  display: grid; place-items: center; pointer-events: none; filter: drop-shadow(0 4px 4px #0004); }
+.at-tabela-resim { position: absolute; inset: 0; width: 100%; height: 100%; }
+.at-ip { position: absolute; bottom: 77%; left: 10%; width: 3px; height: 600px; background: #8a6a3e; border-radius: 2px; }
+.at-ip.sag { left: auto; right: 10%; }
+.at-tabela-yazi { position: relative; margin: 0; padding: 3% 9% 0; display: flex; align-items: center; justify-content: center; gap: .35em; text-align: center;
+  font-family: "Nunito", system-ui, sans-serif; font-weight: 900; line-height: 1.15; font-size: clamp(14px, 4.1vw, 19px); color: #4a2e17;
+  text-shadow: 0 1px 0 #f3d8ae, 0 -1px 0 #7a4b25; }
+.at-tabela.kelime .at-tabela-yazi b { font-size: clamp(24px, 7.2vw, 34px); font-weight: 950; letter-spacing: .1em; }
+.at-tabela-ikon { width: clamp(30px, 8.5vw, 40px); height: clamp(28px, 8vw, 38px); flex: none; overflow: visible; filter: drop-shadow(0 1px 0 #f3d8ae); }
+
+/* the made shapes, side by side on the grass over the buttons */
+.at-sira { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.5vw, 10px); min-height: clamp(44px, min(12vw, 8vh), 60px); width: 100%; }
+.at-yuva { position: relative; width: clamp(40px, min(11vw, 7.5vh), 56px); height: clamp(40px, min(11vw, 7.5vh), 56px); padding: 0; border: 0; background: none;
+  cursor: pointer; filter: drop-shadow(0 3px 2px #0005); -webkit-tap-highlight-color: transparent; }
+.at-yuva svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.at-rozet-sayi { position: absolute; right: -8px; top: -8px; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; background: #6b4423;
+  border: 2px solid #f6e7c8; color: #fff; font-style: normal; font-size: 12px; font-weight: 900; line-height: 20px; text-align: center; box-sizing: border-box; }

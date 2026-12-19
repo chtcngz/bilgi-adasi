@@ -1,0 +1,136 @@
+/* Ela ile Sabah Esnemesi (app/english/kol.js): Ada 4 · Vücut · Kollar ve Bacaklar. Ela on the round rug of her bedroom, eight buttons
+   at the bottom (upright 4 + 4, wide in one row), cream with a light-brown edge as govde.css (the owner). The shield, the figures' parts
+   and a pressed button are pink (#FF6B9E, #FF9EC0) and white, never yellow. The window is renkler.css's (.rk, .rk-alan). Animations always play. */
+.kl .rk-alan { container-type: size; background: #f3d9d6; --kl-ink: #4A3525; --kl-kahve: #C9A27A; --kl-krem: #FFFDF7; --kl-pembe: #FF6B9E; --kl-seker: #FF9EC0; --kl-yesil: #3dbb5c;
+  font-family: Nunito, ui-rounded, system-ui, sans-serif; touch-action: manipulation; }
+.kl-bg { position: absolute; inset: 0; background-repeat: no-repeat; pointer-events: none; }
+dialog.soru-game[open]:has(.kl) .soru-close { display: none; }
+
+/* the top bar: X, the progress capsule, Atla » (as Efe ile Vücut Isıtma) */
+.kl-bar { position: absolute; z-index: 20; top: 10px; left: 10px; right: 10px; height: 44px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.kl-bar > * { pointer-events: auto; }
+.kl-bos { width: 44px; }
+.kl-kapat { width: 44px; height: 44px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer; background: #ffffff8c; color: var(--kl-ink);
+  backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); box-shadow: 0 4px 12px #6e481c29, inset 0 1px 0 #ffffffb3; }
+.kl-kapat svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.kl-kapat:active { transform: scale(.94); }
+.kl-ust { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 999px; pointer-events: none;
+  background: #ffffff7a; border: 1px solid #ffffffb3; backdrop-filter: blur(14px) saturate(1.35); -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  box-shadow: 0 8px 22px #6e481c29, inset 0 1px 0 #ffffffb3; white-space: nowrap; }
+.kl-mod { font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #8d5f2c; }
+.kl-seg { display: flex; gap: 4px; }
+.kl-seg i { width: clamp(8px, 2.4cqw, 20px); height: 9px; border-radius: 6px; background: #6e481c29; transition: background .3s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.kl-seg i.on { background: linear-gradient(90deg, #FF9EC0, #FF6B9E); transform: scaleY(1.25); box-shadow: 0 0 8px #FF6B9E80; }
+.kl-ust.tam .kl-mod { display: none; }
+.kl-ust.tam { gap: 0; padding: 8px 9px; }
+.kl-ust.tam .kl-seg { gap: 3px; }
+.kl-ust.tam .kl-seg i { width: 8px; }
+.kl-atla { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 15px; border: 2px solid var(--kl-kahve); border-radius: 999px; cursor: pointer; background: var(--kl-krem); color: var(--kl-ink);
+  font: 800 14px/1 Nunito, ui-rounded, system-ui, sans-serif; white-space: nowrap; box-shadow: 0 3px 0 var(--kl-kahve), 0 7px 12px #6e481c29; transition: background .35s, color .35s, box-shadow .35s; }
+.kl-atla:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--kl-kahve); }
+.kl-atla.git { padding: 0 10px; gap: 3px; font-size: 13px; border-color: #29913f; background: linear-gradient(#58d27a, var(--kl-yesil)); color: #fff; box-shadow: 0 4px 0 #29913f, 0 9px 16px #3dbb5c59;
+  text-shadow: 0 1px 0 #29913f80; animation: kl-canlan .7s cubic-bezier(.3, 1.6, .5, 1) both, kl-nabiz 1.8s ease-in-out .8s infinite; }
+
+/* the task of the question (sınama) under the bar */
+.kl-gorev { position: absolute; z-index: 19; top: 62px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 7px; padding: 6px 14px 7px 11px; border-radius: 999px;
+  background: #fffdf7e6; border: 2px solid var(--kl-kahve); color: var(--kl-ink); font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 6px 14px #6e481c26; opacity: 0; cursor: pointer; }
+.kl-gorev:active { transform: translateY(1px); }
+.kl.canli .kl-gorev:not(:empty) { opacity: 1; transition: opacity .4s; }
+.kl-gorev svg { width: 20px; height: 20px; fill: none; stroke: #e0507f; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Ela, her shadow on the rug and the pink shield */
+.kl-ela { position: absolute; z-index: 3; opacity: 0; transition: opacity .4s; }
+.kl.canli .kl-ela { opacity: 1; }
+.kl-nefes { position: absolute; inset: 0; transform-origin: 50% 96%; animation: kl-nefes 3.6s ease-in-out infinite; }
+.kl-golge { position: absolute; left: 50.4%; top: 96.4%; width: 58%; height: 5.5%; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #7a4a3a4d, #7a4a3a1f 60%, #7a4a3a00); }
+.kl-golge::after { content: ''; position: absolute; left: 50%; top: 50%; width: 64%; height: 46%; translate: -50% -60%; border-radius: 50%; background: radial-gradient(closest-side, #4a2a1c59, #4a2a1c00); }
+/* the halos (the owner): Efe's halos (govde.css .gv-isik) in pink, a soft ring round the part */
+.kl-hale { position: absolute; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; animation: kl-hale 1.5s ease-in-out both;
+  background: radial-gradient(closest-side, #ffffff00 52%, #fff0f6b3 66%, #FF9EC0bf 76%, #FF6B9E4d 88%, #FF6B9E00); box-shadow: inset 0 0 18px #ffffff40; }
+.kl-fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.kl-yildiz { position: absolute; width: var(--s); height: var(--s); translate: -50% -50%; background: #fff; opacity: 0;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 2px #FF6B9E) drop-shadow(0 0 3px #FF9EC0); animation: kl-yildiz .95s ease-in-out both; }
+.kl-patla { position: absolute; width: var(--s); height: var(--s); translate: -50% -50%; background: var(--c);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 4px #FF6B9Eb3); animation: kl-patla 1s ease-out both; }
+
+/* the word: floats up over his head and fades (no box) */
+.kl-kelime { position: absolute; z-index: 8; left: 50%; top: var(--kl-bas, 30%); translate: -50% -100%; pointer-events: none; opacity: 0; white-space: nowrap;
+  font: 900 clamp(30px, 8cqmin, 48px)/1 Nunito, ui-rounded, system-ui, sans-serif; color: var(--kl-ink); letter-spacing: .5px;
+  -webkit-text-stroke: 6px #fff; paint-order: stroke fill; text-shadow: 0 3px 10px #4a352533; }
+.kl-kelime.gir { animation: kl-kelime 1.25s ease-out both; }
+
+/* Tekrar dinle, beside Ela */
+.kl-tekrar { position: absolute; z-index: 9; width: 48px; height: 48px; padding: 0; border: 2px solid var(--kl-kahve); border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--kl-krem); box-shadow: 0 3px 0 var(--kl-kahve), 0 7px 12px #6e481c29; opacity: 0; transition: opacity .4s; }
+.kl.canli .kl-tekrar { opacity: 1; }
+.kl-tekrar svg { width: 24px; height: 24px; fill: none; stroke: #e0507f; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.kl-tekrar:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--kl-kahve); }
+
+/* the buttons: cream with a light-brown edge (the owner); upright 4 + 4, wide one row */
+.kl-dugmeler { position: absolute; z-index: 10; left: 50%; bottom: 16px; translate: -50% 0; width: calc(100% - 20px); max-width: 440px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; transition: opacity .35s; }
+.kl-dug { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 66px; padding: 0 2px;
+  border: 2px solid var(--kl-kahve); border-radius: 18px; background: var(--kl-krem); color: var(--kl-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font: 800 clamp(14px, 4cqw, 17px)/1 Nunito, ui-rounded, system-ui, sans-serif; box-shadow: 0 4px 0 var(--kl-kahve), 0 8px 14px #6e481c24; transition: transform .08s, box-shadow .08s, background .2s; }
+.kl-dug svg { width: 32px; height: 32px; flex: none; overflow: visible; }
+.kl-dug svg .kl-g { fill: #d9c6a6; }
+.kl-dug svg .kl-c { fill: none; stroke: #d9c6a6; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.kl-dug svg .kl-e { fill: #cbb592; }
+.kl-dug svg .kl-p { fill: none; stroke: #cbb592; stroke-width: .9; stroke-linecap: round; }
+.kl-dug svg .kl-t { fill: #cbb592; }
+.kl-dug svg .kl-on { fill: var(--kl-pembe); stroke: var(--kl-pembe); filter: drop-shadow(0 0 1.2px #FF9EC0); }
+.kl-dug svg .kl-c.kl-on, .kl-dug svg .kl-p.kl-on { fill: none; }
+.kl-dug svg .kl-p.kl-on { stroke-width: 1.1; }
+.kl-dug svg .kl-e.kl-on { r: 1.6px; }
+.kl-dug:active, .kl-dug.bas { transform: translateY(3px); box-shadow: 0 1px 0 var(--kl-kahve), 0 3px 6px #6e481c24; }
+.kl-dug.bas { animation: kl-bas .45s ease-out; }
+.kl-dug[disabled] { opacity: .55; pointer-events: none; }
+.kl-dug.titre { animation: kl-titre .45s; }
+.kl-dug.yanlis { background: #fff1ee; }
+.kl-dug.ipucu { animation: kl-ipucu 1.2s ease-in-out 2; }
+.kl-tik { position: absolute; right: -6px; top: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--kl-yesil); display: grid; place-items: center; transform: scale(0); box-shadow: 0 2px 0 #29913f; }
+.kl-tik svg { width: 14px; height: 14px; } .kl-dug .kl-tik svg path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.kl-dug.tamam .kl-tik { transform: scale(1); animation: kl-pop .5s cubic-bezier(.3, 1.7, .5, 1); }
+@container (min-aspect-ratio: 11/10) {
+  .kl-dugmeler { max-width: 1000px; display: flex; justify-content: center; gap: 10px; bottom: 14px; }
+  .kl-dug { flex: 1 1 0; max-width: 150px; flex-direction: row; gap: 7px; height: 54px; padding: 0 10px; font-size: clamp(14px, 1.7cqw, 18px); }
+  .kl-dug svg { width: 30px; height: 30px; }
+}
+
+/* the congratulation card */
+.kl-kapla { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: #50321f61; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); animation: kl-fade .35s both; }
+.kl-kart { position: relative; width: min(88cqw, 360px); padding: 64px 22px 22px; text-align: center; border-radius: 30px; background: linear-gradient(#fffdf8, #fff4de); border: 4px solid var(--kl-kahve);
+  box-shadow: 0 8px 0 #b98a52, 0 30px 50px #3c230566; animation: kl-kart .7s cubic-bezier(.2, 1.4, .4, 1) both; color: var(--kl-ink); }
+.kl-kart h2 { margin: 0 0 6px; font-size: 32px; font-weight: 800; }
+.kl-kart p { margin: 0 0 12px; font-size: 16px; color: #8d5f2c; }
+.kl-ist { display: inline-block; margin-bottom: 16px; padding: 7px 15px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #f0dcb8; font-size: 15px; }
+.kl-ist b { margin-left: 6px; color: #e07f0e; font-size: 18px; }
+.kl-eylem { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.kl-dug.kl-k { flex-direction: row; height: 48px; padding: 0 16px; font-size: 16px; }
+.kl-dug.kl-k.birinci { background: linear-gradient(#ffbd4a, #ff9a1f); border-color: #d97a0b; box-shadow: 0 4px 0 #d97a0b, 0 9px 14px #d97a0b40; color: #4a2a08; }
+.kl-madalya { position: absolute; left: 50%; top: -44px; width: 98px; height: 98px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a3, #ffc43a 55%, #f29a12); border: 5px solid #fff3cf; box-shadow: 0 6px 0 #d9830e, 0 14px 22px #78460059; display: grid; place-items: center; animation: kl-madalya 2.4s ease-in-out .8s infinite; }
+.kl-madalya svg { width: 54px; height: 54px; fill: #fff; stroke: #d9830e; stroke-width: 1.2; stroke-linejoin: round; }
+.kl-konfeti { position: absolute; top: -20px; z-index: 41; width: var(--w); height: calc(var(--w) * 1.6); background: var(--c); border-radius: 2px; pointer-events: none; animation: kl-konfeti var(--d) linear var(--dl) both; }
+
+/* the etap's picture on the path */
+.en-renk.kl-rozet { display: block; overflow: hidden; }
+.en-daire .kl-rozet img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; background: none; filter: none; }
+.en-etap.locked .kl-rozet img { filter: grayscale(1) opacity(.5); }
+
+@keyframes kl-hale { 0% { opacity: 0; transform: scale(.7); } 18% { opacity: 1; transform: scale(1); } 82% { opacity: .9; } 100% { opacity: 0; transform: scale(1.08); } }
+@keyframes kl-nefes { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.008) scaleX(1.003); } }
+@keyframes kl-yildiz { 0% { opacity: 0; transform: scale(.2) rotate(0); } 40% { opacity: 1; transform: scale(1) rotate(45deg); } 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+@keyframes kl-patla { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(160deg); } }
+@keyframes kl-kelime { 0% { opacity: 0; transform: translateY(10px) scale(.9); } 18% { opacity: 1; transform: translateY(0) scale(1); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(-38px); } }
+@keyframes kl-bas { 0% { background: #ffe0ec; box-shadow: 0 1px 0 var(--kl-kahve), 0 0 0 5px #FF6B9E8c, 0 0 16px #FF9EC0; } 100% { background: var(--kl-krem); } }
+@keyframes kl-ipucu { 0%, 100% { box-shadow: 0 4px 0 var(--kl-kahve), 0 0 0 0 #FF6B9E00; } 50% { box-shadow: 0 4px 0 var(--kl-kahve), 0 0 0 6px #FF6B9Eb3; } }
+@keyframes kl-titre { 0%, 100% { translate: 0; } 18% { translate: -7px; } 36% { translate: 6px; } 54% { translate: -4px; } 72% { translate: 3px; } }
+@keyframes kl-pop { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes kl-canlan { 0% { transform: scale(.8); } 100% { transform: scale(1); } }
+@keyframes kl-nabiz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes kl-fade { from { opacity: 0; } }
+@keyframes kl-kart { 0% { opacity: 0; transform: translateY(40px) scale(.8); } 100% { opacity: 1; transform: none; } }
+@keyframes kl-madalya { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) scale(1.04); } }
+@keyframes kl-konfeti { 0% { transform: translate3d(0, 0, 0) rotate(0); } 100% { transform: translate3d(var(--x), 105cqh, 0) rotate(var(--r)); } }

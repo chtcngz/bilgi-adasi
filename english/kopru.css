@@ -1,0 +1,22 @@
+/* Köprüyü Tamamla (app/english/kopru.js). The window and the river box are renkler.css's; the tray, the wooden blocks, the sign
+   and Usta Kunduz's layers are atolye.css's. */
+.kp-kat { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
+.kp-bk { z-index: 2; transform-origin: 49% 87%; }
+.kp-bk img { transition: none; }
+.kp-bk.yavas img { transition: opacity .3s ease-in-out; }
+/* the hole to mend glows softly */
+.kp-isik { opacity: 0; }
+.kp-isik ellipse { fill: #ffe066; filter: blur(.12px); }
+.kp-delik.simdi .kp-isik { animation: kp-isik 1.3s ease-in-out infinite; }
+@keyframes kp-isik { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+/* the sign can be tapped (it says the word again) */
+.kp-tabela { pointer-events: auto; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.kp-tabela.kelime .at-tabela-yazi { padding-top: 2%; }
+/* the blocks without their words: the shape a little bigger */
+.kp-dugmeler .at-dugme { padding: 8px 4px; }
+.kp-dugmeler .at-dugme svg { width: clamp(38px, min(11vw, 8vh), 56px); height: clamp(34px, min(10vw, 7.5vh), 50px); }
+/* a wrong block shakes red */
+.at-dugme.yanlis { animation: kp-yanlis .45s ease-in-out; box-shadow: inset 0 2px 0 #fff3dc, inset 0 -3px 0 #c99a62, 0 3px 0 #3a2414, 0 0 0 3px #fa5252, 0 4px 6px #0004; }
+@keyframes kp-yanlis { 0%, 100% { translate: 0; } 20% { translate: -6px; } 40% { translate: 6px; } 60% { translate: -4px; } 80% { translate: 4px; } }
+.at-dugme.yapildi.yanlis { box-shadow: inset 0 2px 0 #fff3dc, inset 0 -3px 0 #c99a62, 0 3px 0 #3a2414, 0 0 0 3px #51cf66, 0 4px 6px #0004; }
+.rk-ileri.kp-ileri { position: absolute; left: 50%; z-index: 6; translate: -50% 20px; margin: 0; }

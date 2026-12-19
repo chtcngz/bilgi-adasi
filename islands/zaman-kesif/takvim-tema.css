@@ -1,0 +1,428 @@
+/* ==========================================================================
+   BİLGİ ADASI · BÖLÜM 5: TAKVİM ADASI (TAKİYÜDDİN'İN GÖZLEMEVİ)
+   (core/css/bilgi-adasi-ortak-ui.css ile birlikte kullanılır — SIFIR SCROLL!)
+   ========================================================================== */
+
+/* 1. BÜYÜK, TAM ÖNDEN BAKAN, PARMAKLA RAHAT DOKUNULAN MASA TAKVİMİ */
+.ba-calendar-wrap {
+  position: relative;
+  /* Sahnenin ana odağı: geniş, net, sıfır perspektif yamulması */
+  width: min(520px, 92vw, calc(58dvh * 4 / 3));
+  max-height: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout paint;
+}
+
+.ba-calendar-shell {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(74, 55, 40, 0.16));
+}
+
+/* Mercan Başlık Yuvası (Spiral halkaların hemen altı — piksel ölçümlü) */
+.ba-calendar-header-slot {
+  position: absolute;
+  left: 15.15%;
+  top: 20.5%;
+  width: 69.56%;
+  height: 11.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.6vmin, 1.35rem);
+  letter-spacing: 0.8px;
+  color: #FFFDF7;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(74, 55, 40, 0.35);
+}
+
+/* Artık Yıl Şubat Rozeti */
+.ba-leap-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FFE082;
+  color: #4A3728;
+  font-size: 0.65em;
+  border: 1.5px solid #4A3728;
+}
+
+/* Krem Takvim Gün Izgarası Yuvası (piksel ölçümlü) */
+.ba-calendar-grid-slot {
+  position: absolute;
+  left: 15.15%;
+  top: 33.2%;
+  width: 69.56%;
+  height: 46.2%;
+  padding: 2% 3%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: auto repeat(var(--cal-rows, 5), minmax(0, 1fr));
+  gap: clamp(2px, 0.6vmin, 5px);
+  box-sizing: border-box;
+}
+
+.ba-cal-weekday {
+  display: grid;
+  place-items: center;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.62rem, 1.5vmin, 0.85rem);
+  color: #7A5C43;
+}
+.ba-cal-weekday.is-weekend {
+  color: #FF6B6B;
+}
+
+/* İri, Dokunulabilir Gün Kutucukları */
+.ba-cal-day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(6px, 1.1vmin, 10px);
+  border: 1.8px solid #E5D3B8;
+  background: #FFFDF8;
+  color: #4A3728;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.75rem, 1.9vmin, 1.05rem);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.16s var(--ba-spring), background-color 0.18s ease, border-color 0.18s ease;
+}
+.ba-cal-day:hover {
+  background: #FFF3D6;
+  border-color: #FFB703;
+  transform: scale(1.06);
+}
+.ba-cal-day:active {
+  transform: scale(0.94);
+}
+/* Referans gün (ör. 12 Eylül başlangıç halkası) */
+.ba-cal-day.is-start {
+  border: 2.8px solid #FF6B6B;
+  background: #FFF0EE;
+  color: #C44242;
+}
+/* Seçilen / Doğru gün */
+.ba-cal-day.is-selected,
+.ba-cal-day.is-correct {
+  background: linear-gradient(180deg, #B7EFC5 0%, #74D39B 100%);
+  border: 2.5px solid #2D7A56;
+  color: #1B4D30;
+  box-shadow: 0 2px 6px rgba(45, 122, 86, 0.25);
+}
+
+/* Yaprak Çevirme Mikro-Animasyonu (60fps GPU) */
+@keyframes ba-page-flip {
+  0% { opacity: 0.4; transform: scale(0.96) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.ba-calendar-wrap.is-flipping .ba-calendar-grid-slot {
+  animation: ba-page-flip 0.35s var(--ba-spring);
+}
+
+/* 2. GÜNLER & AYLAR TRENİ (LOKOMOTİF + DİNAMİK BOŞ TABELALI VAGONLAR) */
+.ba-train-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 4px;
+  border-bottom: 4px dashed #A67244;
+}
+
+.ba-train-loco {
+  width: clamp(84px, 18vw, 138px);
+  height: auto;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 5px 8px rgba(74, 55, 40, 0.18));
+}
+
+.ba-train-wagon-wrap {
+  position: relative;
+  width: clamp(72px, 15vw, 118px);
+  aspect-ratio: 4 / 3;
+  flex: 0 0 auto;
+  cursor: grab;
+  transition: transform 0.22s var(--ba-spring);
+}
+.ba-train-wagon-wrap:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+.ba-train-wagon-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(74, 55, 40, 0.16));
+}
+
+/* Piksel ölçümlü vagon tabela yuvası */
+.ba-wagon-label-slot {
+  position: absolute;
+  left: 21.66%;
+  top: 30.94%;
+  width: 57.06%;
+  height: 30.14%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.68rem, 1.7vmin, 0.96rem);
+  color: #4A3728;
+  line-height: 1.05;
+  padding: 0 4px;
+}
+
+.ba-train-wagon-wrap.is-weekend .ba-wagon-label-slot {
+  color: #C44242;
+}
+.ba-train-wagon-wrap.is-empty {
+  opacity: 0.78;
+}
+
+/* Rasathane binası */
+.ba-rasathane-sprite {
+  width: clamp(92px, 22vw, 160px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 12px rgba(74, 55, 40, 0.18));
+}
+
+/* ==========================================================================
+   Bölüm 5 · #kesif-game[data-ada="takvim"] Sahne ve Ders Entegrasyonu
+   ========================================================================== */
+#kesif-game[data-ada="takvim"] {
+  --ba-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#kesif-game[data-ada="takvim"] #kz-sahne.kz-world {
+  border: 3px solid var(--ba-wood-mid, #D4A373);
+  outline: 0;
+  background: #F6E7CF;
+  box-shadow: 0 8px 20px rgba(74, 55, 40, .14);
+  contain: layout paint;
+}
+#kesif-game[data-ada="takvim"] #kz-arka > .ba-sahne-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Tam ön cephe iri masa takvimi: sahnenin ana odağı, dış kutu çerçevesi yok */
+#kesif-game[data-ada="takvim"] .tk-oyun-takvim.ba-takvim-sahne {
+  width: min(92%, 520px);
+  max-height: 94%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#kesif-game[data-ada="takvim"] .tk-oyun-takvim.ba-takvim-sahne > .ba-calendar-wrap {
+  width: min(100%, 500px, calc(54dvh * 4 / 3));
+}
+#kesif-game[data-ada="takvim"] .ba-calendar-wrap.ba-takvim-ders {
+  width: min(440px, 94%, calc(48dvh * 4 / 3));
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day {
+  min-height: 0;
+  line-height: 1;
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day.is-weekend {
+  color: #C44242;
+  background: #FFF6F4;
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day.satir {
+  background: #D7F2EE;
+  border-color: #289693;
+  color: #124E4C;
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day.sutun {
+  background: #FFF0B3;
+  border-color: #E2A92C;
+  color: #5C3408;
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day.is-start,
+#kesif-game[data-ada="takvim"] .ba-cal-day.secili {
+  border: 2.5px solid #FF6B6B;
+  background: #FFF0EE;
+  color: #C44242;
+  box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.25);
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day.ipucu-halka {
+  background: #FFF3C4;
+  border-color: #E2A92C;
+  box-shadow: 0 0 0 2px rgba(244, 185, 66, 0.55);
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day.dogru,
+#kesif-game[data-ada="takvim"] .ba-cal-day.is-correct {
+  background: linear-gradient(180deg, #B7EFC5 0%, #74D39B 100%);
+  border: 2.5px solid #2D7A56;
+  color: #1B4D30;
+  box-shadow: 0 2px 6px rgba(45, 122, 86, 0.25);
+}
+#kesif-game[data-ada="takvim"] .ba-cal-day.yanlis {
+  background: #FFE5E5;
+  border-color: #D94536;
+  color: #8E1C1C;
+}
+
+/* Mini tek yaprak takvim kartı (Dün-Bugün-Yarın, Şubat, 1 Yıl, Tarih Yazma) */
+#kesif-game[data-ada="takvim"] .ba-calendar-wrap.is-mini {
+  width: clamp(104px, 17vw, 152px);
+}
+#kesif-game[data-ada="takvim"] .ba-calendar-wrap.is-mini .ba-calendar-header-slot {
+  font-size: clamp(0.62rem, 1.5vmin, 0.84rem);
+  letter-spacing: 0.4px;
+}
+#kesif-game[data-ada="takvim"] .ba-calendar-mini-body {
+  position: absolute;
+  left: 15.15%;
+  top: 33.2%;
+  width: 69.56%;
+  height: 46.2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4%;
+  text-align: center;
+}
+#kesif-game[data-ada="takvim"] .ba-calendar-mini-day {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: clamp(0.88rem, 2.2vmin, 1.3rem);
+  color: #4A3728;
+  line-height: 1.05;
+}
+#kesif-game[data-ada="takvim"] .ba-calendar-mini-day.is-long {
+  font-size: clamp(0.68rem, 1.55vmin, 0.94rem);
+}
+#kesif-game[data-ada="takvim"] .ba-calendar-mini-sub {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #E3F4F2;
+  border: 1.2px solid #289693;
+  color: #176D6B;
+  font-weight: 800;
+  font-size: clamp(0.56rem, 1.2vmin, 0.72rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#kesif-game[data-ada="takvim"] :is(.tk-oyun-yaprak, .tk-yaprak-tek) {
+  width: auto;
+}
+
+/* Günler & Aylar Treni: lokomotif + vagonlar taşmadan simetrik sığar */
+#kesif-game[data-ada="takvim"] .tk-oyun-tren,
+#kesif-game[data-ada="takvim"] .tk-tren-serit {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 96%;
+  border-bottom: 4px dashed rgba(166, 114, 68, 0.65);
+  padding-bottom: 4px;
+}
+#kesif-game[data-ada="takvim"] .tk-loko {
+  display: inline-flex;
+  align-items: flex-end;
+}
+#kesif-game[data-ada="takvim"] .tk-loko .ba-train-loco {
+  width: 100%;
+  height: auto;
+}
+#kesif-game[data-ada="takvim"] :is(.tk-vagon-statik, .tk-vagon-btn, .tk-mini-v) {
+  display: inline-flex;
+  align-items: flex-end;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#kesif-game[data-ada="takvim"] :is(.tk-vagon-statik, .tk-vagon-btn, .tk-mini-v) > .ba-train-wagon-wrap {
+  width: 100%;
+}
+#kesif-game[data-ada="takvim"] .ba-train-wagon-wrap.is-weekend .ba-train-wagon-img {
+  filter: drop-shadow(0 0 8px rgba(255, 183, 3, 0.75)) drop-shadow(0 4px 6px rgba(74, 55, 40, 0.18));
+}
+#kesif-game[data-ada="takvim"] .ba-train-wagon-wrap.is-highlighted {
+  transform: translateY(-4px) scale(1.06);
+}
+#kesif-game[data-ada="takvim"] .ba-train-wagon-wrap.is-wrong .ba-wagon-label-slot {
+  color: #D94536;
+}
+#kesif-game[data-ada="takvim"] .tk-vagon-sec {
+  padding: 4px 6px;
+  min-height: 0;
+  border-radius: 16px;
+}
+#kesif-game[data-ada="takvim"] .tk-vagon-sec .ba-train-wagon-wrap {
+  width: clamp(72px, 13vw, 102px);
+}
+#kesif-game[data-ada="takvim"] .tk-oyun-tren.yedi .tk-loko,
+#kesif-game[data-ada="takvim"] .tk-tren-serit .tk-loko {
+  width: clamp(58px, 8.8vw, 82px);
+}
+#kesif-game[data-ada="takvim"] .tk-oyun-tren.yedi :is(.tk-vagon-statik, .tk-vagon-btn),
+#kesif-game[data-ada="takvim"] .tk-tren-serit :is(.tk-vagon-statik, .tk-vagon-btn) {
+  width: clamp(58px, 9.2vw, 84px);
+}
+#kesif-game[data-ada="takvim"] .ba-wagon-label-slot {
+  font-size: clamp(0.48rem, 1.05vmin, 0.7rem);
+  white-space: nowrap;
+  padding: 0 2px;
+}
+
+/* Rasathane kutusu */
+#kesif-game[data-ada="takvim"] :is(.tk-oyun-rasathane, .tk-rasathane-kutu, .tk-rasathane-btn) {
+  background: rgba(255, 253, 247, 0.9);
+  border-color: var(--ba-wood-mid, #D4A373);
+}
+#kesif-game[data-ada="takvim"] :is(.tk-oyun-rasathane, .tk-rasathane-kutu, .tk-rasathane-btn) .ba-rasathane-sprite {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  #kesif-game[data-ada="takvim"] .ba-calendar-wrap.is-mini {
+    width: clamp(86px, 26vw, 118px);
+  }
+  #kesif-game[data-ada="takvim"] .tk-oyun-tren.yedi .tk-loko {
+    width: clamp(54px, 15vw, 72px);
+  }
+  #kesif-game[data-ada="takvim"] .tk-oyun-tren.yedi :is(.tk-vagon-statik, .tk-vagon-btn) {
+    width: clamp(56px, 18vw, 78px);
+  }
+}
+

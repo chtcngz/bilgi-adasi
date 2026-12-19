@@ -1,0 +1,49 @@
+/* The dialogue under the picture, one standard for Hikâyeyi Tamamla (hikaye-sorusu.js) and Konuşan Balonlar (balon-sorusu.js),
+   in the language of the trains' answer (final-tren.css): no white card round it, the rows stand on the game's cream ground.
+   A row: the speaker's round avatar with its name under it (.dy-kisi) and, beside it, its speech bubble with a tail towards
+   the avatar: white for English words (.dy-balon), mint for the anlatıcı's Turkish (.tr), green for the answer once given
+   (.cevap). The one who answers has a cream bubble (.dy-kutu) holding its choices, one under another, as word stones (.dy-tas:
+   cream, a thick honey edge under them, all alike in colour: a colour word on a stone of another colour would confuse the
+   child). Chosen gold, right green, wrong red. The buttons under it (Cevapla, Devam, Sonraki Soru) are green 3D buttons
+   (.dy-dugme), soft cream while they cannot be pressed. */
+dialog.soru-game:has(.hk), dialog.soru-game:has(.eb) { background: #faf8f2; }
+
+.dy-satir { display: flex; align-items: center; gap: clamp(10px, 2.8vw, 16px); }
+.dy-kisi { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; width: clamp(56px, 15vw, 70px); }
+.dy-kisi > :first-child { width: clamp(48px, min(13vw, 7vh), 60px); height: auto; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%;
+  box-shadow: 0 0 0 3px #fff, 0 2px 8px rgba(74, 53, 37, .2); }
+.dy-ad { max-width: 100%; font: 800 12px/1.1 Nunito, sans-serif; color: #8a6a45; text-align: center; overflow-wrap: anywhere; }
+.dy-govde { flex: 1 1 auto; min-width: 0; display: grid; }
+
+.dy-balon { position: relative; justify-self: start; max-width: calc(100% - 8px); margin-left: 8px; padding: 9px 16px; border: 2px solid #e2d6c1; border-radius: 18px;
+  background: #fff; color: #2b2118; box-shadow: 0 4px 12px rgba(74, 53, 37, .1); font: 700 clamp(18px, min(4.8vw, 2.6vh), 23px)/1.25 'Baloo 2', Nunito, sans-serif;
+  text-align: left; cursor: pointer; }
+.dy-balon::before, .dy-kutu::before { content: ''; position: absolute; left: -10px; top: 50%; width: 16px; height: 16px; background: inherit;
+  border-left: 2px solid #e2d6c1; border-bottom: 2px solid #e2d6c1; border-bottom-left-radius: 4px; transform: translateY(-50%) rotate(45deg); }
+.dy-balon.tr { border-color: #a6dbcf; background: #eefaf6; color: #24443e; font-weight: 600; font-size: clamp(16px, min(4.4vw, 2.4vh), 20px); }
+.dy-balon.tr::before { border-color: #a6dbcf; }
+.dy-balon.cevap { border-color: #7cc79a; background: #effaf2; color: #1b5e20; }
+.dy-balon.cevap::before { border-color: #7cc79a; }
+
+.dy-kutu { position: relative; box-sizing: border-box; margin-left: 8px; padding: clamp(8px, 1.4vh, 12px); border: 2px solid #ecd3a0; border-radius: 22px;
+  background: #fffcf4; box-shadow: 0 5px 16px rgba(120, 80, 20, .14); }
+.dy-kutu::before { border-color: #ecd3a0; }
+.dy-secenekler { display: grid; gap: clamp(7px, 1.2vh, 10px); }
+
+.dy-tas { box-sizing: border-box; width: 100%; min-height: clamp(46px, 6.2vh, 56px); padding: 6px 14px; border: 2px solid #ecc983; border-radius: 16px;
+  background: linear-gradient(#fffefa, #fff2d2); color: #4a3525; box-shadow: 0 5px 0 #d6a24a, 0 8px 12px rgba(120, 80, 20, .18);
+  font: 800 clamp(17px, min(4.6vw, 2.5vh), 21px)/1.2 'Baloo 2', Nunito, sans-serif; text-align: center; cursor: pointer;
+  transition: transform .08s ease-out, box-shadow .08s ease-out, opacity .25s; -webkit-tap-highlight-color: transparent; }
+.dy-tas:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #d6a24a, 0 3px 5px rgba(120, 80, 20, .16); }
+.dy-tas:disabled { cursor: default; }
+.dy-tas.secili { border-color: #f5b301; background: linear-gradient(#fffbe6, #ffe58a); box-shadow: 0 5px 0 #e09a00, 0 0 0 3px #ffd54a88; }
+.dy-tas.dogru { border-color: #2f9e44; background: linear-gradient(#f0fff3, #c9f2d2); color: #1f6f35; box-shadow: 0 5px 0 #2f9e44, 0 0 0 4px rgba(47, 158, 68, .22); }
+.dy-tas.yanlis { border-color: #fa5252; background: linear-gradient(#fff5f5, #ffd6d6); color: #c92a2a; box-shadow: 0 5px 0 #e03131; }
+.dy-tas.pasif { opacity: .4; }
+
+.dy-dugme { box-sizing: border-box; min-width: min(100%, 220px); min-height: clamp(48px, 6.4vh, 56px); padding: 8px 26px; border: 2px solid #2f9e6a; border-radius: 18px;
+  background: linear-gradient(#5fd09a, #3db47c); color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .2); box-shadow: 0 5px 0 #23845a, 0 8px 14px rgba(35, 132, 90, .25);
+  font: 900 clamp(18px, min(4.8vw, 2.6vh), 22px)/1.1 'Baloo 2', Nunito, sans-serif; cursor: pointer; transition: transform .08s ease-out, box-shadow .08s ease-out; }
+.dy-dugme:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #23845a, 0 3px 6px rgba(35, 132, 90, .2); }
+.dy-dugme:disabled { border-color: #e6d6b2; background: #fbf3df; color: #b39a72; text-shadow: none; box-shadow: 0 5px 0 #e6d6b2; cursor: default; }
+.dy-dugme:focus-visible, .dy-tas:focus-visible, .dy-balon:focus-visible { outline: 4px solid #173f40; outline-offset: 3px; }

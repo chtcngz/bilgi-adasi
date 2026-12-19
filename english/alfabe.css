@@ -1,0 +1,72 @@
+/* Alfabe (app/english/alfabe.js): the piano and the slingshot round, letter balloons in both. It fills the game window. */
+dialog.soru-game[open]:has(.ab) { display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; height: min(calc(var(--vvh, 100dvh) - 32px), 900px); }
+@media (max-width: 650px), (max-height: 500px) { dialog.soru-game[open]:has(.ab) { height: var(--vvh, 100dvh); } }
+dialog.soru-game:has(.ab) .soru-close { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; float: none; z-index: 3; }
+.soru-game:has(.ab) .soru-stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ab { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding-bottom: clamp(8px, 2vh, 18px);
+  user-select: none; -webkit-user-select: none; }
+.ab-ust { padding-right: 48px; }
+.ab-ust h2 { margin: 0; font-size: 22px; }
+.ab-not { margin: 4px 0 0; color: #506c66; font-weight: 800; }
+.ab-sayi { color: #237958; white-space: nowrap; }
+
+/* 🎹 the piano: the sky the balloons rise into, and the keys */
+.ab-gok { position: relative; flex: 1 1 auto; min-height: 140px; overflow: hidden; border-radius: 22px;
+  background: linear-gradient(#8fd3ff, #c9ecff 55%, #f1fbff); box-shadow: inset 0 0 0 3px #ffffff80; }
+.ab-piyano { flex: 0 0 auto; display: flex; gap: 6px; padding: 10px 10px 14px; border-radius: 20px; background: #3b2a20;
+  box-shadow: inset 0 6px 0 #241912, 0 4px 0 #1d140e; }
+.ab-tus { position: relative; flex: 1 1 0; min-width: 0; height: clamp(120px, 22vh, 190px); border: 0; border-radius: 6px 6px 14px 14px;
+  background: linear-gradient(#fff 0 55%, color-mix(in srgb, var(--c) 28%, #fff)); box-shadow: inset 0 -10px 0 var(--c), 0 4px 0 #00000040;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; touch-action: manipulation; }
+.ab-tus span { font-size: clamp(30px, 8vw, 46px); font-weight: 950; line-height: 1; color: var(--c);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--c) 65%, #000); paint-order: stroke fill; }
+.ab-tus.calindi::after { content: '✓'; position: absolute; top: 8px; left: 50%; translate: -50% 0; font-size: 15px; font-weight: 900; color: #2b8a3e; }
+.ab-tus.bas { animation: ab-bas .22s ease-out; }
+@keyframes ab-bas { 40% { transform: translateY(5px); box-shadow: inset 0 -5px 0 var(--c), 0 0 0 #00000040; } }
+.ab-alt { flex: 0 0 auto; display: grid; justify-items: center; }
+.ab-ileri { width: auto; min-width: 220px; margin: 0; }
+.ab-ileri:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.ab-ileri.hazir { animation: ab-hazir 1.4s ease-in-out 2; }
+@keyframes ab-hazir { 50% { transform: scale(1.06); } }
+
+/* a letter balloon: the letter itself, shiny and puffed, with a knot and a string */
+.ab-balon { position: absolute; left: 0; top: 0; z-index: 2; display: flex; flex-direction: column; align-items: center;
+  padding: 0; border: 0; background: none; touch-action: manipulation; }
+.ab-balon.ucan { pointer-events: none; z-index: 1; }
+.ab-govde { display: block; font: 950 92px/1 Nunito, 'Arial Rounded MT Bold', sans-serif; padding: 0 4px;
+  background: linear-gradient(155deg, #ffffff 0 10%, var(--c) 30%, var(--c) 68%, color-mix(in srgb, var(--c) 72%, #000) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 3px color-mix(in srgb, var(--c) 62%, #000); filter: drop-shadow(0 5px 0 #0000001f); }
+.ab-balon.kucuk .ab-govde { font-size: 62px; }
+.ab-govde { position: relative; margin-bottom: -.17em; }
+/* the shine: the same letter on top, showing only two white glints, so they stay inside the letter's shape */
+.ab-govde::after { content: attr(data-h); position: absolute; inset: 0; padding: inherit; -webkit-text-stroke: 0; pointer-events: none;
+  background: radial-gradient(ellipse 20% 11% at 30% 21%, #ffffffee 0 55%, #fff0 100%), radial-gradient(ellipse 6% 5% at 50% 13%, #ffffffd0 0 50%, #fff0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ab-dugum { width: 11px; height: 8px; margin-top: -3px; border-radius: 50% 50% 45% 45%; background: color-mix(in srgb, var(--c) 72%, #000); }
+.ab-fiyonk { position: relative; z-index: 1; width: 28px; height: 15px; margin-top: -4px; fill: color-mix(in srgb, var(--c) 55%, #fff); stroke: color-mix(in srgb, var(--c) 70%, #000); stroke-width: 1; }
+.ab-ip { width: 24px; height: 54px; margin-top: -3px; overflow: visible; }
+.ab-ip path { fill: none; stroke: color-mix(in srgb, var(--c) 45%, #fff); stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 0 .6px color-mix(in srgb, var(--c) 60%, #000)); }
+
+/* the sun's and the clouds' little faces (only in the Alfabe skies): two eyes, pink cheeks, a smile */
+.ab-yuz { position: absolute; width: 22px; height: 13px; pointer-events: none;
+  background: radial-gradient(circle at 6px 4px, #5b4636 0 1.9px, #0000 2.3px), radial-gradient(circle at 16px 4px, #5b4636 0 1.9px, #0000 2.3px),
+    radial-gradient(circle at 2px 9px, #ff9fb2a0 0 2.6px, #0000 3.2px), radial-gradient(circle at 20px 9px, #ff9fb2a0 0 2.6px, #0000 3.2px); }
+.ab-yuz::after { content: ''; position: absolute; left: 7px; top: 7px; width: 8px; height: 4px; border: 1.8px solid #5b4636; border-top: 0; border-radius: 0 0 8px 8px; box-sizing: border-box; }
+.og-sun .ab-yuz { left: 50%; top: 50%; translate: -50% -45%; }
+.ab-bulut .ab-yuz { left: 44px; top: 9px; z-index: 1; }
+.ab-gok .og-cloud { z-index: 0; }
+.ab-balon.og-hedef .ab-govde { filter: drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 12px #ffd43b); }
+.ab-balon.dogru .ab-govde { filter: drop-shadow(0 0 7px #51cf66) drop-shadow(0 0 14px #40c057); }
+.ab-balon.yanlis .ab-govde { filter: drop-shadow(0 0 6px #ff6b6b) drop-shadow(0 0 12px #fa5252); animation: ab-salla .45s ease-in-out 2; }
+@keyframes ab-salla { 20% { translate: -8px 0; } 40% { translate: 8px 0; } 60% { translate: -6px 0; } 80% { translate: 6px 0; } }
+
+/* 🪃 the slingshot round: the sky takes the room left, the listen button beside the slingshot */
+.ab-tur .ab-sky { flex: 1 1 auto; height: auto; min-height: 280px; }
+.ab-dinle { position: absolute; left: 14px; bottom: 22px; z-index: 3; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff;
+  background: #237958; color: #fff; font-size: 26px; box-shadow: 0 4px 0 #155a42; }
+
+/* a number balloon (Sayılar): the English word written small under the number, and two-digit keys */
+.ab-yazi { margin: 2px 0 1px; padding: 0 7px; border-radius: 9px; background: #ffffffd9; color: color-mix(in srgb, var(--c) 65%, #000);
+  font-size: 15px; font-weight: 900; line-height: 1.35; white-space: nowrap; }
+.ab-tus.uzun span { font-size: clamp(24px, 6.5vw, 38px); letter-spacing: -1px; }
