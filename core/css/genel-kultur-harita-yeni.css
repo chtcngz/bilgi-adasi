@@ -1,0 +1,1558 @@
+/* ==========================================================================
+   Bilgi Adasi · Genel Kultur Koyu — Dikey Diorama Harita & Animasyon Kiti
+   Mobil (iOS/Android) + LG webOS (StanbyME 2) 60 FPS GPU-Only Profil
+   Kurallar:
+   - Animasyonlarda YALNIZCA transform, opacity ve SVG stroke-dashoffset kullanilir.
+   - box-shadow / filter / blur / width / height / top / left animasyonlari YASAKTIR.
+   - Ekran disi ogeler IntersectionObserver ile [data-offscreen="true"] alip duraklar.
+   - webOS veya dusuk guclu cihazlarda .perf-lite sinifi ek yukleri kapatir.
+   ========================================================================== */
+
+.gkh-root {
+  --gkh-wood-dark: #4c2710;
+  --gkh-wood-mid: #8b4f24;
+  --gkh-cream: #fff6e0;
+  --gkh-gold: #ffd454;
+  --gkh-gold-soft: #ffe999;
+  --gkh-sea-base: #2d8aa9;
+  --gkh-header-h: 64px;
+  --gkh-radius: 24px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--gkh-radius);
+  background: var(--gkh-sea-base);
+  font-family: 'Nunito', 'Liberation Sans', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  contain: layout style paint;
+}
+
+.gkh-root *,
+.gkh-root *::before,
+.gkh-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 1. Ust Oyma Ahsap Baslik Cubugu ---------- */
+.gkh-header {
+  position: relative;
+  z-index: 30;
+  flex: none;
+  height: var(--gkh-header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  background-color: #9e6334;
+  background-image: var(--gkh-ust-bar-bg);
+  background-size: 100% 100%;
+  border-bottom: 3px solid #592f14;
+  box-shadow: 0 4px 10px rgba(34, 16, 4, 0.28);
+}
+
+.gkh-back-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gkh-back-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gkh-back-btn:active {
+  transform: scale(0.9);
+}
+
+.gkh-back-btn:focus-visible,
+.gkh-node-btn:focus-visible {
+  outline: 3px solid var(--gkh-gold);
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+
+.gkh-title-wrap {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.gkh-title {
+  margin: 0;
+  font-size: clamp(15px, 4.6vw, 23px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--gkh-cream);
+  letter-spacing: 0.2px;
+  text-shadow: 0 2px 0 #4d260d, 0 3px 6px rgba(42, 18, 5, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gkh-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  background: rgba(68, 34, 12, 0.62);
+  border: 2px solid rgba(255, 224, 155, 0.38);
+  color: var(--gkh-cream);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 0 #3a1c08;
+}
+
+.gkh-pill-star {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
+}
+
+/* ---------- 2. Dikey Kaydirilabilir Harita Kadraji ---------- */
+.gkh-viewport {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  /* no CSS smooth scrolling: a redraw puts the map back where it was at once (the engine asks for smooth itself) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 240, 200, 0.35) transparent;
+}
+
+.gkh-viewport::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gkh-viewport::-webkit-scrollbar-thumb {
+  background: rgba(255, 240, 200, 0.32);
+  border-radius: 999px;
+}
+
+.gkh-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
+  isolation: isolate;
+  /* places and signs are sized from the map's own width (cqw), not the window's */
+  container-type: inline-size;
+}
+
+.gkh-root[data-mode="koy"] .gkh-canvas {
+  background-color: #2d8aa9;
+}
+
+.gkh-root[data-mode="ada"] .gkh-canvas {
+  background-color: #7ea852;
+}
+
+.gkh-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat-y;
+  background-position: center bottom;
+  background-size: 100% auto;
+  overflow: hidden;
+}
+.gkh-road-biomes {
+  background-color: #84ae5d;
+}
+.gkh-biome-seg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.gkh-biome-seg.is-bottom {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.gkh-biome-seg.is-mid,
+.gkh-biome-seg.is-top {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+}
+
+/* Wide landscape island terrain (iPad landscape, desktop, webOS): single cohesive 16:9 island map, no vertical scroll */
+.gkh-root[data-layout="wide"] .gkh-viewport {
+  overflow: hidden;
+}
+.gkh-root[data-layout="wide"] .gkh-canvas {
+  width: 100%;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 100%;
+}
+.gkh-root[data-layout="wide"] .gkh-bg-layer {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.gkh-root[data-layout="wide"] .gkh-cottage-stage {
+  width: clamp(104px, 9.8vw, 144px);
+  height: clamp(104px, 9.8vw, 144px);
+}
+.gkh-root[data-layout="wide"] .gkh-node.is-final .gkh-cottage-stage {
+  width: clamp(116px, 11vw, 160px);
+  height: clamp(116px, 11vw, 160px);
+}
+.gkh-root[data-layout="wide"][data-dense="true"] .gkh-cottage-stage {
+  width: clamp(88px, 8.2vw, 120px);
+  height: clamp(88px, 8.2vw, 120px);
+}
+.gkh-root[data-layout="wide"][data-dense="true"] .gkh-node.is-final .gkh-cottage-stage {
+  width: clamp(98px, 9.2vw, 134px);
+  height: clamp(98px, 9.2vw, 134px);
+}
+.gkh-root[data-layout="wide"] .gkh-node[data-side] .gkh-sign-wrap {
+  transform: none;
+}
+.gkh-root[data-layout="wide"] .gkh-banner {
+  min-width: 96px;
+  max-width: 164px;
+}
+.gkh-root[data-layout="wide"] .gkh-banner-title {
+  font-size: clamp(11px, 1.05vw, 13.5px);
+}
+.gkh-root[data-layout="wide"] .gkh-banner-sub {
+  font-size: clamp(9px, 0.8vw, 10.5px);
+}
+
+/* ---------- 3. Arka Plan Ortam Katmani (Pusula, Parcaciklar) ---------- */
+.gkh-ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.gkh-compass-watermark {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  opacity: 0.42;
+  will-change: transform;
+  animation: gkh-compass-spin 72s linear infinite;
+}
+
+.gkh-compass-watermark.is-alt {
+  width: 170px;
+  height: 170px;
+  opacity: 0.28;
+  animation-direction: reverse;
+  animation-duration: 96s;
+}
+
+.gkh-particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0%, rgba(255, 224, 120, 0.55) 60%, rgba(255, 224, 120, 0) 100%);
+  opacity: 0.65;
+  will-change: transform, opacity;
+  animation: gkh-particle-drift var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Ada Zirvesi Mini Dekoru (Ada ici haritanin en ustunde) */
+.gkh-summit {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  transform: translate3d(-50%, 0, 0);
+  width: 132px;
+  height: 132px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+.gkh-summit img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- 4. Akan Kesikli Altin Rota (SVG) ---------- */
+.gkh-route-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gkh-route-shadow {
+  fill: none;
+  stroke: rgba(24, 48, 56, 0.26);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 12 16;
+}
+
+.gkh-route-line {
+  fill: none;
+  stroke: #ffe384;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 16;
+  animation: gkh-route-flow 2.8s linear infinite;
+}
+
+.gkh-route-done {
+  fill: none;
+  stroke: #fff7cf;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 16;
+  opacity: 0.95;
+}
+
+/* ---------- 5. Ada & Durak Dugumleri (Node) ---------- */
+.gkh-nodes-layer {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+}
+
+.gkh-node {
+  position: absolute;
+  /* as wide as its sign wants: a node on the right would otherwise only get the room left of the map's edge */
+  width: max-content;
+  transform: translate3d(-50%, -50%, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 6;
+}
+
+.gkh-node.is-now {
+  z-index: 9;
+}
+
+.gkh-node-btn {
+  position: relative;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  font: inherit;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gkh-node-btn:active {
+  transform: scale(0.93);
+}
+
+/* Koy: Ada Minyaturu Cercevesi */
+.gkh-island-stage {
+  position: relative;
+  width: clamp(150px, 46vw, 224px);
+  height: clamp(150px, 46vw, 224px);
+  width: clamp(150px, 50cqw, 236px);
+  height: clamp(150px, 50cqw, 236px);
+  display: grid;
+  place-items: center;
+}
+
+.gkh-shore-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 112%;
+  height: 54%;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
+  opacity: 0.72;
+  will-change: transform, opacity;
+  animation: gkh-shore-ripple 4.2s ease-in-out infinite;
+}
+
+.gkh-island-float {
+  position: relative;
+  z-index: 2; /* over the golden halo, so it never fades the island's name */
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  animation: gkh-float-slow 4.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.gkh-island-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.gkh-node.is-locked .gkh-island-img {
+  opacity: 0.72;
+}
+
+/* Ada Ici: Tekrar Kullanilabilir Durak Madalyonu */
+.gkh-medallion-stage {
+  position: relative;
+  width: clamp(104px, 31vw, 138px);
+  height: clamp(104px, 31vw, 138px);
+  width: clamp(104px, 34cqw, 144px);
+  height: clamp(104px, 34cqw, 144px);
+  display: grid;
+  place-items: center;
+}
+
+.gkh-medallion-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  animation: gkh-float-gentle 4.2s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.gkh-medallion-bg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gkh-medallion-icon {
+  position: absolute;
+  z-index: 3;
+  width: 54%;
+  height: 54%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.gkh-node.is-locked .gkh-medallion-icon {
+  opacity: 0.32;
+}
+
+.gkh-medallion-emoji {
+  position: absolute;
+  z-index: 3;
+  font-size: 38px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Aktif Altin Hale + Parilti Yildizlari (Pre-rendered WebP, sifir blur!) */
+.gkh-halo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 138%;
+  height: 138%;
+  transform: translate3d(-50%, -50%, 0) scale(0.95);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.gkh-node.is-now .gkh-halo {
+  opacity: 0.92;
+  animation: gkh-halo-pulse 2.4s ease-in-out infinite;
+}
+
+.gkh-sparkle {
+  position: absolute;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.gkh-node.is-now .gkh-sparkle {
+  animation: gkh-sparkle-twinkle 2.2s ease-in-out infinite;
+}
+
+.gkh-sparkle.s1 { top: 8%; right: 4%; animation-delay: 0s; }
+.gkh-sparkle.s2 { top: 26%; left: 2%; width: 17px; height: 17px; animation-delay: 0.7s; }
+.gkh-sparkle.s3 { bottom: 22%; right: 2%; width: 16px; height: 16px; animation-delay: 1.4s; }
+
+/* Kilitli Sis Bulutlari & Pirinc Asma Kilit */
+.gkh-fog-wrap {
+  position: absolute;
+  inset: -6%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.gkh-node.is-locked .gkh-fog-wrap {
+  opacity: 1;
+}
+
+.gkh-fog {
+  position: absolute;
+  width: 68%;
+  height: auto;
+  opacity: 0.88;
+  will-change: transform, opacity;
+}
+
+.gkh-fog.left {
+  left: -14%;
+  bottom: 10%;
+  animation: gkh-cloud-left 6.5s ease-in-out infinite;
+}
+
+.gkh-fog.right {
+  right: -14%;
+  top: 18%;
+  width: 62%;
+  opacity: 0.78;
+  animation: gkh-cloud-right 7.4s ease-in-out infinite;
+}
+
+.gkh-padlock {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 52%;
+  width: 44px;
+  height: auto;
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.gkh-root[data-mode="koy"] .gkh-padlock {
+  top: 50%;
+  bottom: auto;
+  width: 46px;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.gkh-node.is-locked .gkh-padlock {
+  opacity: 1;
+}
+
+/* Ahsap Isim Tabelasi (levha)
+   A wooden plank on two posts, a 9-slice (border-image) of tabela-ada-levha.webp (420 × 126: rounded corners, dark
+   edge, a brass nail at each end): the corners and nails keep their shape, the text always sits on the plank.
+   In koy mode, planted onto the island's front shore with a slight inward nudge and organic tilt.
+   In ada mode, planted beside the medallion toward the center of the path like a trailside signpost.
+   Bilge lands on its top edge (landingSpot in core/js/genel-kultur-harita-yeni.js). */
+.gkh-sign-wrap {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.gkh-root[data-mode="koy"] .gkh-sign-wrap {
+  margin-top: -46px;
+}
+
+.gkh-root[data-mode="koy"] .gkh-node[data-side="left"] .gkh-sign-wrap {
+  transform: translate3d(14px, 0, 0) rotate(-1.5deg);
+}
+
+.gkh-root[data-mode="koy"] .gkh-node[data-side="right"] .gkh-sign-wrap {
+  transform: translate3d(-14px, 0, 0) rotate(1.5deg);
+}
+
+.gkh-root[data-mode="ada"] .gkh-sign-wrap {
+  position: absolute;
+  top: 56%;
+}
+
+.gkh-root[data-mode="ada"] .gkh-node[data-side="left"] .gkh-sign-wrap {
+  left: calc(100% - 14px);
+  transform: translate3d(0, -34%, 0) rotate(-1.4deg);
+}
+
+.gkh-root[data-mode="ada"] .gkh-node[data-side="right"] .gkh-sign-wrap {
+  right: calc(100% - 14px);
+  transform: translate3d(0, -34%, 0) rotate(1.4deg);
+}
+
+.gkh-root[data-mode="ada"] .gkh-node[data-side="center"] .gkh-sign-wrap {
+  position: relative;
+  top: auto;
+  margin-top: -12px;
+}
+
+.gkh-banner {
+  position: relative;
+  z-index: 8;
+  min-width: 126px;
+  max-width: 210px;
+  max-width: min(228px, calc(60cqw - 8px));
+  padding: 1px 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  border-width: 9px 15px 9px 15px;
+  border-image-source: var(--gkh-tabela-bg);
+  border-image-slice: 34 52 34 52 fill;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 4px 4px rgba(34, 16, 4, 0.34));
+  pointer-events: none;
+}
+
+.gkh-root.perf-lite .gkh-banner {
+  filter: none;
+}
+
+.gkh-root[data-mode="ada"] .gkh-banner {
+  min-width: 110px;
+  max-width: 186px;
+  max-width: min(192px, calc(48cqw - 6px));
+}
+
+/* the two posts the plank stands on, outlined in dark wood to match the diorama */
+.gkh-banner::before,
+.gkh-banner::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 6px);
+  width: 9px;
+  height: 11px;
+  border-radius: 0 0 3px 3px;
+  border: 1.5px solid #4c2710;
+  border-top: 0;
+  background: linear-gradient(90deg, #5a2e12 0%, #9e5d2c 45%, #6b3a17 100%);
+  box-shadow: 0 3px 3px rgba(34, 16, 4, 0.36);
+}
+.gkh-banner::before { left: 20%; }
+.gkh-banner::after { right: 20%; }
+
+.gkh-root[data-mode="ada"] .gkh-banner::before,
+.gkh-root[data-mode="ada"] .gkh-banner::after {
+  height: 16px;
+  box-shadow: 0 4px 4px rgba(24, 38, 12, 0.42);
+}
+
+.gkh-node.is-done .gkh-stars {
+  position: relative;
+  z-index: 9;
+  margin-top: -5px;
+}
+
+.gkh-banner-title {
+  font-size: clamp(13.5px, 3.6vw, 15.5px);
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--gkh-cream);
+  text-align: center;
+  text-shadow: 0 2px 0 #4a230b;
+  /* a long name wraps to two even lines on the board instead of running over the tails */
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.gkh-banner-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffe7ad;
+  text-shadow: 0 1px 0 #4a230b;
+  opacity: 0.94;
+  white-space: nowrap;
+}
+
+/* 3 Odul Yildizi */
+.gkh-stars {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 24px;
+  pointer-events: none;
+}
+
+.gkh-star {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+
+.gkh-star.is-center {
+  transform: translateY(-2px) scale(1.1);
+}
+
+.gkh-star.is-pop {
+  animation: gkh-star-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--star-delay, 0ms);
+}
+
+/* ---------- 6. Bilge Baykus Maskotu (Tekne & Yaya) ---------- */
+.gkh-bilge {
+  position: absolute;
+  z-index: 12;
+  width: 92px;
+  height: 92px;
+  margin-left: -46px;
+  margin-top: -46px;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.38, 0.04, 0.25, 1);
+}
+
+.gkh-bilge-inner {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+
+.gkh-root[data-mode="koy"] .gkh-bilge-inner {
+  animation: gkh-boat-bob 2.8s ease-in-out infinite;
+}
+
+.gkh-root[data-mode="ada"] .gkh-bilge {
+  width: 78px;
+  height: 78px;
+  margin-left: -39px;
+  margin-top: -39px;
+}
+
+.gkh-root[data-mode="ada"] .gkh-bilge-inner {
+  animation: gkh-owl-breathe 2.4s ease-in-out infinite;
+}
+
+.gkh-bilge.is-traveling .gkh-bilge-inner {
+  animation: gkh-bilge-hop 0.42s ease-in-out infinite;
+}
+
+.gkh-bilge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- 7. 7 Adaya Ozel Mini Imza Efektleri ---------- */
+.gkh-sig {
+  position: absolute;
+  z-index: 4;
+  left: var(--sig-x, 50%);
+  top: var(--sig-y, 40%);
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+}
+
+.gkh-node.is-locked .gkh-sig {
+  opacity: 0.25;
+}
+
+/* 7.1 Analog Saat: Donen kucuk akrep/yelkovan */
+.gkh-sig-clock {
+  width: 24px;
+  height: 24px;
+}
+.gkh-sig-clock .hand-min,
+.gkh-sig-clock .hand-hr {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+  background: #4e2a10;
+}
+.gkh-sig-clock .hand-min {
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  animation: gkh-spin 14s linear infinite;
+}
+.gkh-sig-clock .hand-hr {
+  width: 2.5px;
+  height: 6px;
+  margin-left: -1.25px;
+  background: #b53a24;
+  animation: gkh-spin 72s linear infinite;
+}
+
+/* 7.2 Dijital Saat: Yanip sonen altin nabiz */
+.gkh-sig-digital {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3a1 0%, rgba(255, 224, 96, 0) 72%);
+  animation: gkh-blink-colon 1.4s steps(2, end) infinite;
+}
+
+/* 7.3 Yonler ve Harita: Deniz feneri isik huzmesi */
+.gkh-sig-beam {
+  width: 78px;
+  height: 36px;
+  transform-origin: 6% 50%;
+  transform: translate3d(-6%, -50%, 0);
+  animation: gkh-beam-sweep 4.6s ease-in-out infinite;
+}
+.gkh-sig-beam svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 7.4 Paralar ve Olcme: Terazi pariltisi */
+.gkh-sig-scale {
+  width: 22px;
+  height: 22px;
+  animation: gkh-sparkle-twinkle 2.6s ease-in-out infinite;
+}
+
+/* 7.5 Takvim: Lokomotif duman halkasi */
+.gkh-sig-smoke {
+  width: 28px;
+  height: 28px;
+}
+.gkh-sig-smoke .puff {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  animation: gkh-smoke-rise 2.6s ease-out infinite;
+}
+.gkh-sig-smoke .puff.p2 {
+  width: 12px;
+  height: 12px;
+  animation-delay: 1.3s;
+}
+
+/* 7.6 Mevsimler: Suzulen yapraklar */
+.gkh-sig-leaves {
+  width: 48px;
+  height: 48px;
+}
+.gkh-sig-leaves .leaf {
+  position: absolute;
+  width: 11px;
+  height: 7px;
+  border-radius: 70% 10% 70% 10%;
+  background: #f28c38;
+  animation: gkh-leaf-fall 4.2s ease-in-out infinite;
+}
+.gkh-sig-leaves .leaf.l2 {
+  left: 18px;
+  background: #f5a6b8;
+  animation-delay: 2.1s;
+}
+
+/* 7.7 Romen Rakamlari: Kandil sicak titresimi */
+.gkh-sig-lantern {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 138, 0.8) 0%, rgba(255, 196, 76, 0) 70%);
+  animation: gkh-lantern-flicker 2.2s ease-in-out infinite;
+}
+
+/* ---------- 8. Etkilesim & Kilit Acilma Animasyonlari ---------- */
+.gkh-node.is-denied .gkh-padlock {
+  animation: gkh-lock-shake 0.42s ease-in-out;
+}
+
+.gkh-node.is-denied .gkh-node-btn {
+  animation: gkh-node-nudge 0.36s ease-in-out;
+}
+
+/* Kilit acilma sekansi */
+.gkh-node.is-unlocking .gkh-padlock {
+  opacity: 1;
+  animation: gkh-lock-open 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.gkh-node.is-unlocking .gkh-fog-wrap {
+  opacity: 1;
+}
+
+.gkh-node.is-unlocking .gkh-fog.left {
+  animation: gkh-fog-part-left 0.78s ease-out forwards;
+}
+
+.gkh-node.is-unlocking .gkh-fog.right {
+  animation: gkh-fog-part-right 0.78s ease-out forwards;
+}
+
+.gkh-node.is-unlocking .gkh-island-img,
+.gkh-node.is-unlocking .gkh-medallion-bg {
+  animation: gkh-unlock-pop 0.64s cubic-bezier(0.34, 1.56, 0.64, 1) 0.16s both;
+}
+
+/* Ipucu Balonu (Toast) */
+.gkh-toast {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: 18px;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(66, 33, 12, 0.94);
+  border: 2px solid var(--gkh-gold);
+  color: var(--gkh-cream);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  transform: translate3d(-50%, 16px, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+}
+
+.gkh-toast.is-open {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+}
+
+/* ---------- 9. GPU-Only Keyframes ---------- */
+@keyframes gkh-compass-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes gkh-route-flow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -28; }
+}
+
+@keyframes gkh-shore-ripple {
+  0%, 100% { transform: translate3d(-50%, 0, 0) scale(0.96); opacity: 0.48; }
+  50%      { transform: translate3d(-50%, 0, 0) scale(1.06); opacity: 0.85; }
+}
+
+@keyframes gkh-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes gkh-float-gentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -3px, 0); }
+}
+
+@keyframes gkh-halo-pulse {
+  0%, 100% { transform: translate3d(-50%, -50%, 0) scale(0.92); opacity: 0.72; }
+  50%      { transform: translate3d(-50%, -50%, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes gkh-sparkle-twinkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.15; }
+  50%      { transform: scale(1.12) rotate(24deg); opacity: 1; }
+}
+
+@keyframes gkh-cloud-left {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(-8px, -2px, 0); }
+}
+
+@keyframes gkh-cloud-right {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(8px, 2px, 0); }
+}
+
+@keyframes gkh-boat-bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2.2deg); }
+  50%      { transform: translate3d(0, -5px, 0) rotate(2.4deg); }
+}
+
+@keyframes gkh-owl-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+  50%      { transform: translate3d(0, -3px, 0) scale(1.03, 0.98); }
+}
+
+@keyframes gkh-bilge-hop {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50%      { transform: translate3d(0, -10px, 0) rotate(4deg); }
+}
+
+@keyframes gkh-particle-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0.2; }
+  50%      { transform: translate3d(12px, -26px, 0) scale(1.15); opacity: 0.85; }
+}
+
+@keyframes gkh-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gkh-blink-colon {
+  0%, 49% { opacity: 0.95; }
+  50%, 100% { opacity: 0.15; }
+}
+
+@keyframes gkh-beam-sweep {
+  0%, 100% { transform: translate3d(-6%, -50%, 0) rotate(-26deg); opacity: 0.35; }
+  50%      { transform: translate3d(-6%, -50%, 0) rotate(24deg); opacity: 0.85; }
+}
+
+@keyframes gkh-smoke-rise {
+  0%   { transform: translate3d(0, 4px, 0) scale(0.45); opacity: 0; }
+  25%  { opacity: 0.85; }
+  100% { transform: translate3d(16px, -22px, 0) scale(1.35); opacity: 0; }
+}
+
+@keyframes gkh-leaf-fall {
+  0%   { transform: translate3d(0, -6px, 0) rotate(0deg); opacity: 0; }
+  20%  { opacity: 0.95; }
+  80%  { opacity: 0.85; }
+  100% { transform: translate3d(18px, 34px, 0) rotate(140deg); opacity: 0; }
+}
+
+@keyframes gkh-lantern-flicker {
+  0%, 100% { transform: translate3d(-50%, -50%, 0) scale(0.88); opacity: 0.55; }
+  50%      { transform: translate3d(-50%, -50%, 0) scale(1.12); opacity: 0.96; }
+}
+
+@keyframes gkh-lock-shake {
+  0%, 100% { transform: translate3d(-50%, -50%, 0) rotate(0deg); }
+  20% { transform: translate3d(-50%, -50%, 0) rotate(-14deg); }
+  45% { transform: translate3d(-50%, -50%, 0) rotate(13deg); }
+  70% { transform: translate3d(-50%, -50%, 0) rotate(-9deg); }
+  88% { transform: translate3d(-50%, -50%, 0) rotate(6deg); }
+}
+
+@keyframes gkh-node-nudge {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-5px, 0, 0); }
+  65% { transform: translate3d(5px, 0, 0); }
+}
+
+@keyframes gkh-lock-open {
+  0%   { transform: translate3d(-50%, -50%, 0) scale(1) rotate(0deg); opacity: 1; }
+  28%  { transform: translate3d(-50%, -58%, 0) scale(1.16) rotate(-10deg); opacity: 1; }
+  100% { transform: translate3d(-50%, -120%, 0) scale(0.6) rotate(14deg); opacity: 0; }
+}
+
+@keyframes gkh-fog-part-left {
+  to { transform: translate3d(-55px, -10px, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes gkh-fog-part-right {
+  to { transform: translate3d(55px, -10px, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes gkh-unlock-pop {
+  0%   { transform: scale(0.86); }
+  55%  { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gkh-star-pop {
+  0%   { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+  70%  { transform: scale(1.22) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ---------- 10. Ekran Disi Durdurma & webOS Perf-Lite ---------- */
+.gkh-node[data-offscreen="true"] *,
+.gkh-node[data-offscreen="true"]::before,
+.gkh-node[data-offscreen="true"]::after {
+  animation-play-state: paused !important;
+}
+
+.gkh-root.perf-lite .gkh-particle,
+.gkh-root.perf-lite .gkh-shore-ring,
+.gkh-root.perf-lite .gkh-compass-watermark {
+  animation: none !important;
+}
+
+.gkh-root.perf-lite .gkh-particle {
+  display: none;
+}
+
+.gkh-root.perf-lite .gkh-fog {
+  animation: none !important;
+}
+
+
+/* Genis ekran / LG StanbyME 2 yatay gorunum uyumu */
+@media (min-width: 640px) {
+  .gkh-header {
+    height: 68px;
+    padding: 0 18px;
+  }
+}
+
+
+/* ---------- 6.1 Bilge Baykus: ucar, varinca konar ----------
+   Standing (bilge-yaya) on the island's sand or beside the medallion; the 8-frame flapping sprite only on the way
+   (.is-traveling), its flight as long as --gkh-ucus (set by the engine from the distance). */
+.gkh-bilge.is-flying {
+  /* a third of the island's width at most, from the map's own width */
+  --gkh-bilge-size: 72px;
+  --gkh-bilge-size: clamp(56px, 19cqw, 80px);
+  width: var(--gkh-bilge-size);
+  height: var(--gkh-bilge-size);
+  margin-left: calc(var(--gkh-bilge-size) / -2);
+  margin-top: calc(var(--gkh-bilge-size) / -2);
+  transition: transform var(--gkh-ucus, 0.85s) cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+.gkh-root[data-mode="ada"] .gkh-bilge.is-flying {
+  --gkh-bilge-size: 60px;
+  --gkh-bilge-size: clamp(50px, 16cqw, 66px);
+}
+
+.gkh-bilge-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.28s ease;
+}
+
+.gkh-bilge[data-dir="left"] .gkh-bilge-flip {
+  transform: scaleX(-1);
+}
+
+.gkh-owl-sprite-mask {
+  position: absolute;
+  /* the flying owl is drawn smaller in its frame than the standing one */
+  inset: -22%;
+  overflow: hidden;
+  contain: strict;
+  opacity: 0;
+}
+
+.gkh-owl-sprite-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block;
+  object-fit: fill !important;
+  will-change: transform;
+}
+
+.gkh-owl-perch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 92%;
+}
+
+.gkh-bilge.is-flying .gkh-bilge-inner {
+  animation: gkh-owl-breathe 3s ease-in-out infinite;
+}
+
+.gkh-bilge.is-flying.is-traveling .gkh-owl-sprite-mask {
+  opacity: 1;
+}
+
+.gkh-bilge.is-flying.is-traveling .gkh-owl-perch {
+  opacity: 0;
+}
+
+.gkh-bilge.is-flying.is-traveling .gkh-owl-sprite-strip {
+  animation: gkh-owl-flap 0.44s steps(8, end) infinite;
+}
+
+.gkh-bilge.is-flying.is-traveling .gkh-bilge-inner {
+  animation: gkh-flight-arc var(--gkh-ucus, 0.85s) cubic-bezier(0.32, 0.04, 0.22, 1) both;
+}
+
+.gkh-bilge.is-flying.is-landing .gkh-owl-perch {
+  animation: gkh-owl-land 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gkh-bilge[data-offscreen="true"] *,
+.gkh-bilge[data-offscreen="true"]::before,
+.gkh-bilge[data-offscreen="true"]::after {
+  animation-play-state: paused !important;
+}
+
+.gkh-root.perf-lite .gkh-bilge.is-traveling .gkh-owl-sprite-strip {
+  animation-duration: 0.6s;
+}
+
+.gkh-root.perf-lite .gkh-bilge.is-flying:not(.is-traveling) .gkh-bilge-inner {
+  animation: none !important;
+}
+
+@keyframes gkh-owl-flap {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-100%, 0, 0); }
+}
+
+@keyframes gkh-owl-land {
+  0%   { transform: translate3d(0, -6px, 0) scale(1.04, 0.96); }
+  45%  { transform: translate3d(0, 0, 0) scale(1.08, 0.9); }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+}
+
+@keyframes gkh-flight-arc {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  45%  { transform: translate3d(0, -34px, 0) scale(1.1); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Dar ekran (kucuk telefon): baslik ("Genel Kültür Koyu") tam sigsin */
+@media (max-width: 360px) {
+  .gkh-header { gap: 6px; padding: 0 8px; }
+  .gkh-back-btn { width: 44px; height: 44px; }
+  .gkh-pill { gap: 4px; padding: 4px 8px 4px 6px; font-size: 13px; }
+  .gkh-pill-star { width: 18px; height: 18px; }
+}
+
+/* Kisa ekran (yatay telefon): yerler kucuk, baslik ince */
+@media (max-height: 500px) {
+  .gkh-root { --gkh-header-h: 52px; min-height: 0; }
+  .gkh-island-stage { width: 140px; height: 140px; }
+  .gkh-root[data-mode="koy"] .gkh-sign-wrap { margin-top: -32px; }
+  .gkh-medallion-stage { width: 96px; height: 96px; }
+  .gkh-header { height: 52px; }
+  .gkh-back-btn { width: 44px; height: 44px; }
+}
+
+
+/* =====================================================================
+   v2.1.0 FINAL DIORAMA GUNCELLEMESI
+   - Koy: 7 yeni tek parca genis kumsalli ada (yama YOK) + deniz atlama taslari (kopru YOK)
+   - Ada Ici: 3 durumlu kucuk koy evi + konuma duyarli yere cakili tabela + dogal patika taslari
+   - Bilge Baykus: Kucuk diorama olcegi, her iki modda da dogrudan tabelanin ust kenarina konar
+   ===================================================================== */
+
+/* ---------- 1. Dogal Tas Rota Katmani (Koy Deniz Taslari & Ada Patika Taslari) ---------- */
+.gkh-natural-route {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gkh-sea-stone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gkh-sea-stone.is-dim {
+  opacity: 0.72;
+}
+
+/* the way to a locked island lies under water: only the stone's top shows, pale and blue, its lower half fading into the
+   sea, a thin ring of water round it (no blur) */
+.gkh-root[data-mode="koy"] .gkh-sea-stone.is-dim {
+  opacity: 0.62;
+  filter: saturate(0.35) brightness(0.82) sepia(0.15) hue-rotate(150deg);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.35) 55%, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.35) 55%, transparent 78%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(225, 250, 255, 0.28), 0 0 0 7px rgba(225, 250, 255, 0.12);
+}
+.gkh-root.perf-lite[data-mode="koy"] .gkh-sea-stone.is-dim {
+  filter: none;
+  opacity: 0.5;
+}
+
+.gkh-path-stone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 20px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gkh-path-stone.is-lit {
+  filter: drop-shadow(0 0 5px rgba(255, 224, 118, 0.72));
+}
+
+.gkh-path-stone.is-dim {
+  opacity: 0.76;
+}
+
+.gkh-root.perf-lite .gkh-path-stone.is-lit,
+.gkh-root.perf-lite .gkh-cottage-bg {
+  filter: none;
+}
+
+/* ---------- 2. Koy: Tek Parca Genis Kumsalli Adalar ---------- */
+.gkh-island-stage {
+  width: clamp(178px, 57cqw, 264px);
+  height: clamp(178px, 57cqw, 264px);
+}
+
+.gkh-root[data-mode="koy"] .gkh-padlock {
+  top: 38%;
+  width: 42px;
+}
+
+/* Koy tabelasi: .gkh-island-float icinde, adanin kendi genis on kumsalinin ortasina cakili */
+.gkh-root[data-mode="koy"] .gkh-sign-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  margin-top: 0;
+  z-index: 9;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.gkh-root[data-mode="koy"] .gkh-node[data-side="left"] .gkh-sign-wrap {
+  transform: translate3d(calc(-50% + 4px), 0, 0) rotate(-0.9deg);
+}
+
+.gkh-root[data-mode="koy"] .gkh-node[data-side="right"] .gkh-sign-wrap {
+  transform: translate3d(calc(-50% - 4px), 0, 0) rotate(0.9deg);
+}
+
+/* ---------- 3. Ada Ici: 3 Durumlu Kucuk Koy Evi ---------- */
+.gkh-cottage-stage {
+  position: relative;
+  width: clamp(128px, 37cqw, 166px);
+  height: clamp(128px, 37cqw, 166px);
+  display: grid;
+  place-items: center;
+}
+
+.gkh-cottage-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.gkh-cottage-bg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 6px rgba(24, 46, 16, 0.34));
+}
+
+/* Mevcut durak SVG ikonunun cati alinligindaki dairesel krem plakaya piksel olcumlu hizasi */
+.gkh-cottage-icon {
+  position: absolute;
+  z-index: 3;
+  left: 33.6%;
+  top: 46.2%;
+  width: 14%;
+  height: 14%;
+  transform: translate3d(-50%, -50%, 0);
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.gkh-cottage-emoji {
+  position: absolute;
+  z-index: 3;
+  left: 33.6%;
+  top: 46.2%;
+  transform: translate3d(-50%, -50%, 0);
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Son Tekrar / Deneme Zirve Kulesi (durak-final-*.webp) */
+.gkh-node.is-final .gkh-cottage-stage {
+  width: clamp(142px, 41cqw, 184px);
+  height: clamp(142px, 41cqw, 184px);
+}
+.gkh-node.is-final .gkh-cottage-icon {
+  left: 39.2%;
+  top: 52.6%;
+  width: 14.5%;
+  height: 14.5%;
+}
+.gkh-node.is-final .gkh-cottage-emoji {
+  left: 39.2%;
+  top: 52.6%;
+  font-size: 15px;
+}
+.gkh-root[data-layout="wide"] .gkh-node.is-final .gkh-cottage-emoji {
+  font-size: 13px;
+}
+
+.gkh-node.is-locked .gkh-cottage-icon {
+  opacity: 0.38;
+}
+
+/* Kilitli ev gorselinde kapida pirinc kilit zaten cizili: cift kilit olmasin */
+.gkh-root[data-mode="ada"] .gkh-padlock {
+  display: none;
+}
+
+/* ---------- 4. Yere Cakili Kompakt Tabela (Koy & Ada Ortak Dil) ---------- */
+.gkh-banner {
+  min-width: 96px;
+  max-width: min(162px, calc(44cqw - 6px));
+  padding: 1px 6px 2px;
+  border-width: 7px 13px 7px 13px;
+  border-image-slice: 34 52 34 52 fill;
+}
+
+.gkh-root[data-mode="ada"] .gkh-banner {
+  min-width: 92px;
+  max-width: min(154px, calc(42cqw - 6px));
+}
+
+.gkh-banner-title {
+  font-size: clamp(11px, 3vw, 13px);
+  line-height: 1.12;
+}
+
+.gkh-banner-sub {
+  margin-top: 2px;
+  padding: 1px 7px 1.5px;
+  border-radius: 999px;
+  background: rgba(54, 26, 8, 0.56);
+  border: 1px solid rgba(255, 224, 150, 0.24);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #ffeab8;
+  display: inline-block;
+}
+
+/* Iki kisa ahşap ayak: koyda kum icine, adada cimen icine temas golgesiyle sapli */
+.gkh-banner::before,
+.gkh-banner::after {
+  top: calc(100% + 4px);
+  width: 7px;
+  height: 9px;
+  box-shadow: 0 3px 3px rgba(116, 74, 28, 0.45);
+}
+
+.gkh-root[data-mode="ada"] .gkh-banner::before,
+.gkh-root[data-mode="ada"] .gkh-banner::after {
+  height: 12px;
+  box-shadow: 0 4px 4px rgba(22, 46, 14, 0.48);
+}
+
+/* Ada ici: Tabela evin kapisi yerine evin tarafina gore sag-one veya sol-one cakilir */
+.gkh-root[data-mode="ada"] .gkh-sign-wrap {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin-top: -10px;
+  z-index: 9;
+}
+
+.gkh-root[data-mode="ada"] .gkh-node[data-side="left"] .gkh-sign-wrap {
+  left: auto;
+  right: auto;
+  transform: translate3d(20px, 0, 0) rotate(-1deg);
+}
+
+.gkh-root[data-mode="ada"] .gkh-node[data-side="right"] .gkh-sign-wrap {
+  left: auto;
+  right: auto;
+  transform: translate3d(-20px, 0, 0) rotate(1deg);
+}
+
+.gkh-root[data-mode="ada"] .gkh-node[data-side="center"] .gkh-sign-wrap {
+  transform: none;
+}
+
+/* 3 Odul Yildizi: kompakt tabela altinda temiz ve hizali */
+.gkh-stars {
+  margin-top: 2px;
+  gap: 3px;
+  min-height: 20px;
+}
+
+.gkh-star {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- 5. Daha Kucuk Bilge Baykus (Her Iki Modda Da Tabelanin Ust Kenarina Konar) ---------- */
+.gkh-bilge.is-flying {
+  --gkh-bilge-size: clamp(42px, 12.5cqw, 52px);
+}
+
+.gkh-root[data-mode="ada"] .gkh-bilge.is-flying {
+  --gkh-bilge-size: clamp(38px, 11.5cqw, 46px);
+}
+
+@media (max-height: 500px) {
+  .gkh-island-stage { width: 152px; height: 152px; }
+  .gkh-cottage-stage { width: 110px; height: 110px; }
+}
+
+/* the island path's Bilge: an older rule pins .gkh-bilge at 78px there, the size has to win over it */
+.gkh-root[data-mode="ada"] .gkh-bilge.is-flying {
+  width: var(--gkh-bilge-size);
+  height: var(--gkh-bilge-size);
+  margin-left: calc(var(--gkh-bilge-size) / -2);
+  margin-top: calc(var(--gkh-bilge-size) / -2);
+}
+/* the fog of a locked island drifts over its top, its sign on the beach stays readable */
+.gkh-root[data-mode="koy"] .gkh-fog.left { left: -16%; top: -2%; bottom: auto; width: 54%; }
+.gkh-root[data-mode="koy"] .gkh-fog.right { right: -16%; top: 22%; width: 46%; }

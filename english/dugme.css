@@ -1,0 +1,122 @@
+/* The word button every English tanıtım and its sınama share (the owner, 24.12.2026; ingilizceoyunlar.md › OY-GORSEL): one shape, height and
+   lettering, a nearly white ground; the edge, the lettering and the lit state take the game's theme from ust-bar.css (--ub-dugme, --ub-yazi). Only the
+   English word on it. A game puts .tema-dug on its button next to its own class (which keeps its place and width) and turns the states on:
+   .secili (its word is on the scene), .denendi (tried: a green ✓), .dogru, .yanlis, .ipucu, .sondu. Loaded after the games' css. */
+.tema-dug { --td: var(--td-kenar, var(--ub-dugme, #5a3a22)); position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  height: var(--ev-bh, clamp(46px, 7vh, 62px)); min-height: 0; margin: 0; padding: 0 6px; border: 2px solid var(--td); border-radius: 16px; cursor: pointer;
+  background: var(--td-doku, linear-gradient(#0000, #0000)), var(--td-zemin, #fffaf0); color: var(--td-yazi, var(--ub-yazi, #4a2c16)); font: 900 min(clamp(17px, min(5.1vw, 3vh), 24px), var(--ev-yazi, 99px))/1 Nunito, ui-rounded, system-ui, sans-serif; white-space: nowrap; text-shadow: none;
+  box-shadow: 0 4px 0 var(--td), 0 7px 12px #3c230f33; transform: none; opacity: 1; filter: none; -webkit-tap-highlight-color: transparent;
+  transition: background .2s, box-shadow .12s, translate .12s, opacity .25s; }
+.tema-dug b { font: inherit; text-shadow: none; }
+.tema-dug:active { translate: 0 3px; box-shadow: 0 1px 0 var(--td), 0 2px 5px #3c230f33; }
+.tema-dug:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* the game's material (the owner, 24.12.2026): nearly white, a faint tone of it on top (--td-zemin, --td-doku), and a small ornament on the
+   bottom left corner, off the lettering (--td-sus). A game without a row stays plain cream.
+   --td-kenar, --td-yazi: only for a game whose bar is dark. --ev-bh, --ev-yazi: Ada 6–7's games measure their own height and lettering. */
+.tema-dug::before { content: ''; position: absolute; left: -8px; bottom: -7px; width: 24px; height: 24px; background: var(--td-sus, none) center / contain no-repeat; pointer-events: none; }
+/* Baykuş: pale bark, a leaf */
+.by2 { --td-zemin: linear-gradient(#fffdf7, #faeed9);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' fill='none' stroke='%23a8713a' stroke-opacity='.17' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 9q30-5 60 0t60 0M0 51q30 5 60 0t60 0M0 38q14-3 26 0M92 24q14 4 28 1M4 22q9-4 18 0t-18 0M98 40q8-3 16 0t-16 0'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21C2 10 9 3 21 3c1 12-6 19-15 17' fill='%2385ad5c' stroke='%23fffdf7' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3.500 20.500C8 15 12 11 17 7M9 14.500V10M12 11.500h4' fill='none' stroke='%2350753a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* Çiftlik: the barn's white-painted boards, a daisy */
+.ev[data-yer="ciftlik"] { --td-zemin: linear-gradient(#fffefb, #fbefe8);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='20' fill='none' stroke='%23a8483a' stroke-linecap='round'%3E%3Cpath d='M0 19.500h90' stroke-opacity='.2'/%3E%3Cpath d='M10 7h22M52 12h26' stroke-opacity='.1' stroke-width='1.4'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23fff' stroke='%23cdb9a4' stroke-width='.8'%3E%3Cellipse cy='-6.500' rx='3' ry='4.800'/%3E%3Cellipse cy='-6.500' rx='3' ry='4.800' transform='rotate(60)'/%3E%3Cellipse cy='-6.500' rx='3' ry='4.800' transform='rotate(120)'/%3E%3Cellipse cy='-6.500' rx='3' ry='4.800' transform='rotate(180)'/%3E%3Cellipse cy='-6.500' rx='3' ry='4.800' transform='rotate(240)'/%3E%3Cellipse cy='-6.500' rx='3' ry='4.800' transform='rotate(300)'/%3E%3C/g%3E%3Ccircle r='3.800' fill='%23f6b93b' stroke='%23c98a1b' stroke-width='.8'/%3E%3C/svg%3E"); }
+/* Evdeki Dostlar: the armchair's cloth, a ball of yarn */
+.ev[data-yer="ev"] { --td-zemin: linear-gradient(#fffdf8, #f8eddc);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a6038' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M0 0l16 16M16 0L0 16'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='%23d9705f' stroke='%23fffdf7' stroke-width='1.5'/%3E%3Cpath d='M5 8q7 1 12 11M4 13q6 0 9 7M9 4q8 3 11 10' fill='none' stroke='%239c3f33' stroke-width='1.4'/%3E%3C/svg%3E"); }
+/* Ada ve Deniz: small waves, a shell */
+.ev[data-yer="ada"] { --td-zemin: linear-gradient(#fcffff, #e6f5f8);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' fill='none' stroke='%231d7f94' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M0 9q10-7 20 0t20 0'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 21L3 11C3 5 8 3 12 3s9 2 9 8z' fill='%23ffc9a8' stroke='%23c9704a' stroke-width='1.4'/%3E%3Cpath d='M12 20V4M12 20L7 5M12 20l5-15' fill='none' stroke='%23c9704a' stroke-width='1.2'/%3E%3C/svg%3E"); }
+/* Orman ve Savan: dry grass, a paw print */
+.ev[data-yer="savan"] { --td-zemin: linear-gradient(#fffdf6, #f9efd6);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' fill='none' stroke='%239a701c' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M8 24q0-8-4-13M10 24q1-9 5-14M34 24q-1-6-4-10M36 24q0-8 5-12'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg fill='%238a5a20' stroke='%23fffdf7' stroke-width='1.3'%3E%3Cellipse cx='12' cy='16' rx='6' ry='5'/%3E%3Ccircle cx='4.500' cy='10.500' r='2.600'/%3E%3Ccircle cx='9.500' cy='6' r='2.800'/%3E%3Ccircle cx='15' cy='6' r='2.800'/%3E%3Ccircle cx='19.700' cy='10.500' r='2.600'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Kuyruğu Bul: soft fur, an acorn (no tail: it would look like a hint) */
+.ev.kb { --td-zemin: linear-gradient(#fffdf9, #fcebdc);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' fill='none' stroke='%23b85a1c' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M4 6q3 4 8 4M22 4q3 4 8 4M12 18q3 4 8 4'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 4V1.500' stroke='%236b4020' stroke-width='2'/%3E%3Cpath d='M4.500 11c0 6 4 9 7.500 11.500 3.500-2.500 7.500-5.500 7.500-11.500z' fill='%23e0a050' stroke='%238a4f1c' stroke-width='1.300'/%3E%3Cpath d='M3 11c0-5 4-7.500 9-7.500s9 2.500 9 7.500q-9 3-18 0z' fill='%239a6330' stroke='%236b4020' stroke-width='1.300'/%3E%3C/svg%3E"); }
+/* Hayvanlar Harekette: the sky, a butterfly */
+.ev.hk:not(.sm) { --td-zemin: linear-gradient(#fcfeff, #e8f3fa);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='30' fill='none' stroke='%233f7fa8' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M8 14q2-6 8-4 5-5 10 0 7-1 7 4zM44 26q2-4 6-3 4-3 7 0 4 0 4 3z'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 12C9 3 2 3 2.500 9c0 4 4 5 9.500 3-5 2-5 8-1.500 8 1.500 0 1.500-4 1.500-8 0 4 0 8 1.500 8 3.500 0 3.500-6-1.500-8 5.500 2 9.500 1 9.500-3C22 3 15 3 12 12z' fill='%23f2a33a' stroke='%239a5a12' stroke-width='1.200'/%3E%3Cpath d='M12 9v9' stroke='%235a3a22' stroke-width='2'/%3E%3C/svg%3E"); }
+/* Doğada Keşif: leaf veins, a pink flower */
+.ev.dg { --td-zemin: linear-gradient(#fdfffa, #ecf5e2);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' fill='none' stroke='%234f8f35' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M0 24q30 2 60-18M18 24l6-8M30 21l7-8M42 16l5-9'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg fill='%23f59ab5' stroke='%23fffdf7' stroke-width='1'%3E%3Ccircle cx='12' cy='6' r='4.300'/%3E%3Ccircle cx='18' cy='10.500' r='4.300'/%3E%3Ccircle cx='15.700' cy='17.500' r='4.300'/%3E%3Ccircle cx='8.300' cy='17.500' r='4.300'/%3E%3Ccircle cx='6' cy='10.500' r='4.300'/%3E%3C/g%3E%3Ccircle cx='12' cy='12.500' r='3.200' fill='%23f6c343'/%3E%3C/svg%3E"); }
+/* Yakın mı, Uzak mı?: the meadow, a ladybird */
+.ev.yk:not(.dh, .sm, .nr, .bc) { --td-zemin: linear-gradient(#fdfffa, #eaf5e4);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='24' fill='none' stroke='%234a8a3a' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M6 24q0-6-3-9M8 24q1-7 4-10M32 24q0-5-3-8M34 24q1-7 5-9'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='6' r='4' fill='%2333302e'/%3E%3Ccircle cx='12' cy='13.500' r='8.500' fill='%23dd4b3e' stroke='%23fffdf7' stroke-width='1.300'/%3E%3Cpath d='M12 5.500v16' stroke='%2333302e' stroke-width='1.500'/%3E%3Cg fill='%2333302e'%3E%3Ccircle cx='8' cy='11' r='1.600'/%3E%3Ccircle cx='16' cy='11' r='1.600'/%3E%3Ccircle cx='8.500' cy='17' r='1.600'/%3E%3Ccircle cx='15.500' cy='17' r='1.600'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Işıkları Yak: lamplight on the window, a star; its bar is dark, so the edge and the lettering are its own */
+.ev.od { --td-zemin: linear-gradient(#fffef6, #fdf0cb); --td-kenar: #7a5a1c; --td-yazi: #4a3510;
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%23b98a2a' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M20 0v40M0 20h40'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 1.500l3.200 6.800 7.300.9-5.400 5.100 1.400 7.300L12 18l-6.500 3.600 1.400-7.300L1.500 9.200l7.300-.9z' fill='%23ffd043' stroke='%23b9801a' stroke-width='1.300'/%3E%3C/svg%3E"); }
+.ev.od .tema-dug { letter-spacing: -.02em; word-spacing: -.12em; }   /* living room, the longest of all */
+/* Pamuk'un Mutfak Bulmacası: the cupboard's boards, the coral cup */
+.ev.mt { --td-zemin: linear-gradient(#fefffb, #edf4e6);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='60' fill='none' stroke='%234f7f50' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M.8 0v60'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M16 9h2.500a3.200 3.200 0 0 1 0 6.500H16' fill='none' stroke='%23a8452c' stroke-width='2'/%3E%3Cpath d='M3 6h14v8a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z' fill='%23e87a5a' stroke='%23a8452c' stroke-width='1.300'/%3E%3Cpath d='M6 9.500v4' stroke='%23fff' stroke-width='1.600'/%3E%3C/svg%3E"); }
+/* Oturma Odası: stitches, the green cushion */
+.ev.ot { --td-zemin: linear-gradient(#fffdf8, #f5eedc);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20' fill='none' stroke='%237a6a34' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M3 5h7M15 15h7'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 3q9 3 18 0-3 9 0 18-9-3-18 0 3-9 0-18z' fill='%238fa858' stroke='%2355692a' stroke-width='1.300'/%3E%3Ccircle cx='12' cy='12' r='1.800' fill='%2355692a'/%3E%3C/svg%3E"); }
+/* Pamuk'un Yatak Odası: the towel's dots, a moon */
+.ev.yo { --td-zemin: linear-gradient(#fdfeff, #eaf0f9);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%234a74a8' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M5 5h.01M16 16h.01' stroke-width='3.500'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M15 2A10 10 0 1 0 22 16 8.500 8.500 0 0 1 15 2z' fill='%23ffd662' stroke='%23b9801a' stroke-width='1.300'/%3E%3C/svg%3E"); }
+.ev:is(.mt, .yo) { --td-isik: #f0b429; }   /* their dots are coral: too near the sınama's wrong pink */
+/* Okul Eşyaları: a notebook's lines, a star */
+.ev.okl { --td-zemin: linear-gradient(#fffdf8, #f8ead2);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' fill='none' stroke='%232b6cb0' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M0 11h40'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 1.500l3.200 6.800 7.300.9-5.400 5.100 1.400 7.300L12 18l-6.500 3.600 1.400-7.300L1.500 9.200l7.300-.9z' fill='%235b9bd5' stroke='%231f4f86' stroke-width='1.300'/%3E%3C/svg%3E"); }
+/* Okulu Gezelim: the school wall's bricks, the school bell */
+.ev.gz { --td-zemin: linear-gradient(#fffdf6, #f9ebc9);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' fill='none' stroke='%23a9772f' stroke-width='1.3' stroke-opacity='.17'%3E%3Cpath d='M0 .6h36M0 12.6h36M9 .6v12M27 12.6v12'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='19.500' r='2.600' fill='%239a5f16' stroke='%236b3f0c' stroke-width='1'/%3E%3Cpath d='M12 3c-4.500 0-6.500 3.300-6.500 7.500 0 4-1.200 5.300-2.700 7.500h18.400c-1.500-2.200-2.700-3.500-2.700-7.500C18.500 6.300 16.500 3 12 3z' fill='%23f4b942' stroke='%238a5a14' stroke-width='1.300'/%3E%3Cpath d='M12 3V1.200M9 7.500c-.8 1.300-.9 2.500-.9 4' fill='none' stroke='%23fff3c9' stroke-width='1.300'/%3E%3C/svg%3E"); }
+/* Efe Sınıfta: the desks' pale wood, a pencil */
+.ev.esf { --td-zemin: linear-gradient(#fffdf8, #f9ecd6);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='30' fill='none' stroke='%23a8713a' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.17'%3E%3Cpath d='M0 7q22-4 45 0t45 0M0 24q22 4 45 0t45 0M20 15h26M62 16h14'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round'%3E%3Cpath d='M2 22l1.500-6.500L16 3l5 5L8.500 20.500z' fill='%23f6b93b' stroke='%238a5a1c' stroke-width='1.400'/%3E%3Cpath d='M2 22l1.500-6.500 5 5z' fill='%23fff1d6' stroke='%238a5a1c' stroke-width='1.200'/%3E%3Cpath d='M14 5l2-2 5 5-2 2z' fill='%23e98b86' stroke='%238a5a1c' stroke-width='1.200'/%3E%3C/svg%3E"); }
+/* Panda: bamboo canes, two bamboo leaves */
+.pd2 { --td-zemin: linear-gradient(#fdfffb, #e9f5ea);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='44' fill='none' stroke='%23358a5c' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M7 0v18M7 22v22M22 0v34M22 38v6M4 20h6M19 36h6'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 21C3 13 7 6 14 3c2 8-2 15-10 18z' fill='%236fae5a' stroke='%23fffdf7' stroke-width='1.300'/%3E%3Cpath d='M4 21c4-6 11-9 18-7-3 6-10 9-18 7z' fill='%234f9150' stroke='%23fffdf7' stroke-width='1.300'/%3E%3C/svg%3E"); }
+/* Rakun: evening forest grey, a mushroom */
+.bk[data-kim="rakun"] { --td-zemin: linear-gradient(#fdfeff, #e9eff5);
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' fill='none' stroke='%234a6078' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.16'%3E%3Cpath d='M8 26V14l-5 6M8 14l5 6M8 7l-4 6M8 7l4 6M38 26V16l-5 6M38 16l5 6'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M9 12h6l1 9H8z' fill='%23fff3dd' stroke='%23a88560' stroke-width='1.300'/%3E%3Cpath d='M2 13C2 6 6 2.500 12 2.500S22 6 22 13q-10 3-20 0z' fill='%23a9714b' stroke='%236d4427' stroke-width='1.300'/%3E%3Cg fill='%23fff3dd'%3E%3Ccircle cx='8' cy='8' r='1.700'/%3E%3Ccircle cx='14.500' cy='6.500' r='1.500'/%3E%3Ccircle cx='17.500' cy='10.500' r='1.400'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Babaanne's Oyuncak Atölyesi: gingham cloth, a sewing button */
+.bb { --td-zemin: linear-gradient(#fffdfc, #fcedee); --td-isik: #f0b429;
+  --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23b8566c' stroke-width='4' stroke-linecap='round' stroke-opacity='.08'%3E%3Cpath d='M4.500 0v18M0 4.500h18'/%3E%3C/svg%3E");
+  --td-sus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.500' fill='%238fb7dd' stroke='%2347719b' stroke-width='1.400'/%3E%3Ccircle cx='12' cy='12' r='6.500' fill='none' stroke='%2347719b' stroke-width='1'/%3E%3Cg fill='%232f5376'%3E%3Ccircle cx='9.700' cy='9.700' r='1.300'/%3E%3Ccircle cx='14.300' cy='9.700' r='1.300'/%3E%3Ccircle cx='9.700' cy='14.300' r='1.300'/%3E%3Ccircle cx='14.300' cy='14.300' r='1.300'/%3E%3C/g%3E%3C/svg%3E"); }
+.bb .tema-dug::before { left: -7px; bottom: -8px; width: 17px; height: 17px; }   /* small tags: the ornament stays off the first letter */
+.pd2-tuslar:not(.pd2-uc), .bk-tuslar.ikili { --ev-yazi: clamp(15px, 4.5vw, 24px); }   /* four a row: hungry, helpful keep room at the edges */
+/* its word is on the scene now: the theme's light tint, a thicker edge */
+.tema-dug.secili { transform: none; background: color-mix(in srgb, var(--td-isik, var(--ub-nokta, #ffd43b)) 26%, #fffaf0);
+  box-shadow: inset 0 0 0 2px var(--td-isik, var(--ub-nokta, #ffd43b)), 0 4px 0 var(--td), 0 0 14px 3px color-mix(in srgb, var(--td-isik, var(--ub-nokta, #ffd43b)) 45%, transparent); }
+/* tried: a green ✓ at the top right */
+.tema-dug.denendi::after, .kb-tus.denendi::after, .gm-tus.denendi::after {   /* the mole's and the ship's round pads keep their own look */
+  content: '✓'; position: absolute; top: -9px; right: -7px; width: 22px; height: 22px; border-radius: 50%; background: #2f9e44; color: #fff;
+  font: 900 14px/22px Nunito, ui-rounded, system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 5px #0003; animation: td-tik .3s cubic-bezier(.3, .7, .4, 1.6) backwards; }
+/* the sınama */
+.tema-dug.dogru { background: #e2f9e5; color: #1f6b33; border-color: #2f9e44; box-shadow: inset 0 0 0 2px #51cf66, 0 4px 0 #2f9e44, 0 0 16px 4px #8ce99a99; }
+.tema-dug.yanlis { background: #ffe3e6; color: #a3344a; border-color: #d9607a; box-shadow: 0 4px 0 #b84560; animation: td-salla .4s ease; }
+.tema-dug.sondu, .tema-dug.yanlis:disabled { opacity: .5; }
+/* the gold line stays between two beats: the right button is told apart at every moment */
+.tema-dug.ipucu { box-shadow: inset 0 0 0 3px #ffc21f, 0 4px 0 var(--td), 0 0 10px 3px #ffe066; animation: td-parla 1.1s ease-in-out infinite; }
+@keyframes td-tik { from { opacity: 0; scale: .3; } }
+@keyframes td-salla { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+@keyframes td-parla { 50% { scale: 1.05; box-shadow: inset 0 0 0 3px #ffc21f, 0 4px 0 var(--td), 0 0 20px 8px #ffd43b; } }
+@media (hover: hover) and (pointer: fine) { .tema-dug:hover:not(:disabled) { filter: brightness(1.02); transform: none; } }
+
+/* The word on the scene when a button is pressed: "sleepy · uykulu" (the owner, 25.12.2026; OY-GORSEL): .tema-soz next to the game's own class, which keeps its
+   place and moves; inside <i>·</i> <small lang="tr">. The word's own colour (--c) or the game's, dark enough to read, with a white edge; .gece: a dark scene. */
+.tema-soz { font-family: Nunito, ui-rounded, system-ui, sans-serif; font-weight: 900; font-size: clamp(30px, min(7vw, 6.5vh), 46px); line-height: 1; letter-spacing: .02em; white-space: nowrap;
+  color: color-mix(in srgb, var(--c, var(--ub-yazi, #4a2c16)) 50%, #1d2440); -webkit-text-stroke: 0;
+  text-shadow: -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff, 0 -4px 0 #fff, 0 4px 0 #fff, -4px 0 0 #fff, 4px 0 0 #fff, 0 8px 18px #0f172a38; }
+.tema-soz.gece { color: #fff; text-shadow: -2px -2px 0 #131a3a, 2px -2px 0 #131a3a, -2px 2px 0 #131a3a, 2px 2px 0 #131a3a, 0 -3px 0 #131a3a, 0 3px 0 #131a3a, -3px 0 0 #131a3a, 3px 0 0 #131a3a, 0 6px 16px #000a; }
+.tema-soz i { font-style: normal; }
+.tema-soz small { font-size: .7em; font-weight: 900; letter-spacing: 0; }

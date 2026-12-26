@@ -1,0 +1,70 @@
+/* Pamuk Nerede? (app/english/nerede.js; Ada 7 · Kural İstasyonu, 1. etap). The room, the wardrobe, its doors and Pamuk are yatak.css's (.yo) and odalar.css's, the
+   Kural Kartı yakin.css's (.yk); here only its own. Layers, from the back: 1 the room, 3 the wardrobe's inside, 4 Pamuk in it, 5 its doors, 6 the bed, 7 Pamuk on it, the
+   basket, 8 Pamuk in or under it, 9 its front, the ball, 10 Pamuk under the chair or the table, 11 the chair, the table, 12 Pamuk everywhere else. Animations always play. */
+.nr .ev-sahne { cursor: default; }
+.nr-esya { position: absolute; z-index: 11; pointer-events: none; background: 0 0 / 100% 100% no-repeat; }
+.nr-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.nr-esya img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.nr-esya[data-k="bed"] { z-index: 6; } .nr-esya[data-k="basket"] { z-index: 7; } .nr-esya:is([data-k="sepet-on"], [data-k="sepet-ters"], [data-k="ball"]) { z-index: 9; }
+.nr-esya:is([data-k="ball"], [data-k="basket"], [data-k="sepet-ters"])::before { content: ''; position: absolute; left: 4%; width: 94%; bottom: -5%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 52, 22, .5), rgba(92, 52, 22, 0)); }
+.nr .yo-pamuk { z-index: 12; }
+.nr .yo-pamuk[data-spot="in-wardrobe"] { z-index: 4; } .nr .yo-pamuk:is([data-spot="on-bed"], [data-spot="son"]) { z-index: 7; } .nr .yo-pamuk:is([data-spot="in-basket"], [data-spot="under-basket"]) { z-index: 8; }
+.nr .yo-pamuk:is([data-spot="under-table"], [data-spot="under-chair"]) { z-index: 10; }
+.nr .yo-pamuk:is([data-spot^="on-"], [data-spot="son"], [data-spot="in-wardrobe"]) .od-golge { opacity: .5; }
+.nr .yo-pamuk[data-spot="in-basket"] .od-golge { display: none; }
+
+/* hidden in the wardrobe: its closed doors shake */
+.nr.tikir .yo-kapilar { visibility: visible; transition-delay: 0s; }
+.nr.tikir .yo-kapilar img { animation: nr-tikir 1.9s ease-in-out .3s infinite; } .nr.tikir .yo-kapilar .sag { --yon: -1; }
+@keyframes nr-tikir { 0%, 44%, 100% { transform: none; } 6%, 20%, 34% { transform: rotateY(calc(var(--yon, 1) * -13deg)); } 13%, 27% { transform: rotateY(calc(var(--yon, 1) * -2deg)); } }
+/* hidden under the basket turned upside down: it hops, the end of his tail shows at its side; right: it goes up */
+.nr-esya[data-k="sepet-ters"], .nr.ters .nr-esya:is([data-k="basket"], [data-k="sepet-on"]) { visibility: hidden; }
+.nr.ters .nr-esya[data-k="sepet-ters"] { visibility: visible; }
+.nr.gizli .nr-esya[data-k="sepet-ters"] .nr-ic { animation: nr-kipir 1.9s ease-in-out .3s infinite; }
+@keyframes nr-kipir { 0%, 46%, 100% { transform: none; } 8% { transform: translateY(-5%) rotate(-4deg); } 16% { transform: none; } 24% { transform: translateY(-6%) rotate(4deg); } 32% { transform: none; } 39% { transform: rotate(-2deg); } }
+.nr.gizli .yo-pamuk .od-ic { clip-path: inset(72% -5% -5% 66%); translate: 60% 0; }
+.nr.gizli .yo-pamuk .od-golge { display: none; }
+/* in the air it is seen from below: the basket itself turned round, its dark inside showing; it tilts, hangs a little and sways, its shadow stays on the rug, paler and wider */
+.nr-esya[data-k="sepet-hava"], .nr.kalkti .nr-esya[data-k="sepet-ters"] { visibility: hidden; }
+.nr-esya[data-k="sepet-hava"] { z-index: 9; }
+.nr.kalkti .nr-esya[data-k="sepet-hava"] { visibility: visible; }
+.nr-esya[data-k="sepet-hava"] .nr-ic { transform-origin: 50% 50%; }
+.nr-esya[data-k="sepet-hava"] img { transform: scaleY(-1); filter: drop-shadow(0 -3px 3px rgba(92, 52, 22, .28)); }
+.nr.kalkti .nr-esya[data-k="sepet-hava"] .nr-ic { animation: nr-kalk .6s cubic-bezier(.3, .7, .3, 1.15) both, nr-asili 2.2s ease-in-out .6s infinite; }
+@keyframes nr-kalk { from { transform: none; } to { transform: translateY(-98%) rotate(-12deg); } }
+@keyframes nr-asili { 0%, 100% { transform: translateY(-98%) rotate(-12deg); } 50% { transform: translateY(-104%) rotate(-7deg); } }
+.nr-esya[data-k="sepet-hava"]::before { content: ''; position: absolute; left: -4%; width: 108%; bottom: -6%; height: 20%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 52, 22, .3), rgba(92, 52, 22, 0)); }
+
+/* the sentence, in a pill under the bar; a tap says it. The empty box is as wide for every word */
+.nr-yazi { position: absolute; z-index: 10; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 50px); translate: -50% 0; width: max-content; max-width: calc(100% - 20px); box-sizing: border-box; margin: 0; padding: 5px 18px 6px; border: 2px solid #4a6f8c; border-radius: 18px;
+  background: #fdfeff; color: #4a2c16; box-shadow: 0 3px 8px rgba(60, 35, 15, .22); cursor: pointer; font: 900 clamp(20px, 2.9vmin, 30px)/1.2 Nunito, ui-rounded, system-ui, sans-serif; }
+.nr-yazi span { white-space: nowrap; }
+.nr-yazi b { color: #0b7285; font-weight: 900; }
+.nr-yazi b.bos { display: inline-block; width: 3.9em; height: 1.1em; box-sizing: border-box; vertical-align: -.2em; border: 2px dashed #7f9fb8; border-radius: 9px; background: #e8f1f8; }
+.nr-yazi small { margin-left: 4px; font-size: .76em; font-weight: 800; color: #7a5a3c; white-space: nowrap; }
+@media (max-width: 560px) { .nr-yazi small { display: block; margin: 0; } }
+.nr.basladi .ev-baslik { opacity: 0; }
+@media (max-width: 350px) { .nr-yazi { padding-inline: 10px; font-size: 17px; } }
+.nr.ub-bekle .nr-yazi { visibility: hidden; }
+.nr.alcak .nr-yazi { top: 56px; left: 12px; translate: none; padding: 4px 12px 4px; font-size: 17px; } .nr.alcak .nr-yazi small { display: block; margin: 0; }
+.nr .ev-dugme.sondu { opacity: .5; }
+.nr .ev-dugmeler { max-width: 720px; } .nr .ev-dugme { flex: 1 1 0; }
+
+/* the Kural Kartı: four small scenes */
+.nr .yk-ornekler { grid-template-columns: repeat(4, 1fr); }
+.nr .yk-ornek { background: linear-gradient(#fbf1da 66%, #e6c391 66%); }
+.nr .yk-resim { position: relative; height: clamp(70px, 14vh, 120px); }
+.nr .yk-resim img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: auto; max-width: none; }
+.nr .yk-resim .sandalye { height: 96%; } .nr .yk-resim .sepet { height: 58%; }
+.nr .yk-resim .sepet.on { height: auto; width: auto; height: 58%; }
+.nr .yk-resim .top { height: 27%; }
+.nr .yk-ornek[data-k="in"] .top { height: 40%; bottom: 26%; } .nr .yk-ornek[data-k="on"] .top { bottom: 45%; } .nr .yk-ornek[data-k="under"] .top { bottom: 3%; }
+.nr .yk-ornek[data-k="next to"] .sandalye { left: 36%; } .nr .yk-ornek[data-k="next to"] .top { left: 78%; }
+/* darker than on white: it stands on the brown floor */
+.nr .yk-ornek b { color: #064a57; } .nr .yk-ornek .nr-soz small { color: #573a1e; }
+.nr-soz { font-size: clamp(17px, 2.5vh, 23px); } .nr-soz small { font-size: .78em; font-weight: 800; color: #7a5a3c; }
+@media (max-aspect-ratio: 1/1) and (max-width: 560px) { .nr .yk-ornekler { grid-template-columns: 1fr 1fr; } }
+@media (max-height: 480px) { .nr .yk-resim { height: 92px; } }
+
+.en-renk.nr-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff6e2, #e9cf9f); }
+.nr-rozet img { position: absolute; } .nr-rozet .sepet { left: 14%; bottom: 12%; width: 72%; } .nr-rozet .kedi { left: 25%; bottom: 24%; width: 52%; }

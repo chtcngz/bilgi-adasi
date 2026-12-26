@@ -1,0 +1,5 @@
+<svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kutup Yıldızı">
+  <circle cx="32" cy="32" r="26" fill="#FFE082" opacity="0.28"/>
+  <path d="M32 6 L37 25 L56 32 L37 39 L32 58 L27 39 L8 32 L27 25 Z" fill="#FFD166" stroke="#4A3728" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="6" fill="#FFFDF7"/>
+</svg>

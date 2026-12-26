@@ -1,0 +1,62 @@
+/* Pamuk'un Mutfak Bulmacası (app/english/mutfak.js; Ada 7 · Mutfak, 1. etap). The buttons, the names and the heading are evde.css's (.ev), Pamuk is odalar.css's
+   (.od-pamuk). Layers, from the back: 1 the kitchen, 2 the fridge, 3 what is on the counter, 4 Pamuk behind the table or on the counter, 5 the chair, 6 what is on
+   it, 7 the table, 8 what is on it, 9 what is in the basket, 10 the basket, 12 Pamuk in front, 31 the names. Animations always play. */
+.soru-game:has(.mt), .mt { background: #e7c9a0; }
+.mt .ev-sahne, .mt .ev-sahne.yatay { background: linear-gradient(#f9eed8 0, #f8e8c4 calc(var(--mt-yer) - 40px), #ecd3a8 var(--mt-yer), #e7c9a0); }
+.mt .ev-oda { -webkit-mask: linear-gradient(transparent, #000 4%); mask: linear-gradient(transparent, #000 4%); }
+.mt .ev-sahne.dar .ev-oda { -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+
+.mt-esya { position: absolute; pointer-events: none; }
+.mt-esya img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mt-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.mt-esya[data-k="fridge"] { z-index: 2; } .mt-esya[data-k="chair"] { z-index: 5; } .mt-esya[data-k="table"] { z-index: 7; }
+.mt-esya.kucuk { z-index: 8; } .mt-esya.kucuk[data-yer$="Tezgah"] { z-index: 3; } .mt-esya.kucuk[data-yer="sandalye"] { z-index: 6; } .mt-esya.kucuk[data-yer="sepet"] { z-index: 9; }
+.mt-esya[data-k="napkin"] { z-index: 8; } .mt-esya[data-k="basket"] { z-index: 10; }
+.mt-esya.sus { opacity: 0; transition: opacity .4s; } .dagildi .mt-esya.sus { opacity: 1; }
+.mt-esya .duran, .mt-esya.dik .yatan { display: none; } .mt-esya.dik .duran { display: block; }
+.mt-esya:is([data-k="spoon"], [data-k="fork"], [data-k="plate"]):not(.dik) .mt-ic { transform-origin: 50% 60%; }
+.tasiniyor .mt-esya.kucuk { transition: left .7s cubic-bezier(.4,0,.2,1.15), top .7s cubic-bezier(.4,0,.2,1.15), width .7s, height .7s; }
+/* a thin contact shadow: the round ones on their foot, the lying ones all round */
+.mt-esya:is([data-k="cup"], [data-k="glass"], [data-k="basket"])::before { content: ''; position: absolute; left: 14%; width: 66%; bottom: -3%; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 52, 22, .5), rgba(92, 52, 22, 0)); }
+.mt-esya[data-k="glass"]::before { left: 8%; width: 84%; opacity: .7; } .mt-esya[data-k="basket"]::before { left: 4%; width: 92%; height: 16%; bottom: -5%; }
+.mt-esya:is([data-k="plate"], [data-k="napkin"], [data-k="spoon"], [data-k="fork"]):not(.dik) img { filter: drop-shadow(0 1.5px 1px rgba(92, 52, 22, .42)); }
+
+/* the thing of the moment: a cream-white rim, no heap of sparkles */
+.mt-esya.secili .mt-ic { animation: mt-parla 1.5s ease-in-out; }
+@keyframes mt-parla { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 253, 240, 0)); } 25%, 70% { filter: drop-shadow(0 0 2px #fffdf0) drop-shadow(0 0 7px #fffdf0) drop-shadow(0 0 12px rgba(255, 246, 205, .9)); } }
+.mt-esya:is([data-k="glass"], [data-k="cup"]).secili .mt-ic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) 130% 0 / 260% 100% no-repeat; animation: mt-cizgi 1s ease-in-out .15s both;
+  -webkit-mask: var(--sekil) 0 0 / 100% 100% no-repeat; mask: var(--sekil) 0 0 / 100% 100% no-repeat; }
+.mt-esya[data-k="glass"] { --sekil: url("../assets/images/english/mutfak/glass.webp?v=1"); } .mt-esya[data-k="cup"] { --sekil: url("../assets/images/english/mutfak/cup.webp?v=1"); }
+@keyframes mt-cizgi { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+.mt-esya.ipucu .mt-ic { animation: mt-ipucu 1.1s ease-in-out infinite; }
+@keyframes mt-ipucu { 0%, 100% { filter: drop-shadow(0 0 2px #ffb300) drop-shadow(0 0 5px #ffc928); scale: 1; } 50% { filter: drop-shadow(0 0 3px #ffb300) drop-shadow(0 0 9px #ffc928) drop-shadow(0 0 14px #ffd43b); scale: 1.06; } }
+
+/* the fridge: the open picture lies on the closed one, its body on the body; cold light comes out */
+.mt-esya img.acik { inset: auto; left: 0; top: -4.253%; width: 168.151%; height: 104.979%; opacity: 0; transition: opacity .28s; }
+.mt-esya.acildi img.acik { opacity: 1; }
+/* the closed one stays under it (it is never seen through), and the door stands before what is on the counter */
+.mt-esya[data-k="fridge"].acildi { z-index: 4; }
+.mt-buz { position: absolute; left: -45%; top: 0; width: 200%; height: 105%; border-radius: 50%; opacity: 0; transition: opacity .4s; background: radial-gradient(closest-side, rgba(226, 246, 255, .95), rgba(210, 240, 255, .5) 50%, rgba(210, 240, 255, 0)); }
+.acildi .mt-buz { opacity: 1; }
+
+.mt-pamuk { z-index: 12; } .mt-pamuk:is([data-kat="arka"], [data-kat="tezgah"], [data-kat="dolap"]) { z-index: 4; } .mt-pamuk[data-kat="sandalye"] { z-index: 6; }
+/* (transform, not scale: with scale Chromium left him unpainted behind the table) */
+.mt-pamuk.ters { transform: scaleX(-1); }
+.mt-pamuk[data-kat="arka"] .od-golge { display: none; } .mt-pamuk:is([data-kat="tezgah"], [data-kat="sandalye"]) .od-golge { opacity: .55; }
+
+.mt .ev-ad { right: auto; width: max-content; -webkit-text-stroke: calc(var(--ev-ad) * .15) #4a2c16; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 5px rgba(50, 28, 10, .55); }
+.mt .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+/* the heading lies on the cupboards on a tablet: a soft ground, as in Evdeki Dostlar */
+.mt .ev-baslik { left: 50%; right: auto; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 5px 16px 6px; border-radius: 18px; background: rgba(255, 250, 240, .9); box-shadow: 0 2px 8px rgba(90, 58, 34, .16); }
+.mt.asama-2 .ev-dugmeler { visibility: hidden; }
+.mt .ev-sahne { cursor: pointer; }
+/* wide: the fridge's name stands where the heading is */
+.mt.dolapta[data-tur="yatay"] .ev-baslik { opacity: 0; }
+/* a low window: the heading on the left, the kitchen needs the height */
+@media (max-height: 480px) { .mt .ev-baslik { left: 10px; translate: none; } .mt.adli .ev-baslik { opacity: 0; } }
+
+.en-renk.mt-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff6e2, #e9cf9f); }
+.mt-rozet img { position: absolute; }
+.mt-rozet .plate-yatik { left: 12%; top: 57%; width: 76%; } .mt-rozet .cup { left: 24%; top: 24%; width: 48%; } .mt-rozet .spoon { left: 74%; top: 22%; height: 54%; rotate: 14deg; }
+/* nothing is left to listen to at the end */
+.mt.bitti .ub-dinle { visibility: hidden; }

@@ -1,0 +1,132 @@
+/* Baykuşun Duyguları (app/english/baykus2.js): the owner's owl design pack (13.12.2026). The branch picture (4 : 3) fills the window (.tam, ust-bar.css;
+   the owner 25.12.2026), moved so that the owl's branch is always just above the buttons (3 x 3 in the tanıtım, 3 in the sınama); on a phone on its side the
+   owl is on the left, the buttons on the right. The feeling's tint is over it, the word over the owl's head.
+   --alt: the buttons' height; --fy: where the owl's feet are; --dh: the picture's height, enough to cover the window; --h: the owl's. */
+.by2 { --ev-bh: clamp(46px, 7vh, 62px); --alt: calc(var(--ev-bh) * 3 + 46px + env(safe-area-inset-bottom)); --fy: calc(var(--vvh, 100dvh) - var(--alt) - 14px);
+  --dh: max(75vw, calc((var(--alt) + 14px) / .265), calc(var(--fy) / .735)); --h: min(calc(var(--dh) * .54), 96vw, calc(var(--fy) - 120px)); }
+.by2-sor { --alt: calc(var(--ev-bh) + 26px + env(safe-area-inset-bottom)); }
+.by2-sahne { overflow: hidden; isolation: isolate; background: #cfe8f3; }
+.by2-dunya { position: absolute; left: 50%; top: calc(var(--fy) - var(--dh) * .735); translate: -50% 0; height: var(--dh); aspect-ratio: 4 / 3; }
+.by2-arka { position: absolute; inset: 0; background: center / 100% 100% no-repeat; transition: filter .5s ease; }
+
+/* the feeling's tint: a filter on the branch picture and a light over it */
+.by2-atmosfer { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s ease, background .5s ease; }
+.by2-sahne[data-his] .by2-atmosfer { opacity: 1; }
+.by2-sahne[data-his="happy"] .by2-arka { filter: saturate(1.15) sepia(.18) brightness(1.04); }
+.by2-sahne[data-his="happy"] .by2-atmosfer { background: radial-gradient(circle at 50% 40%, #fff3b06b, #fbbf2433 70%); }
+.by2-sahne[data-his="excited"] .by2-arka { filter: saturate(1.25) sepia(.2) brightness(1.05); }
+.by2-sahne[data-his="excited"] .by2-atmosfer { background: radial-gradient(circle at 50% 40%, #ffe7a073, #f9731633 75%); }
+.by2-sahne[data-his="sad"] .by2-arka { filter: grayscale(.45) brightness(.9) saturate(.8); }
+.by2-sahne[data-his="sad"] .by2-atmosfer { background: linear-gradient(180deg, #64748b52, #93c5fd2e); }
+.by2-sahne[data-his="angry"] .by2-arka { filter: saturate(1.2) brightness(.96); }
+.by2-sahne[data-his="angry"] .by2-atmosfer { background: radial-gradient(circle at 50% 45%, #fecaca4d, #dc262647 80%); }
+.by2-sahne[data-his="scared"] .by2-arka { filter: brightness(.68) saturate(.75) hue-rotate(12deg); }
+.by2-sahne[data-his="scared"] .by2-atmosfer { background: radial-gradient(circle at 50% 50%, #a78bfa26, #3b076452 75%); }
+.by2-sahne[data-his="bored"] .by2-arka { filter: grayscale(.5) brightness(.97); }
+.by2-sahne[data-his="bored"] .by2-atmosfer { background: #e2e8f02e; }
+.by2-sahne[data-his="surprised"] .by2-atmosfer { background: radial-gradient(circle at 50% 40%, #fdf2f866, #f472b626 75%); }
+.by2-sahne[data-his="worried"] .by2-arka { filter: grayscale(.3) brightness(.94); }
+.by2-sahne[data-his="worried"] .by2-atmosfer { background: linear-gradient(180deg, #47556938, #99f6e41f); }
+.by2-sahne[data-his="nervous"] .by2-arka { filter: grayscale(.2) brightness(.96); }
+.by2-sahne[data-his="nervous"] .by2-atmosfer { background: radial-gradient(circle at 50% 45%, #ecfccb38, #4d7c0f29 80%); }
+
+/* the owl: the owner's drawn poses stacked (the feeling's one shown), each with its moving parts and props; its feet on the branch */
+.by2-baykus { position: absolute; z-index: 4; left: 50%; top: calc(73.5% - var(--h) * .9722); translate: -50% 0; height: var(--h); aspect-ratio: 1;
+  transform-origin: 50% 97%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.by2-golge { position: absolute; left: 30%; right: 30%; bottom: 1%; height: 5%; border-radius: 50%; background: #3b2a1840; filter: blur(3px); }
+.by2-govde { position: absolute; inset: 0; transform-origin: 50% 97%; animation: by2-nefes 3s ease-in-out infinite; }
+.by2-poz { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.by2-poz.on { opacity: 1; }
+.by2-poz > img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.by2-baykus.pop { animation: by2-pop .18s cubic-bezier(.34, 1.56, .64, 1); }
+.by2-baykus.sevin { animation: by2-sevin .8s cubic-bezier(.3, .7, .4, 1.3); }
+
+/* each feeling's loop, the whole pose bending about its feet */
+.by2-sahne[data-his="happy"] .by2-govde { animation: by2-happy .9s ease-in-out infinite; }
+.by2-sahne[data-his="sad"] .by2-govde { animation: by2-sad 3.4s ease-in-out infinite; }
+.by2-sahne[data-his="angry"] .by2-govde { animation: by2-angry .7s ease-in-out infinite; }
+.by2-sahne[data-his="excited"] .by2-govde { animation: by2-excited .62s cubic-bezier(.3, .6, .4, 1) infinite; }
+.by2-sahne[data-his="bored"] .by2-govde { animation: by2-bored 4.2s ease-in-out infinite; }
+.by2-sahne[data-his="scared"] .by2-govde { animation: by2-scared .1s linear infinite; }
+.by2-sahne[data-his="surprised"] .by2-govde { animation: by2-surprised 2.6s cubic-bezier(.3, .6, .4, 1) infinite; }
+.by2-sahne[data-his="worried"] .by2-govde { animation: by2-worried 2.8s ease-in-out infinite; }
+.by2-sahne[data-his="nervous"] .by2-govde { animation: by2-nervous 1.8s ease-in-out infinite; }
+
+/* the parts: the wings turn about their roots (happy waves, excited flaps fast, surprised flutters as it jumps), angry's puffs
+   swell and rise, sad's tear and nervous's sweat drop slide down and fade */
+.by2-poz[data-w="happy"] .by2-parca-kanat-sol { transform-origin: 29.4% 66.7%; animation: by2-kanat-sol .45s ease-in-out infinite alternate; --aci: 16deg; }
+.by2-poz[data-w="happy"] .by2-parca-kanat-sag { transform-origin: 70.6% 66.7%; animation: by2-kanat-sag .45s ease-in-out infinite alternate; --aci: 16deg; }
+.by2-poz[data-w="excited"] .by2-parca-kanat-sol { transform-origin: 35% 65.6%; animation: by2-kanat-sol .16s ease-in-out infinite alternate; --aci: 14deg; }
+.by2-poz[data-w="excited"] .by2-parca-kanat-sag { transform-origin: 73.9% 60.6%; animation: by2-kanat-sag .16s ease-in-out infinite alternate; --aci: 14deg; }
+.by2-poz[data-w="surprised"] .by2-parca-kanat-sol { transform-origin: 35% 67.2%; animation: by2-cirp-sol 2.6s ease-in-out infinite; }
+.by2-poz[data-w="surprised"] .by2-parca-kanat-sag { transform-origin: 72.8% 63.9%; animation: by2-cirp-sag 2.6s ease-in-out infinite; }
+.by2-parca-buhar-sol { transform-origin: 20% 34%; animation: by2-puf 1s ease-out infinite; }
+.by2-parca-buhar-sag { transform-origin: 80% 34%; animation: by2-puf 1s ease-out .5s infinite; }
+.by2-parca-damla { animation: by2-damla 2.4s ease-in infinite; }
+.by2-parca-ter { animation: by2-ter 2s ease-in infinite; }
+
+/* the props (in the pose's box) */
+.by2-efekt, .by2-kutlama { position: absolute; inset: 0; pointer-events: none; }
+.by2-ek { position: absolute; height: auto; opacity: 0; }
+.by2-ek-parilti { animation: by2-parilti 1.4s ease-in-out infinite; }
+.by2-ek-yildiz { animation: by2-yildiz-l 1.2s ease-out infinite; }
+.by2-ek-yildiz-r { animation-name: by2-yildiz-r; }
+.by2-ek-buhar { animation: by2-buhar 1.4s ease-out infinite; }
+.by2-ek-unlem { transform-origin: 50% 100%; animation: by2-unlem 2.6s cubic-bezier(.3, .7, .4, 1.5) infinite; }
+.by2-kutlama .by2-ek { width: 10%; animation: by2-patla .8s ease-out both; }
+
+/* the word over the owl's head: dugme.css's .tema-soz, here its place */
+.by2-yazi { position: absolute; z-index: 8; left: 50%; top: calc(73.5% - var(--h) * .97); pointer-events: none; animation: by2-yazi 1.75s cubic-bezier(.22, 1, .36, 1) forwards; }
+.by2-yazi.kalir { transform: translate(-50%, -100%); animation: by2-yazi-gel .42s cubic-bezier(.22, 1, .36, 1); }
+@keyframes by2-yazi-gel { from { opacity: 0; transform: translate(-50%, calc(-100% + 18px)) scale(.5); } }
+
+/* the sınama: 🔊 at the top left, the dots at the top in the middle; Next Stage ▶ in the buttons' place */
+.by2-ses[hidden], .by2-ileri[hidden] { display: none; }
+.by2-ileri { position: absolute; z-index: 10; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); width: max-content; margin: 0 auto; animation: by2-yeni .45s cubic-bezier(.3, .7, .4, 1.4); }
+
+/* the buttons: dugme.css's (.tema-dug); here only their places */
+.by2-tuslar { position: absolute; z-index: 9; inset: auto 0 0; box-sizing: border-box; max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px;
+  padding: 6px 12px max(14px, env(safe-area-inset-bottom)); }
+
+@keyframes by2-nefes { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+@keyframes by2-pop { 0% { transform: scale(1.12, .86); } 55% { transform: scale(.94, 1.08) translateY(-3%); } 100% { transform: none; } }
+@keyframes by2-sevin { 0% { transform: none; } 35% { transform: translateY(-10%) scale(.97, 1.04); } 65% { transform: translateY(0) scale(1.05, .95); } 100% { transform: none; } }
+@keyframes by2-happy { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-3%) scale(.99, 1.02); } 70% { transform: translateY(0) scale(1.02, .98); } }
+@keyframes by2-sad { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(2%) scale(1.01, .965); } }
+@keyframes by2-angry { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.055, 1.035); } 45% { transform: scale(1.045, 1.03) translateX(-1px); } 60% { transform: scale(1.05, 1.035) translateX(1px); } }
+@keyframes by2-excited { 0%, 100% { transform: translateY(0) scale(1.04, .95); } 15% { transform: translateY(0) scale(.96, 1.05); } 50% { transform: translateY(-12%) scale(.98, 1.03); } 85% { transform: translateY(0) scale(1, 1); } }
+@keyframes by2-bored { 0%, 100% { transform: rotate(-4deg) scale(1, 1); } 30% { transform: rotate(-5deg) scale(1.02, 1.045) translateY(-1%); }
+  55% { transform: rotate(-3deg) scale(1.03, .94) translateY(1.5%); } 75% { transform: rotate(-4deg) scale(1.01, .97) translateY(.8%); } }
+@keyframes by2-scared { 0%, 100% { transform: translateX(-2.5px) scale(.97); } 50% { transform: translateX(2.5px) scale(.97); } }
+@keyframes by2-surprised { 0% { transform: translateY(0) scale(1.06, .92); } 10% { transform: translateY(-16%) scale(.95, 1.06); } 22% { transform: translateY(0) scale(1.05, .95); }
+  30% { transform: scale(.99, 1.01); } 38%, 100% { transform: none; } }
+@keyframes by2-worried { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(.5%); } }
+@keyframes by2-nervous { 0%, 18% { transform: translateX(0) rotate(0); } 24%, 42% { transform: translateX(-2.5%) rotate(-2deg); } 48%, 66% { transform: translateX(2.5%) rotate(2deg); }
+  72%, 100% { transform: translateX(0) rotate(0); } }
+@keyframes by2-kanat-sol { from { transform: rotate(calc(var(--aci) * -.3)); } to { transform: rotate(var(--aci)); } }
+@keyframes by2-kanat-sag { from { transform: rotate(calc(var(--aci) * .3)); } to { transform: rotate(calc(var(--aci) * -1)); } }
+@keyframes by2-cirp-sol { 0%, 30%, 100% { transform: rotate(0); } 5%, 15% { transform: rotate(18deg); } 10%, 20% { transform: rotate(-6deg); } }
+@keyframes by2-cirp-sag { 0%, 30%, 100% { transform: rotate(0); } 5%, 15% { transform: rotate(-18deg); } 10%, 20% { transform: rotate(6deg); } }
+@keyframes by2-puf { 0% { transform: scale(.7); opacity: 0; } 25% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1.3) translateY(-6%); opacity: 0; } }
+@keyframes by2-damla { 0%, 10% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(9%); opacity: 1; } 90%, 100% { transform: translateY(12%); opacity: 0; } }
+@keyframes by2-ter { 0%, 10% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 75% { transform: translateY(8%); opacity: 1; } 100% { transform: translateY(11%); opacity: 0; } }
+@keyframes by2-parilti { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+@keyframes by2-yildiz-l { 0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-260%, -320%) scale(1.2) rotate(-90deg); } }
+@keyframes by2-yildiz-r { 0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(260%, -320%) scale(1.2) rotate(90deg); } }
+@keyframes by2-buhar { 0% { opacity: 0; transform: translateY(25%) scale(.6); } 30% { opacity: .95; } 100% { opacity: 0; transform: translateY(-70%) scale(1.15); } }
+@keyframes by2-unlem { 0%, 4% { opacity: 0; transform: scale(.2); } 14% { opacity: 1; transform: scale(1.25); } 22%, 80% { opacity: 1; transform: scale(1) rotate(0); }
+  26% { transform: rotate(-10deg); } 30% { transform: rotate(8deg); } 34% { transform: rotate(0); } 92%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes by2-patla { 0% { opacity: 0; transform: scale(.2) rotate(0); } 35% { opacity: 1; transform: scale(1.25) rotate(30deg); } 100% { opacity: 0; transform: scale(.7) rotate(60deg); } }
+@keyframes by2-yazi { 0% { opacity: 0; transform: translate(-50%, calc(-100% + 18px)) scale(.5); } 14% { opacity: 1; transform: translate(-50%, calc(-100% - 6px)) scale(1.12); }
+  24% { opacity: 1; transform: translate(-50%, -100%) scale(1); } 80% { opacity: 1; transform: translate(-50%, calc(-100% - 8px)) scale(1.02); }
+  100% { opacity: 0; transform: translate(-50%, calc(-100% - 34px)) scale(.94); } }
+@keyframes by2-yeni { from { opacity: 0; transform: translateY(-10px) scale(.8); } }
+
+/* a phone on its side: the owl on the left, the buttons on the right */
+@media (orientation: landscape) and (max-height: 560px) {
+  .by2, .by2-sor { --alt: 6px; --dh: max(112vw, calc(var(--fy) / .735)); }
+  .by2-dunya { left: 27%; }
+  .by2-tuslar { inset: 64px 12px 10px auto; width: 46%; margin: 0; padding: 0; align-content: center; }
+  .by2-tuslar.by2-uc { grid-template-columns: 1fr; }
+  .by2-ileri { left: auto; right: 14%; }
+}

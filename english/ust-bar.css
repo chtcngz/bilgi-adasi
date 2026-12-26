@@ -1,0 +1,225 @@
+/* The top bar of every English game (app/english/ust-bar.js; the standard: ingilizceoyunlar.md › OY-GORSEL, the owner 22.12.2026):
+   [sol] on the left, the counter capsule in the middle, [sag] and then the dialog's own × on the right, all on one line.
+   The places and sizes are the same in every game. A game only changes the colours, on its dialog (the × is outside the game's
+   own element, so the variables are set there):
+     dialog.soru-game:has(.xx) { --ub-kenar: #5a3a22; --ub-nokta: #6f9f45; }
+   Every game's colours are in the table at the end of this file (the owner, 24.12.2026), never in the game's own css.
+   --ub-zemin  the capsule's and the buttons' ground     --ub-kenar     the capsule's edge       --ub-golge  the capsule's shadow
+   --ub-yazi   the "1 / 8"                               --ub-bos       a dot still to come      --ub-nokta  the dots done and the one now
+   --ub-dugme  the ×, the round buttons and Atla »: edge and sign     --ub-hale  the glow behind a heading on the scene (a dark game: its dark)
+   --ub-baslik  the heading's own colour, only where the scene is dark and the bar is light */
+dialog.soru-game:has(.ub, .eb, .og-kesif) .soru-close { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); float: none; z-index: 10;
+  width: 42px; height: 42px; border: 1.5px solid var(--ub-dugme, #5a3a22); background: var(--ub-zemin, #fff7e6); color: var(--ub-dugme, #5a3a22);
+  box-shadow: 0 3px 0 var(--ub-dugme, #5a3a22), 0 4px 8px rgba(60, 35, 15, .18); }
+dialog.soru-game:has(.ub, .eb, .og-kesif) .soru-close:hover { background: var(--ub-zemin, #fff7e6); }
+dialog.soru-game:has(.ub, .eb, .og-kesif) .soru-close:active { box-shadow: 0 1px 0 var(--ub-dugme, #5a3a22); }
+/* the cards and Konuşan Balonlar on a tablet: their row is lower, the × on it */
+@media (min-width: 651px) and (min-height: 501px) { dialog.soru-game:has(.eb, .og-kesif) .soru-close { top: 24px; right: 24px; } }
+/* the shared kapat.svg is white: used as a mask, so the × takes the game's colour */
+dialog.soru-game:has(.ub, .eb, .og-kesif) .soru-close::before { width: 18px; height: 18px; background: var(--ub-dugme, #5a3a22);
+  -webkit-mask: url("../assets/images/genel-kultur/ui/kapat.svg") center / contain no-repeat; mask: url("../assets/images/genel-kultur/ui/kapat.svg") center / contain no-repeat; }
+
+/* the row: equal sides, so the capsule is in the middle of the window; the right side keeps the ×'s room (42 + 8) */
+.ub { position: absolute; z-index: 9; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+  height: 42px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; pointer-events: none; }
+.ub > * > * { pointer-events: auto; }
+.ub-sol, .ub-sag { display: flex; align-items: center; gap: 8px; }
+.ub-sag { justify-content: flex-end; padding-right: 50px; }
+.ub-sayac { display: inline-flex; align-items: center; gap: 9px; height: 36px; box-sizing: border-box; padding: 0 13px; border: 1.5px solid var(--ub-kenar, #e6d6b8); border-radius: 18px;
+  background: var(--ub-zemin, #fffaf0); box-shadow: 0 2px 6px var(--ub-golge, rgba(90, 58, 34, .25)); }
+.ub-yazi { flex: none; font: 900 15px/1 Nunito, sans-serif; color: var(--ub-yazi, #5a3a22); white-space: nowrap; }
+.ub-noktalar { display: flex; align-items: center; gap: 5px; }
+.ub-noktalar i { flex: none; width: 7px; height: 7px; border-radius: 4px; background: var(--ub-bos, #e3d6bf); transition: width .3s, background .3s; }
+.ub-noktalar i.dolu, .ub-noktalar i.simdi { background: var(--ub-nokta, #8fbf7a); }
+.ub-noktalar i.simdi { width: 22px; }
+/* more than 12 questions: smaller dots */
+.ub-sayac.cok .ub-noktalar { gap: 3px; }
+.ub-sayac.cok .ub-noktalar i { width: 5px; height: 5px; }
+.ub-sayac.cok .ub-noktalar i.simdi { width: 14px; }
+@media (max-width: 420px) {
+  .ub-sayac { padding: 0 9px; gap: 6px; }
+  .ub-noktalar { gap: 3px; }
+  .ub-noktalar i { width: 5px; height: 5px; }
+  .ub-noktalar i.simdi { width: 13px; }
+  /* more than 16 questions on a phone: the dots smaller still, so the capsule keeps clear of the × */
+  .ub-sayac.uzun .ub-noktalar { gap: 2px; }
+  .ub-sayac.uzun .ub-noktalar i { width: 4px; height: 4px; }
+  .ub-sayac.uzun .ub-noktalar i.simdi { width: 11px; }
+}
+/* a round button of the bar (🔊 …), the ×'s twin */
+.ub-dugme { display: grid; place-items: center; flex: none; width: 42px; height: 42px; padding: 0; border: 1.5px solid var(--ub-dugme, #5a3a22); border-radius: 50%; background: var(--ub-zemin, #fff7e6);
+  color: var(--ub-dugme, #5a3a22); box-shadow: 0 3px 0 var(--ub-dugme, #5a3a22), 0 4px 8px rgba(60, 35, 15, .18); cursor: pointer; transition: transform .08s, box-shadow .08s; }
+:where(.ub-dugme) :where(svg) { width: 23px; height: 23px; }
+.ub-dugme:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ub-dugme, #5a3a22), 0 2px 4px rgba(60, 35, 15, .2); }
+/* Atla » (tanıtım) in the right slot; .git: every word tried, now it is Next Stage ▶, green and beating (as Ada 4's and Ada 5's games) */
+.ub-atla { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer; background: var(--ub-zemin, #fffaf0); color: var(--ub-dugme, #5a3a22);
+  font: 800 14px/1 Nunito, ui-rounded, system-ui, sans-serif; white-space: nowrap; box-shadow: inset 0 0 0 1.5px var(--ub-kenar, #c9b48c), 0 3px 0 var(--ub-kenar, #c9b48c), 0 6px 12px rgba(60, 35, 15, .25); }
+.ub-atla:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ub-kenar, #c9b48c); }
+.ub-atla.git { height: 36px; padding: 0 13px; font-size: 15px; color: #fff; background: linear-gradient(#2f9c4e, #23833d); box-shadow: 0 4px 0 #17602b, 0 8px 16px #23833d59; animation: ub-nabiz 1.8s ease-in-out .6s infinite; }
+@keyframes ub-nabiz { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
+@media (max-width: 420px) { .ub-atla { padding: 0 11px; font-size: 13px; } .ub-atla.git { padding: 0 9px; font-size: 14px; } }
+
+/* a game whose scene stands in the window's cream frame (.rk-alan: the character games of Ada 4 · Vücut): the bar is on the scene and the
+   × comes in by the frame (--ub-cerceve, the window's own padding), so they stay on one line, the same 12 px from the scene's edges */
+dialog.soru-game:has(.rk-alan .ub) { --ub-cerceve: 28px; --ub-ustu: max(var(--ub-cerceve), env(safe-area-inset-top)); padding: var(--ub-ustu) var(--ub-cerceve) max(18px, env(safe-area-inset-bottom)); }
+@media (max-width: 650px), (max-height: 500px) { dialog.soru-game:has(.rk-alan .ub) { --ub-cerceve: 14px; } }
+.rk-alan .ub { top: 12px; left: 12px; right: 12px; }
+dialog.soru-game:has(.rk-alan .ub) .soru-close { top: calc(var(--ub-ustu) + 12px); right: calc(var(--ub-cerceve) + 12px); }
+
+/* the bar over a game's framed scene (englishUstBar.ust, Ada 1–3): in the flow, the heading in the middle under it; the × on the bar's line */
+dialog.soru-game:has(.ub-ust) { --ub-cerceve: 28px; --ub-ustu: max(18px, env(safe-area-inset-top)); padding: var(--ub-ustu) var(--ub-cerceve) max(18px, env(safe-area-inset-bottom)); }
+@media (max-width: 650px), (max-height: 500px) { dialog.soru-game:has(.ub-ust) { --ub-cerceve: 14px; --ub-ustu: max(12px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); } }
+dialog.soru-game:has(.ub-ust.ub-ust) .soru-close { top: var(--ub-ustu); right: var(--ub-cerceve); }
+.ub-ust.ub-ust { flex: none; display: block; padding: 0; text-align: center; }
+.ub-ust .ub { position: relative; inset: 0; }
+.ub-ust.ub-ust h2 { margin: 9px 0 0; font: 900 clamp(18px, 2.4vmax, 24px)/1.2 Nunito, sans-serif; color: #4a2c14; outline: none; }
+.ub-ust.ub-ust .ab-not { margin: 2px 0 0; font: 800 clamp(14px, 1.7vmax, 17px)/1.25 Nunito, sans-serif; color: #6b4a2c; }
+/* a game's own sign under the bar (parchment, board): it shows when the heading has flown */
+.tam > .tam-sahne :is(.at-tabela, .bd-parsomen, .kb-komut, .gm-tabela, .bb-etiket, .koa-etiket) { transition: opacity .35s; }
+.tam.ub-bekle > .tam-sahne :is(.at-tabela, .bd-parsomen, .kb-komut, .gm-tabela, .bb-etiket, .koa-etiket) { opacity: 0; }
+/* the heading has flown away (englishUstBar.ucur); its place stays, so nothing moves */
+.ub-uctu.ub-uctu { opacity: 0; }
+/* the start: the scene softly blurred under a veil of the game's ground, the heading and its instruction big in the middle, until the child taps */
+.ub-perde { position: absolute; inset: 0; z-index: 11; width: 100%; height: 100%; margin: 0; padding: 0 12px; border: 0; cursor: pointer; background: none; -webkit-tap-highlight-color: transparent; }
+.ub-perde::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--ub-hale, #fff) 45%, transparent); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: opacity .3s; }
+.ub-perde.gitti { pointer-events: none; }
+.ub-perde.gitti::before { opacity: 0; }
+/* the copy of the heading (ust-bar.js › perdele) */
+.ub-giris { position: absolute; left: 12px; right: 12px; top: 50%; translate: 0 -55%; display: grid; gap: 10px; font: 900 clamp(27px, 4vmin + 8px, 42px)/1.15 Nunito, ui-rounded, system-ui, sans-serif; text-align: center; text-wrap: balance;
+  --hale: var(--ub-hale, #fff); text-shadow: 0 0 3px var(--hale), 0 0 6px var(--hale), 0 0 10px var(--hale), 0 0 14px var(--hale); }
+.ub-giris b { font-weight: 900; letter-spacing: -1px; }
+.ub-giris span { font-size: clamp(18px, 2vmin + 8px, 25px); font-weight: 800; line-height: 1.25; }
+.tam > .tam-sahne { isolation: isolate; }
+.ub-bekle.ub-bekle.ub-bekle > :is(.ub-ust.ub-ust, .ub) { z-index: 12; }
+dialog.soru-game[open]:has(.ub-bekle) .soru-close.soru-close { z-index: 13; }
+.ub-bekle .ub-dinle { visibility: hidden; }
+
+/* .tam on the game's root, .tam-sahne on its scene (the owner, 25.12.2026): no cream frame, the scene fills the window as in Ada 6–7 and the bar, the heading and the buttons lie on it.
+   The game places its scene (position: absolute; inset: 0) and its buttons */
+dialog.soru-game[open]:has(.tam.tam) { width: 100%; max-width: 100%; height: var(--vvh, 100dvh); max-height: var(--vvh, 100dvh); margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; }
+.soru-game:has(.tam) .soru-stage { position: relative; }
+.tam.tam { position: absolute; inset: 0; display: block; padding: 0; overflow: hidden; }
+.tam > .ub-ust.ub-ust { position: absolute; z-index: 9; inset: 0 0 auto; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); pointer-events: none; }
+dialog.soru-game[open]:has(.tam.tam) .soru-close { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
+.tam > .ub-ust :is(h2, .ab-not) { color: var(--ub-baslik, var(--ub-yazi)); --hale: var(--ub-hale, #fff); text-shadow: 0 0 3px var(--hale), 0 0 6px var(--hale), 0 0 10px var(--hale), 0 0 14px var(--hale); }
+.tam > .ub-ust.ub-ust h2 { margin-top: 6px; }
+.tam > .tam-sahne.tam-sahne { position: absolute; inset: 0; width: auto; max-width: none; height: auto; min-height: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.tam > .rk-alan::after { display: none; }
+@media (max-height: 480px) { .tam > .ub-ust .ab-not { display: none; } .tam > .ub-ust.ub-ust h2 { font-size: 15px; margin-top: 4px; } }
+@media (max-height: 480px) { .ub-ust.ub-ust .ab-not { display: none; } .ub-ust.ub-ust h2 { margin-top: 4px; font-size: 15px; } }
+
+/* "listen and choose" (englishUstBar.dinle, .basla): the one speaker button on the bar's left (the word over the head stays clear), and the card before the first question.
+   --ub-sesrenk  the speaker's round ground, the game's own colour */
+.ub-ses { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ub-sesrenk, var(--ub-dugme, #5a3a22)); }
+.ub-ses svg { width: 62%; height: 62%; fill: none; stroke: var(--ub-zemin, #fff); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.ub-ses .ub-kutu { fill: var(--ub-zemin, #fff); }
+.ub-dinle { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 42px; padding: 0 17px 0 2px;
+  border: 1.5px solid var(--ub-kenar, #dcb88f); border-radius: 999px; cursor: pointer; background: var(--ub-zemin, #fffdf6); color: var(--ub-dugme, #4a3525); font: 900 18px/1 Nunito, ui-rounded, system-ui, sans-serif;
+  box-shadow: 0 3px 0 var(--ub-kenar, #c79a6b), 0 6px 14px #4a352526; touch-action: manipulation; }
+.ub-dinle .ub-ses { width: 34px; height: 34px; }
+@container (max-width: 560px) { .ub-dinle { padding-right: 2px; } .ub-dinle-yazi { display: none; } }
+@media (max-width: 650px) { .ub-dinle { padding-right: 2px; } .ub-dinle-yazi { display: none; } }
+.ub-dinle[hidden] { display: none; }
+.ub-dinle:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ub-kenar, #c79a6b); }
+.ub-bilgi { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: #50321f55; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: ub-gel .3s both; }
+.ub-bilgi.gitti { opacity: 0; pointer-events: none; transition: opacity .3s; animation: none; }
+.ub-bilgi-kart { display: grid; justify-items: center; gap: 14px; width: min(78%, 270px); padding: 24px 18px 24px; border: 3px solid #dcb88f; border-radius: 30px; background: linear-gradient(#fffdf8, #fff6e4);
+  box-shadow: 0 6px 0 #c79a6b, 0 18px 34px #4a352545; animation: ub-kart .45s cubic-bezier(.3, 1.5, .5, 1) both; }
+.ub-bilgi-kart .ub-ses { width: 68px; height: 68px; cursor: pointer; animation: ub-nabiz 1.8s ease-in-out infinite; }
+.ub-bilgi-kart p { margin: 0; color: #4a3525; font: 900 26px/1.15 Nunito, ui-rounded, system-ui, sans-serif; text-align: center; }
+.ub-basla { min-height: 50px; padding: 0 32px; border: 0; border-radius: 999px; cursor: pointer; color: #fff; font: 900 20px/1 Nunito, ui-rounded, system-ui, sans-serif;
+  background: linear-gradient(#2f9c4e, #23833d); box-shadow: 0 4px 0 #17602b, 0 8px 16px #23833d59; touch-action: manipulation; }
+.ub-basla:active { transform: translateY(3px); box-shadow: 0 1px 0 #17602b; }
+@keyframes ub-gel { from { opacity: 0; } }
+@keyframes ub-kart { from { opacity: 0; transform: translateY(24px) scale(.85); } }
+
+/* ---------- every game's colours (the owner, 24.12.2026): the bar takes its game's theme; places and sizes never change, Next Stage ▶ is always green ----------
+   A new game adds its row. The text on the ground at least 4.5 : 1, the dot on the ground at least 3 : 1. --ub-kenar: the dark colour, thinned. */
+:where(dialog.soru-game) { --ub-dugme: var(--ub-yazi); --ub-kenar: color-mix(in srgb, var(--ub-yazi) 60%, transparent); --ub-bos: color-mix(in srgb, var(--ub-yazi) 22%, var(--ub-zemin)); }
+/* the dark ones: the wizard's night purple and gold, the stage's navy and yellow light */
+dialog.soru-game:has(.ev.dh, .rk.bd, .ik) { --ub-zemin: #241a5c; --ub-dugme: #f3c95b; --ub-yazi: #fff6dc; --ub-kenar: #f3c95b; --ub-bos: #5b4f9a; --ub-nokta: #ffd43b; --ub-hale: #1b1240; }
+dialog.soru-game:has(.iy, .zm, .y2) { --ub-zemin: #1b2550; --ub-dugme: #c9d3ff; --ub-yazi: #f4f6ff; --ub-kenar: #c9d3ff; --ub-bos: #465390; --ub-nokta: #ffd43b; --ub-hale: #0d1430; }
+/* Ada 1 · Harf Piyanosu, Harf Avı: the sky, a balloon */
+dialog.soru-game:has(.ab) { --ub-zemin: #f1fbff; --ub-yazi: #1f5f8b; --ub-nokta: #d9691e; }
+/* The frogs: lily green */
+dialog.soru-game:has(.sy) { --ub-zemin: #f4fbea; --ub-yazi: #2d5a27; --ub-nokta: #3f8f35; }
+/* Baykuş: the owl’s brown */
+dialog.soru-game:has(.bk[data-kim="baykus"], .by2) { --ub-zemin: #fff6e2; --ub-yazi: #7a3e12; --ub-nokta: #c8702a; }
+/* Panda: black, white and bamboo */
+dialog.soru-game:has(.bk[data-kim="panda"], .pd2) { --ub-zemin: #f4faf6; --ub-yazi: #2f3b3a; --ub-nokta: #358a5c; }
+/* Ada 2 · Bukalemun, Bukalemun Saklambacı: the forest, a cherry */
+dialog.soru-game:has(.rk-bk, .sk) { --ub-zemin: #f4fbe9; --ub-yazi: #2f5d1e; --ub-nokta: #d6453d; }
+/* Usta Kunduz, Köprü: his wood, the river */
+dialog.soru-game:has(.at) { --ub-zemin: #fff3dc; --ub-yazi: #6b3f1a; --ub-nokta: #2b7fb8; }
+/* Köstebek: earth, his lamp */
+dialog.soru-game:has(.kb-alan) { --ub-zemin: #fbeed8; --ub-yazi: #4a2c14; --ub-bos: #dfc49c; --ub-nokta: #c4730f; }
+/* Gemi: the open sea */
+dialog.soru-game:has(.gm) { --ub-zemin: #f0fbfd; --ub-yazi: #14536b; --ub-nokta: #0f8791; }
+/* Ada 3 · Aile Ağacı: gold */
+dialog.soru-game:has(.aa) { --ub-zemin: #fffdf3; --ub-yazi: #6b5212; --ub-bos: #ecdca8; --ub-nokta: #b97f00; }
+/* Kim O?: the hall’s terracotta */
+dialog.soru-game:has(.ko) { --ub-zemin: #fff3e8; --ub-yazi: #7a4320; --ub-nokta: #c25a2c; }
+/* Babaannenin Oyuncak Atölyesi: her pink thread */
+dialog.soru-game:has(.bb) { --ub-zemin: #fff4f4; --ub-yazi: #8a3f52; --ub-nokta: #cf5670; }
+/* Rakun: grey-blue */
+dialog.soru-game:has(.bk[data-kim="rakun"]) { --ub-zemin: #f3f6fa; --ub-yazi: #3f4753; --ub-nokta: #3f7cad; }
+/* Koalanın Gardırobu: the plum curtain */
+dialog.soru-game:has(.koa-perde) { --ub-zemin: #fbf0f5; --ub-yazi: #6e2f4f; --ub-nokta: #b0507f; --ub-baslik: #fff; --ub-hale: #2a2242; }
+/* Ada 4 · Efe’nin Aynası: the mirror, sky blue */
+dialog.soru-game:has(.yz) { --ub-zemin: #f1fafe; --ub-yazi: #2a5a78; --ub-nokta: #1a84bb; --ub-sesrenk: #1a84bb; }
+/* Efe ile Vücut Isıtma: the gym, a basketball */
+dialog.soru-game:has(.gv) { --ub-zemin: #fff8e6; --ub-yazi: #7a4b16; --ub-nokta: #d9691e; --ub-sesrenk: #2a8c9e; }
+/* Ela ile Sabah Esnemesi: the pink bedroom */
+dialog.soru-game:has(.kl-bg) { --ub-zemin: #fff1f5; --ub-yazi: #8a2f52; --ub-nokta: #d9437a; --ub-sesrenk: #e0507f; }
+/* Zeynep ile Parkta Oyun: the park */
+dialog.soru-game:has(.ey) { --ub-zemin: #f6fbea; --ub-yazi: #3f5a1e; --ub-nokta: #c9780a; --ub-sesrenk: #00a0a6; }
+/* Ada 5 · Mıknatıslı Kelimeler, Çoğul Mıknatısı */
+dialog.soru-game:has(.mn) { --ub-zemin: #fffaf0; --ub-yazi: #5a3a22; --ub-nokta: #4f8f4a; }
+/* Meyve Suyu Mikseri: the mint kitchen, red fruit */
+dialog.soru-game:has(.mk) { --ub-zemin: #f0faf5; --ub-yazi: #2b6a58; --ub-nokta: #d9572f; }
+/* Bahçede Hasat: leaves and carrots */
+dialog.soru-game:has(.hs) { --ub-zemin: #f7fbea; --ub-yazi: #4a5a1e; --ub-nokta: #d06a14; }
+/* Sofrayı Kur: the wooden table, tomato */
+dialog.soru-game:has(.sf) { --ub-zemin: #fff8ec; --ub-yazi: #7a4a24; --ub-nokta: #c9503c; }
+/* Mutfakta İçecekler: the green cupboard, orange juice */
+dialog.soru-game:has(.ic) { --ub-zemin: #f8fbf0; --ub-yazi: #3f6b45; --ub-nokta: #d9740f; }
+/* Ada 6 · Evdeki Dostlar: the living room */
+dialog.soru-game:has(.ev[data-yer="ev"]) { --ub-zemin: #fff8ec; --ub-yazi: #6b4426; --ub-nokta: #5a8f55; }
+/* Çiftlikteki Dostlar: the barn’s red */
+dialog.soru-game:has(.ev[data-yer="ciftlik"]) { --ub-zemin: #fff5ec; --ub-yazi: #8a3324; --ub-nokta: #bd7416; }
+/* Ada ve Deniz: the sea */
+dialog.soru-game:has(.ev[data-yer="ada"]) { --ub-zemin: #effafc; --ub-yazi: #1d5a70; --ub-nokta: #128490; }
+/* Orman ve Savan: dry grass */
+dialog.soru-game:has(.ev[data-yer="savan"]) { --ub-zemin: #fdf6e3; --ub-yazi: #6b4a14; --ub-nokta: #b86f0c; }
+/* Kuyruğu Bul: the fox */
+dialog.soru-game:has(.ev.kb) { --ub-zemin: #fff3e8; --ub-yazi: #8a3f12; --ub-nokta: #d0601a; }
+/* Hayvanlar Harekette: sky and meadow */
+dialog.soru-game:has(.ev.hk) { --ub-zemin: #f0f8fd; --ub-yazi: #2f5672; --ub-nokta: #3f8a3c; }
+/* Doğada Keşif: leaves */
+dialog.soru-game:has(.ev.dg) { --ub-zemin: #f4faee; --ub-yazi: #355e2a; --ub-nokta: #4f8f35; }
+/* Yakın mı, Uzak mı?: the meadow and its sky */
+dialog.soru-game:has(.ev.yk:not(.dh, .nr, .bc)) { --ub-zemin: #f4faee; --ub-yazi: #355e2a; --ub-nokta: #1f7f98; }
+/* Ada 7 · Işıkları Yak: the night sky and the lit windows */
+dialog.soru-game:has(.ev.od) { --ub-zemin: #17284f; --ub-dugme: #ffd98a; --ub-yazi: #fff6dc; --ub-kenar: #ffd98a; --ub-bos: #4a5d92; --ub-nokta: #ffd43b; --ub-hale: #0f1a38; }
+/* Pamuk'un Mutfak Bulmacası: the green cupboards, the coral cup */
+dialog.soru-game:has(.ev.mt) { --ub-zemin: #f8fbf0; --ub-yazi: #3f6b45; --ub-nokta: #c95f3a; }
+/* Oturma Odası: the cream room, the green sofa */
+dialog.soru-game:has(.ev.ot) { --ub-zemin: #fffaf0; --ub-yazi: #5a3a22; --ub-nokta: #6f8a3c; --ub-sesrenk: #6f8a3c; }
+/* Pamuk'un Yatak Odası: the towel's blue */
+dialog.soru-game:has(.ev.yo) { --ub-zemin: #f4f9fc; --ub-yazi: #2f6283; --ub-nokta: #c9553f; }
+/* Okul Eşyaları (Ada 8): the cream wall, the dark wood, the school bag's blue */
+dialog.soru-game:has(.ev.okl) { --ub-zemin: #fff8ec; --ub-yazi: #3e2723; --ub-nokta: #2b6cb0; --ub-sesrenk: #2b6cb0; }
+/* Okulu Gezelim (Ada 8): the school's cream wall, the dark wood, the roof's blue */
+dialog.soru-game:has(.ev.gz) { --ub-zemin: #faf8f2; --ub-yazi: #3e2723; --ub-dugme: #3f6287; --ub-nokta: #3f6fa3; --ub-sesrenk: #3f6fa3; }
+/* Efe Sınıfta (Ada 8): the cream wall, the board's dark frame, the desks' warm wood */
+dialog.soru-game:has(.ev.esf) { --ub-zemin: #fff8ec; --ub-yazi: #4a2c16; --ub-nokta: #b8742e; --ub-sesrenk: #b8742e; }
+/* Teneffüste (Ada 8): the morning sky, the tracksuit's navy, the turquoise ball */
+dialog.soru-game:has(.tf) { --ub-zemin: #f1fafd; --ub-yazi: #22395a; --ub-dugme: #4d6d94; --ub-nokta: #0d8296; --ub-sesrenk: #0d8296; }
+/* every island · İstasyon Treni: the station’s wood */
+dialog.soru-game:has(.it) { --ub-zemin: #fff7e6; --ub-yazi: #5a3a22; --ub-bos: #d9c6a0; --ub-nokta: #5f8f38; }
+/* Konuşan Balonlar */
+dialog.soru-game:has(.eb) { --ub-zemin: #fff7e6; --ub-yazi: #5a3a22; --ub-nokta: #5f9150; }
+/* Canlı Sohbet: its label's blue and mint green */
+dialog.soru-game:has(.sh) { --ub-zemin: #f1faf6; --ub-yazi: #155a9c; --ub-nokta: #399a5a; }
+/* the cards */
+dialog.soru-game:has(.og-kesif) { --ub-zemin: #ffffff; --ub-yazi: #1f4d45; --ub-nokta: #2f9e57; }

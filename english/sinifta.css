@@ -1,0 +1,36 @@
+/* Efe Sınıfta (app/english/sinifta.js; Ada 8 · Sınıfta, 1. etap). The buttons, the word and the heading are evde.css's (.ev). Layers, from the back: 1 the classroom,
+   2 the chalk, 4 the shadows on the floor, 5 the chair, 6 Efe, 7 the effects, 31 the word. The light comes from the window on the left. Animations always play. */
+.soru-game:has(.esf), .esf { background: #ecd3ab; }
+.esf .ev-sahne, .esf .ev-sahne.yatay { background: linear-gradient(#e9dfd2 0, #fbf4e4 12%, #fbf4e4 calc(var(--esf-yer) - 20px), #ecd3ab var(--esf-yer), #e7c99c); }
+.esf .ev-oda, .esf .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: linear-gradient(transparent, #000 4%); mask: linear-gradient(transparent, #000 4%); }
+.esf .ev-sahne.dar .ev-oda { -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+
+.esf-cizim, .esf-sandalye, .esf-s-golge, .esf-golge, .esf-temas, .esf-efe, .esf-fx { position: absolute; pointer-events: none; }
+.esf-cizim { z-index: 2; overflow: visible; }
+.esf-cizim path { fill: none; stroke: #fffdf2; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
+.esf-cizim.kedi path { stroke-width: 5; }
+
+/* what each throws on the floor: its own shape laid down to the right and back; under the feet and the chair's legs a small dark one */
+.esf-golge, .esf-s-golge { z-index: 4; transform: matrix(1, 0, -.62, .27, 0, 0); filter: blur(calc(9px * var(--esf-s))); }
+.esf-s-golge { transform-origin: 50% 100%; background: linear-gradient(rgba(104, 62, 26, .05), rgba(104, 62, 26, .44)); -webkit-mask: url('../assets/images/english/okul/chair.webp?v=1') center / 100% 100%; mask: url('../assets/images/english/okul/chair.webp?v=1') center / 100% 100%; }
+.esf-temas { z-index: 4; }
+.esf-temas.s { --o: radial-gradient(closest-side, rgba(80, 44, 16, .55), rgba(80, 44, 16, .3) 55%, rgba(80, 44, 16, 0)) no-repeat;
+  background: var(--o) 0 100% / 22% 34%, var(--o) 100% 100% / 22% 34%, var(--o) 15% 24% / 17% 28%, var(--o) 85% 24% / 17% 28%; }
+.esf-temas.e { z-index: 5; }
+.esf-temas b { position: absolute; top: 0; height: 100%; left: 5%; width: 43%; background: radial-gradient(closest-side, rgba(80, 44, 16, .66), rgba(80, 44, 16, .4) 55%, rgba(80, 44, 16, 0)); transition: translate .3s; }
+.esf-temas b + b { left: 52%; }
+.esf-temas.otur b { translate: 10% 0; } .esf-temas.otur b + b { translate: -10% 0; }
+.esf-sandalye { z-index: 5; }
+.esf-efe { z-index: 6; opacity: 0; transition: opacity .25s; } .esf-golge { opacity: 0; transition: opacity .25s; }
+.esf.canli :is(.esf-efe, .esf-golge) { opacity: 1; }
+.esf-nefes { position: absolute; inset: 0; }
+.esf-fx { z-index: 7; inset: 0; width: 100%; height: 100%; }
+
+.esf .ev-ad { right: auto; width: max-content; -webkit-text-stroke: calc(var(--ev-ad) * .13) #1f3d2e; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 5px rgba(10, 34, 22, .55); }
+.esf .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+.esf.ad-iki .ev-ad { flex-direction: column; gap: 4px; height: auto; } .esf.ad-iki .ev-ad i { display: none; }
+.esf .ev-baslik { left: 50%; right: auto; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 5px 16px 6px; border-radius: 18px; background: rgba(255, 250, 240, .94); } .esf .ev-baslik p { color: #4e2f1a; }
+.esf.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.esf-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 35%, #5f9576, #3f6b54); }
+.en-renk.esf-rozet img { position: absolute; left: 1%; top: 13%; width: 132%; height: auto; max-width: none; border-radius: 0; background: none; }

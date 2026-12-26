@@ -1,0 +1,94 @@
+/* Doğada Keşif (app/english/doga.js; Ada 6 · Bitkiler, 1. etap). The look is evde.css's (.ev); here only its own layers: 1 the picture, 2 its
+   dimming, 3 the plants cut out of the same picture (seen only while one is shown), 4 the shadows, 5 the animals, 6 the horse and the
+   tufts, 8 the big leaf. Animations always play. */
+/* depth: the camera comes near (all but the names), the meadow behind blurs, the giraffe is far: a little paler */
+.dg-dunya { position: absolute; inset: 0; transition: scale .6s cubic-bezier(.3,.7,.3,1); }
+.dg[data-kelime] .dg-dunya { scale: 1.07; }
+.dg-bulanik { filter: blur(4px); opacity: 0; transition: opacity .35s; }
+/* it is full sooner than the sharp one at the top edge, where the tree's leaves would show sharp under it (24.12.2026) */
+.dg .ev-sahne:not(.dar) .ev-oda.dg-bulanik { -webkit-mask: linear-gradient(transparent, #000 2%); mask: linear-gradient(transparent, #000 2%); }
+.dg:is([data-bitki="tree"], [data-bitki="flower"], [data-bitki="leaf"], [data-kelime="sleep"]) .dg-bulanik { opacity: 1; }
+.dg.asama-1 .ev-sahne { cursor: pointer; }
+.dg-perde { position: absolute; inset: 0; z-index: 2; background: rgba(28, 40, 24, .42); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.dg[data-bitki] .dg-perde { opacity: 1; }
+.dg-parca { position: absolute; z-index: 3; background: 0 0 / 100% 100% no-repeat; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.dg[data-bitki="tree"] [data-p="agac"] { opacity: 1; transform-origin: 18% 98%; animation: dg-agac 2.6s ease-in-out infinite, dg-isilti 1.3s ease-in-out infinite alternate; }
+.dg [data-p^="cicek"] { opacity: 1; z-index: 6; transform-origin: 50% 96%; transition: filter .25s; animation: dg-salin 3.8s ease-in-out infinite; }
+.dg [data-p="cicek2"] { animation-delay: -1.7s; }
+.dg[data-bitki] [data-p^="cicek"] { filter: brightness(.62); }
+@keyframes dg-salin { 0%, 100% { transform: skewX(-1.6deg); } 50% { transform: skewX(1.8deg); } }
+.dg[data-bitki="flower"] [data-p^="cicek"] { animation: dg-cicek 1.5s ease-in-out infinite, dg-isilti 1.1s ease-in-out infinite alternate; }
+.dg[data-bitki="grass"] [data-p="cimen"] { opacity: 1; }
+@keyframes dg-agac { 0%, 100% { rotate: -.5deg; scale: 1; } 50% { rotate: .6deg; scale: 1.015; } }
+@keyframes dg-cicek { 0%, 100% { rotate: -2.5deg; scale: 1.02; } 50% { rotate: 2.5deg; scale: 1.1; } }
+@keyframes dg-isilti { from { filter: drop-shadow(0 0 2px #fff3b0); } to { filter: brightness(1.07) drop-shadow(0 0 4px #fff3b0) drop-shadow(0 0 12px #ffd43b); } }
+
+/* where the picture ends in the sky, the lit tree fades as the picture does */
+.dg [data-p="agac"] { -webkit-mask: linear-gradient(transparent, #000 9%); mask: linear-gradient(transparent, #000 9%); }
+.dg [data-p="cimen"] { -webkit-mask: linear-gradient(#000 80%, transparent 99%); mask: linear-gradient(#000 80%, transparent 99%); }
+.dg .ev-baslik, .dg .ev-baslik p { transition: color .25s, text-shadow .25s; }
+.dg[data-bitki] .ev-baslik, .dg[data-bitki] .ev-baslik p { color: #fff8e8; text-shadow: 0 1px 3px #2c2410, 0 0 8px #2c2410; }
+
+/* the big leaf: out of the branch, it grows and swings from its stem */
+.dg-yaprak { position: absolute; z-index: 8; opacity: 0; transform-origin: 50% 3%; pointer-events: none; }
+.dg-yaprak svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dg[data-bitki="leaf"] .dg-yaprak { opacity: 1; animation: dg-buyu .6s cubic-bezier(.3,.7,.4,1.3) backwards, dg-sallan 1.8s ease-in-out .6s infinite, dg-isilti 1.1s ease-in-out infinite alternate; }
+@keyframes dg-buyu { from { scale: .18; opacity: 0; } }
+@keyframes dg-sallan { 0%, 100% { rotate: 0deg; } 25% { rotate: 11deg; } 75% { rotate: -11deg; } }
+
+/* grass: the whole meadow is bright, tufts come up and wave one after another */
+.dg-tutamlar i { position: absolute; z-index: 6; opacity: 0; transform-origin: 50% 100%; pointer-events: none; }
+.dg-tutamlar svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dg[data-bitki="grass"] .dg-tutamlar i { opacity: 1; animation: dg-cik .45s cubic-bezier(.3,.7,.4,1.4) backwards, dg-dalga 1.4s ease-in-out infinite, dg-isilti 1.1s ease-in-out infinite alternate; }
+.dg-tutamlar i:nth-child(2) { animation-delay: .1s, -.3s, 0s !important; } .dg-tutamlar i:nth-child(3) { animation-delay: .2s, -.6s, 0s !important; } .dg-tutamlar i:nth-child(4) { animation-delay: .15s, -.9s, 0s !important; }
+.dg-tutamlar i:nth-child(5) { animation-delay: .25s, -.5s, 0s !important; }
+@keyframes dg-cik { from { scale: 1 0; } }
+@keyframes dg-dalga { 0%, 100% { transform: skewX(-9deg); } 50% { transform: skewX(9deg); } }
+
+/* the animals: dimmed with the scene; eating they nibble, asleep the cat breathes */
+.dg-hayvan { position: absolute; z-index: 5; transition: filter .25s; pointer-events: none; }
+.dg-hayvan[data-h="giraffe"] { filter: brightness(1.05) saturate(.82) contrast(.93); }
+.dg-hayvan[data-h="cat"] { z-index: 7; }
+.dg[data-bitki] .dg-hayvan { filter: brightness(.62); }
+/* asleep: only the cat is sharp */
+.dg[data-kelime="sleep"] .dg-hayvan:not([data-h="cat"]) { filter: blur(1.8px) saturate(.85); }
+.dg-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.dg-ic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+.dg-ic img.acik { visibility: visible; }
+.isde[data-poz="2"]:not([data-h="cat"]) .dg-ic { animation: dg-kemir .34s ease-in-out infinite alternate; }
+.isde[data-poz="3"] .dg-ic { animation: dg-cigne .3s ease-in-out infinite alternate; }
+.isde[data-h="cat"][data-poz="2"] .dg-ic { animation: dg-nefes 2.8s ease-in-out infinite; }
+@keyframes dg-kemir { from { rotate: -.5deg; } to { rotate: .6deg; } }
+@keyframes dg-cigne { from { scale: 1 1; } to { scale: 1 .992; } }
+@keyframes dg-nefes { 0%, 100% { scale: 1 1; } 50% { scale: 1 1.03; } }
+.dg .ev-golge { z-index: 4; background: radial-gradient(ellipse at 50% 50%, rgba(50, 60, 20, .5) 0 25%, rgba(50, 60, 20, .24) 52%, rgba(50, 60, 20, 0) 72%); }
+.dg [data-g="cat"] { z-index: 4; }
+/* at the mouth: a soft light and small bits of green falling */
+.dg-kirinti { position: absolute; width: 0; height: 0; opacity: 0; }
+.isde[data-poz="2"] .dg-kirinti { opacity: 1; }
+.dg-kirinti::before { content: ''; position: absolute; z-index: -1; width: clamp(46px, 9vmin, 84px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 244, 170, .85), rgba(255, 226, 120, 0) 68%); animation: dg-isik .6s ease-in-out infinite alternate; }
+@keyframes dg-isik { from { opacity: .45; scale: .85; } to { opacity: 1; scale: 1.1; } }
+.dg-kirinti b { position: absolute; width: clamp(5px, 1.1vmin, 10px); aspect-ratio: 1.7; border-radius: 0 100% 0 100%; background: #86a93d; border: 1px solid #4c6420; }
+.isde[data-poz="2"] .dg-kirinti b { animation: dg-dus .8s ease-in infinite; }
+.dg-kirinti b:nth-child(2) { --x: 14px; animation-delay: -.2s !important; } .dg-kirinti b:nth-child(3) { --x: -4px; animation-delay: -.45s !important; } .dg-kirinti b:nth-child(4) { --x: 22px; animation-delay: -.6s !important; }
+.dg-kirinti b:nth-child(1) { --x: -14px; }
+@keyframes dg-dus { 0% { translate: 0 -6px; rotate: 0deg; opacity: 1; } 100% { translate: var(--x) 24px; rotate: 160deg; opacity: 0; } }
+/* z z Z: from the cat's head up to the right */
+.dg-zzz { position: absolute; left: 38%; top: 46%; opacity: 0; font: 900 clamp(20px, 4.4vmin, 38px)/1 Nunito, ui-rounded, system-ui, sans-serif; color: #e9fbff; -webkit-text-stroke: 5px #4a8fa0; paint-order: stroke fill; }
+.isde[data-poz="2"] .dg-zzz { opacity: 1; }
+.dg-zzz b { position: absolute; opacity: 0; }
+.isde[data-poz="2"] .dg-zzz b { animation: dg-zzz 2.7s ease-out infinite; }
+.dg-zzz b:nth-child(2) { animation-delay: .9s !important; } .dg-zzz b:nth-child(3) { animation-delay: 1.8s !important; }
+@keyframes dg-zzz { 0% { translate: 0 0; scale: .5; opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { translate: 1.5em -2.6em; scale: 1.15; opacity: 0; rotate: 12deg; } }
+
+.dg .ev-ad { right: auto; width: max-content; }
+.dg .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+/* the names over a bright meadow, with no dimming: a dark line round the letters, so both languages read clear (the owner, 23.12.2026) */
+.dg .ev-ad { -webkit-text-stroke: calc(var(--ev-ad) * .14) #4a2c16; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 5px rgba(50, 28, 10, .55); }
+.dg .ev-ad span { color: #fff6dc; }
+.dg .ev-ad.iki { flex-direction: column; gap: .06em; line-height: .9; }
+.dg .ev-ad.iki i { display: none; }
+/* waiting, they breathe */
+.dg-hayvan:not(.isde) .dg-ic { animation: dg-bekle 3s ease-in-out infinite; }
+.dg-hayvan[data-h="cat"]:not(.isde) .dg-ic { animation-duration: 2.5s; animation-delay: -1s; } .dg-hayvan[data-h="giraffe"]:not(.isde) .dg-ic { animation-duration: 3.4s; animation-delay: -2s; }
+@keyframes dg-bekle { 0%, 100% { scale: 1 1; } 50% { scale: 1 1.014; } }

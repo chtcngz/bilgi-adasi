@@ -1,0 +1,74 @@
+// English, Ada 8: the stories (Hikâyeyi Tamamla, app/english/hikaye-sorusu.js; see app/islands/english-1/hikayeler.js for the fields).
+// Progress is saved against a kare's position: only ever append.
+(window.englishHikayeler ||= {})['english-8'] = {
+  // Kitap Kulesi (Okul Eşyaları etap 3): the children build a tower of books, a notebook and a star eraser until it is taller than Efe; it falls, everything finds its owner, and they tidy up with the teacher. Pictures kule-1 … kule-10
+  kule: {
+    ad: 'Kitap Kulesi',
+    sahneler: [{ ad: 'Kule', simge: '📚' }, { ad: 'Devrildi!', simge: '⭐' }, { ad: 'Öğretmen', simge: '👩‍🏫' }],
+    kisiler: {
+      efe: { ad: 'Efe', avatar: 'avatar-efe', renk: '#cfe8ff' },
+      ela: { ad: 'Ela', avatar: 'avatar-ela', renk: '#ffe7a8' },
+      zeynep: { ad: 'Zeynep', avatar: 'avatar-zeynep', renk: '#fff0b8' },
+      ogretmen: { ad: 'Öğretmen', avatar: 'avatar-ogretmen', renk: '#e3f1d8' }
+    },
+    kareler: [
+      {"sahne": 0, "resim": "kule-1", "ust": {"kim": "zeynep", "soz": "How many books are there, Efe?"}, "alt": {"kim": "efe", "a": ["There are five.", "There are two.", "There are ten."]}, "b": "Efe eliyle kitapları gösteriyor: “There are five.” (Beş tane var.) Say bakalım: sarı, yeşil, mavi, kırmızı, kahverengi. İki ya da on değil, beş kitap."},
+      {"sahne": 0, "resim": "kule-2", "ust": {"kim": "ela", "soz": "Here is my notebook, Efe!"}, "alt": {"kim": "efe", "a": ["Thank you! It is very colourful!", "Thank you! It is very dirty!", "Thank you! It is very old!"]}, "b": "Efe deftere sevinçle uzanıyor: “Thank you! It is very colourful!” (Teşekkür ederim! Çok renkli!) Defter gökkuşağı gibi; kirli ya da eski değil."},
+      {"sahne": 0, "resim": "kule-3", "ust": {"kim": "efe", "soz": "Is this your eraser, Zeynep?"}, "alt": {"kim": "zeynep", "a": ["Yes, it is! It is a star.", "Yes, it is! It is a heart.", "Yes, it is! It is a circle."]}, "b": "Zeynep kendini gösteriyor: “Yes, it is! It is a star.” (Evet, benim! O bir yıldız.) Silginin beş köşesi var; kalp ya da daire değil."},
+      {"sahne": 0, "resim": "kule-4", "ust": {"kim": "zeynep", "soz": "Is it taller than the desk, Ela?"}, "alt": {"kim": "ela", "a": ["Yes, it is. It is taller than Efe!", "Yes, it is. It is shorter than Efe!", "No, it is not. It is taller than Efe!"]}, "b": "Ela şaşkın, kulenin tepesini gösteriyor: “Yes, it is. It is taller than Efe!” (Evet, öyle. Efe’den daha uzun!) Kule sırayı çoktan geçmiş, Efe’den de kısa değil."},
+      {"sahne": 1, "resim": "kule-5", "ust": {"kim": "zeynep", "soz": "Where is my eraser, Ela?"}, "alt": {"kim": "ela", "a": ["Look! It is on Efe’s head!", "Look! It is on Efe’s bag!", "Look! It is on Efe’s desk!"]}, "b": "Ela gülerek yukarıyı gösteriyor: “Look! It is on Efe’s head!” (Bak! Efe’nin başının üstünde!) Çantanın ya da sıranın üstünde silgi yok."},
+      {"sahne": 1, "resim": "kule-6", "ust": {"kim": "zeynep", "soz": "Whose notebook is that?"}, "alt": {"kim": "efe", "a": ["Ela’s notebook! It is under the window.", "Ela’s notebook! It is under the board.", "Ela’s notebook! It is under the desk."]}, "b": "Efe uzaktaki defteri gösteriyor: “Ela’s notebook! It is under the window.” (Ela’nın defteri! Pencerenin altında.) Tahtanın ya da sıranın altında defter yok."},
+      {"sahne": 1, "resim": "kule-7", "ust": {"kim": "ela", "soz": "Is this your pencil, Zeynep?"}, "alt": {"kim": "zeynep", "a": ["No, it is Efe’s pencil. My pencil is black.", "No, it is Efe’s pencil. My pencil is blue.", "No, it is Efe’s ruler. My pencil is black."]}, "b": "Zeynep Efe’yi gösterip kendi kalemini kaldırıyor: “No, it is Efe’s pencil. My pencil is black.” (Hayır, o Efe’nin kalemi. Benim kalemim siyah.) Zeynep’in elindeki kalem mavi değil; Ela’nın elindeki de cetvel değil."},
+      {"sahne": 2, "resim": "kule-8", "ust": {"kim": "ogretmen", "soz": "Whose books are these?"}, "alt": {"kim": "ela", "a": ["They are our books.", "They are our rulers.", "They are our erasers."]}, "b": "Ela elini göğsüne koyuyor: “They are our books.” (Onlar bizim kitaplarımız.) Yerdekiler cetvel ya da silgi değil, kitap."},
+      {"sahne": 2, "resim": "kule-9", "ust": {"kim": "ogretmen", "soz": "Whose eraser is this?"}, "alt": {"kim": "zeynep", "a": ["It is my eraser!", "It is my pencil!", "It is Ela’s eraser!"]}, "b": "Zeynep gülümseyip elini kendine götürüyor: “It is my eraser!” (O benim silgim!) Öğretmenin elindeki kalem değil, silgi; Ela’nın da değil, yıldız silgi Zeynep’in."},
+      {"sahne": 2, "resim": "kule-10", "ust": {"kim": "ela", "soz": "Here are our books!"}, "alt": {"kim": "ogretmen", "a": ["Thank you! You are very helpful!", "Thank you! You are very lazy!", "Thank you! You are very sleepy!"]}, "b": "Öğretmen çocuklara gülümsüyor: “Thank you! You are very helpful!” (Teşekkür ederim! Çok yardımseversiniz!) Çocuklar kitapları birlikte topluyor; tembel ya da uykulu değiller."}
+    ]
+  },
+  // Yeni Öğrenci (Okulu Gezelim etap 3): Selin's first day at Efe's school: she meets the teacher, sees the classroom, the library and the playground while Efe gets hungrier; he slips away and is found in the canteen with an apple for everyone. Pictures ogrenci-1 … ogrenci-10
+  ogrenci: {
+    ad: 'Yeni Öğrenci',
+    sahneler: [{ ad: 'Kapı', simge: '🏫' }, { ad: 'Sınıf', simge: '📖' }, { ad: 'Kütüphane', simge: '📚' }, { ad: 'Bahçe', simge: '🌳' }, { ad: 'Kantin', simge: '🍎' }],
+    kisiler: {
+      selin: { ad: 'Selin', avatar: 'avatar-selin', renk: '#e6dcff' },
+      efe: { ad: 'Efe', avatar: 'avatar-efe', renk: '#cfe8ff' },
+      ela: { ad: 'Ela', avatar: 'avatar-ela', renk: '#ffe7a8' },
+      zeynep: { ad: 'Zeynep', avatar: 'avatar-zeynep', renk: '#fff0b8' },
+      ogretmen: { ad: 'Öğretmen', avatar: 'avatar-ogretmen', renk: '#e3f1d8' }
+    },
+    kareler: [
+      {"sahne": 0, "resim": "ogrenci-1", "ust": {"kim": "ela", "soz": "This is our school! How do you feel, Selin?"}, "alt": {"kim": "selin", "a": ["I am very excited!", "I am very bored!", "I am very sleepy!"]}, "b": "Selin çantasının askılarını sıkıca tutmuş, gözleri parlıyor: “I am very excited!” (Çok heyecanlıyım!) Canı sıkkın ya da uykulu değil."},
+      {"sahne": 0, "resim": "ogrenci-2", "ust": {"kim": "efe", "soz": "This is my cousin, Selin. She is a new student."}, "alt": {"kim": "ogretmen", "a": ["Nice to meet you, Selin!", "See you soon, Selin!", "You are welcome, Selin!"]}, "b": "Öğretmen Selin’e elini uzatıyor: “Nice to meet you, Selin!” (Tanıştığımıza memnun oldum, Selin!) “See you soon!” ayrılırken, “You are welcome!” teşekküre karşılık söylenir."},
+      {"sahne": 0, "resim": "ogrenci-3", "ust": {"kim": "ogretmen", "soz": "How old are you, Selin?"}, "alt": {"kim": "selin", "a": ["I am nine years old.", "I am a student.", "I am very happy."]}, "b": "Selin yaşını söylüyor: “I am nine years old.” (Dokuz yaşındayım.) Öğretmen “How old are you?” (Kaç yaşındasın?) diye soruyor; öbür cevaplar yaşını söylemiyor."},
+      {"sahne": 1, "resim": "ogrenci-4", "ust": {"kim": "selin", "soz": "Whose desk is this?"}, "alt": {"kim": "zeynep", "a": ["It is my desk. My book is on the desk.", "It is my desk. My bag is on the desk.", "It is my desk. My ruler is on the desk."]}, "b": "Zeynep elini göğsüne koyuyor: “It is my desk. My book is on the desk.” (Bu benim sıram. Kitabım sıranın üstünde.) Sıranın üstündeki çanta ya da cetvel değil, kitap."},
+      {"sahne": 1, "resim": "ogrenci-5", "ust": {"kim": "efe", "soz": "I am hungry! Let’s eat!"}, "alt": {"kim": "ela", "a": ["No, Efe! This is our classroom.", "No, Efe! This is our library.", "No, Efe! This is our playground."]}, "b": "Ela gülerek Efe’yi durduruyor: “No, Efe! This is our classroom.” (Hayır, Efe! Burası bizim sınıfımız.) Tahta ve sıralar var: burası kütüphane ya da oyun alanı değil."},
+      {"sahne": 2, "resim": "ogrenci-6", "ust": {"kim": "selin", "soz": "Who are they, Ela?"}, "alt": {"kim": "ela", "a": ["They are our teachers.", "They are our students.", "They are our cousins."]}, "b": "Ela masada kitap okuyan iki öğretmeni tanıtıyor: “They are our teachers.” (Onlar bizim öğretmenlerimiz.) Masadakiler öğrenci ya da kuzen değil."},
+      {"sahne": 2, "resim": "ogrenci-7", "ust": {"kim": "selin", "soz": "Is there a lion in the library?"}, "alt": {"kim": "efe", "a": ["No, there is not! I am hungry!", "No, there is not! I am thirsty!", "No, there is not! I am sleepy!"]}, "b": "Efe karnını tutup gülüyor: “No, there is not! I am hungry!” (Hayır, yok! Karnım aç!) Gürleyen aslan değil, Efe’nin karnı; Efe susamış ya da uykulu değil."},
+      {"sahne": 3, "resim": "ogrenci-8", "ust": {"kim": "zeynep", "soz": "This is our playground, Selin!"}, "alt": {"kim": "selin", "a": ["It is very big! Let’s run!", "It is very big! Let’s swim!", "It is very big! Let’s sleep!"]}, "b": "Selin koşmaya hazır: “It is very big! Let’s run!” (Çok büyük! Haydi koşalım!) Oyun alanında havuz yok, uyku vakti de değil."},
+      {"sahne": 3, "resim": "ogrenci-9", "ust": {"kim": "zeynep", "soz": "Where is Efe?"}, "alt": {"kim": "ela", "a": ["He is in the canteen. Let’s go!", "He is in the classroom. Let’s go!", "He is in the library. Let’s go!"]}, "b": "Ela pencereden el sallayan Efe’yi gösteriyor: “He is in the canteen. Let’s go!” (O kantinde. Haydi gidelim!) Efe sınıfta ya da kütüphanede değil; arkasında yemek tezgâhı ve masalar var."},
+      {"sahne": 4, "resim": "ogrenci-10", "ust": {"kim": "selin", "soz": "Whose apples are these, Efe?"}, "alt": {"kim": "efe", "a": ["They are our apples. Let’s eat!", "They are our pears. Let’s eat!", "They are our eggs. Let’s eat!"]}, "b": "Efe kollarını arkadaşlarına açıyor: “They are our apples. Let’s eat!” (Onlar bizim elmalarımız. Haydi yiyelim!) Tabakta dört elma var, herkese bir tane; armut ya da yumurta değil."}
+    ]
+  },
+  // Küçük Öğretmen (Sınıfta etap 3): Ela plays the teacher in big red glasses; Efe takes every order the funny way, until the real teacher comes in with cookies and sits down as a student; then it is Efe’s turn. Pictures ogretmencilik-1 … ogretmencilik-10
+  ogretmencilik: {
+    ad: 'Küçük Öğretmen',
+    sahneler: [{ ad: 'Yoklama', simge: '👓' }, { ad: 'Ders', simge: '📖' }, { ad: 'Öğretmen', simge: '🍪' }],
+    kisiler: {
+      efe: { ad: 'Efe', avatar: 'avatar-efe', renk: '#cfe8ff' },
+      ela: { ad: 'Ela', avatar: 'avatar-ela', renk: '#ffe7a8' },
+      zeynep: { ad: 'Zeynep', avatar: 'avatar-zeynep', renk: '#fff0b8' },
+      ogretmen: { ad: 'Öğretmen', avatar: 'avatar-ogretmen', renk: '#e3f1d8' }
+    },
+    kareler: [
+      {"sahne": 0, "resim": "ogretmencilik-1", "ust": {"kim": "zeynep", "soz": "What are you wearing, Ela?"}, "alt": {"kim": "ela", "a": ["I am wearing big glasses. I am your teacher!", "I am wearing big shoes. I am your teacher!", "I am wearing big trousers. I am your teacher!"]}, "b": "Ela gözlüğünü iki eliyle tutuyor: “I am wearing big glasses. I am your teacher!” (Büyük bir gözlük takıyorum. Ben senin öğretmeninim!) Büyük olan ayakkabısı ya da pantolonu değil, kırmızı gözlüğü."},
+      {"sahne": 0, "resim": "ogretmencilik-2", "ust": {"kim": "efe", "soz": "Whose chair is this?"}, "alt": {"kim": "ela", "a": ["It is the teacher’s chair. Stand up, Efe!", "It is the teacher’s chair. Sit down, Efe!", "It is the teacher’s bed. Stand up, Efe!"]}, "b": "Ela sandalyeyi gösteriyor: “It is the teacher’s chair. Stand up, Efe!” (O, öğretmenin sandalyesi. Ayağa kalk, Efe!) Efe zaten oturuyor, onun için “Sit down!” denmez; “bed” de yatak demek."},
+      {"sahne": 0, "resim": "ogretmencilik-3", "ust": {"kim": "ela", "soz": "How many students are there?"}, "alt": {"kim": "zeynep", "a": ["There is one student. Efe is under the desk!", "There is one student. Efe is on the desk!", "There is one student. Efe is under the window!"]}, "b": "Zeynep gülerek Efe’yi gösteriyor: “There is one student. Efe is under the desk!” (Bir öğrenci var. Efe sıranın altında!) Efe sıranın üstünde ya da pencerenin altında değil."},
+      {"sahne": 1, "resim": "ogretmencilik-4", "ust": {"kim": "ela", "soz": "Listen, Efe! What are you doing?"}, "alt": {"kim": "efe", "a": ["I am listening! The book is sleeping!", "I am eating! The book is sleeping!", "I am drawing! The book is sleeping!"]}, "b": "Efe kitabı kulağına dayamış: “I am listening! The book is sleeping!” (Dinliyorum! Kitap uyuyor!) Efe bir şey yemiyor, resim de çizmiyor."},
+      {"sahne": 1, "resim": "ogretmencilik-5", "ust": {"kim": "zeynep", "soz": "Look! Efe is sleeping!"}, "alt": {"kim": "ela", "a": ["Open your eyes, Efe! Do not sleep!", "Open your eyes, Efe! Do not run!", "Open your eyes, Efe! Do not eat!"]}, "b": "Ela kendi gözünü gösteriyor: “Open your eyes, Efe! Do not sleep!” (Gözlerini aç, Efe! Uyuma!) Efe koşmuyor, yemek de yemiyor; sandalyesinde uyuyor."},
+      {"sahne": 1, "resim": "ogretmencilik-6", "ust": {"kim": "efe", "soz": "Look, Ela! I am a good student!"}, "alt": {"kim": "ela", "a": ["Do not write on your hand, Efe!", "Do not write on your face, Efe!", "Do not write on your chair, Efe!"]}, "b": "Ela telaşla Efe’nin elini gösteriyor: “Do not write on your hand, Efe!” (Eline yazma, Efe!) Mavi yazılar Efe’nin yüzünde ya da sandalyesinde değil, elinde."},
+      {"sahne": 1, "resim": "ogretmencilik-7", "ust": {"kim": "ela", "soz": "Is that a circle, Efe?"}, "alt": {"kim": "efe", "a": ["No! I am drawing a cookie!", "No! I am drawing a cake!", "No! I am drawing a banana!"]}, "b": "Efe gülerek karnını tutuyor: “No! I am drawing a cookie!” (Hayır! Bir kurabiye çiziyorum!) Defterdeki yuvarlak şey pasta ya da muz değil, çikolata parçalı bir kurabiye."},
+      {"sahne": 2, "resim": "ogretmencilik-8", "ust": {"kim": "ogretmen", "soz": "Hello! Who is the teacher?"}, "alt": {"kim": "ela", "a": ["I am the teacher! Sit down, please!", "I am the student! Sit down, please!", "I am the teacher! Stand up, please!"]}, "b": "Ela bir elini göğsüne koymuş, öbürüyle boş yeri gösteriyor: “I am the teacher! Sit down, please!” (Öğretmen benim! Otur, lütfen!) Ela bugün öğrenci değil; öğretmen de zaten ayakta, ona “Stand up!” denmez."},
+      {"sahne": 2, "resim": "ogretmencilik-9", "ust": {"kim": "ogretmen", "soz": "Look! I am a student, too!"}, "alt": {"kim": "ela", "a": ["Do not eat in the classroom, please!", "Do not sleep in the classroom, please!", "Do not draw in the classroom, please!"]}, "b": "Ela parmağını kaldırıyor: “Do not eat in the classroom, please!” (Sınıfta yemek yeme, lütfen!) Öğretmen uyumuyor, resim de çizmiyor; elinde ısırılmış bir kurabiye var."},
+      {"sahne": 2, "resim": "ogretmencilik-10", "ust": {"kim": "ela", "soz": "You are the teacher, Efe!"}, "alt": {"kim": "efe", "a": ["Stand up, Ela! Let’s eat in the canteen!", "Stand up, Ela! Let’s sleep in the canteen!", "Stand up, Ela! Let’s swim in the canteen!"]}, "b": "Gözlük şimdi Efe’de, elinde de kurabiyeler var: “Stand up, Ela! Let’s eat in the canteen!” (Ayağa kalk, Ela! Haydi kantinde yiyelim!) Kantinde uyunmaz, yüzülmez de."}
+    ]
+  }
+};

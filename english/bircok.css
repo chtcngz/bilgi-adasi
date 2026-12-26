@@ -1,0 +1,55 @@
+/* Bir mi, Çok mu? (app/english/bircok.js; Ada 7 · Kural İstasyonu, 2. etap). The room's look is oturma.css's (.ot), the Kural Kartı yakin.css's (.yk); here only its own. Layers, from the
+   back: 4 what stands next to the sofa, 5 the sofa, 6 on it, 7 under the table, 8 the table, 9 on it and next to it, 10 the basket, 11 in it, 12 its front. Animations always play. */
+.bc .ev-sahne { cursor: default; }
+.bc-esya, .bc-sey { position: absolute; pointer-events: none; }
+.bc-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.bc-esya img, .bc-sey img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bc-esya[data-k="sofa"] { z-index: 5; } .bc-esya[data-k="table"] { z-index: 8; } .bc-esya[data-k="basket"] { z-index: 10; } .bc-esya[data-k="sepet-on"] { z-index: 12; }
+.bc-esya[data-k="sofa"] .bc-ic { transform: scaleX(-1); }
+.bc-esya[data-k="sofa"]::before { content: ''; position: absolute; left: 0; width: 98%; bottom: -3%; height: 20%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 52, 22, .42), rgba(92, 52, 22, 0)); }
+.bc-esya[data-k="basket"]::before { content: ''; position: absolute; left: 4%; width: 94%; bottom: -5%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 52, 22, .5), rgba(92, 52, 22, 0)); }
+/* the basket comes only with what is in it */
+.bc-esya:is([data-k="basket"], [data-k="sepet-on"]) { opacity: 0; transition: opacity .2s; } .bc.sepetli .bc-esya { opacity: 1; }
+
+.bc-sey { visibility: hidden; z-index: 9; }
+.bc-sey.var { visibility: visible; }
+.bc-sey[data-yer="nextto-sofa"] { z-index: 4; } .bc-sey[data-yer="on-sofa"] { z-index: 6; } .bc-sey[data-yer^="under"] { z-index: 7; } .bc-sey[data-yer^="in"] { z-index: 11; }
+.bc-sey .sevinc { opacity: 0; } .bc-sey.mutlu .sevinc { opacity: 1; } .bc-sey.mutlu:not([data-ne="ball"], [data-ne="lamp"]) .dur { opacity: 0; }
+.bc-golge { position: absolute; left: 10%; width: 80%; bottom: -4%; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 52, 22, .5), rgba(92, 52, 22, 0)); }
+.bc-sey[data-yer^="in"] .bc-golge { display: none; } .bc-sey[data-ne="bird"] .bc-golge { left: 4%; width: 66%; }
+/* the lamps come on */
+.bc-sey[data-ne="lamp"]::before { content: ''; position: absolute; left: -70%; width: 240%; top: -32%; aspect-ratio: 1; border-radius: 50%; opacity: 0; transition: opacity .45s; background: radial-gradient(closest-side, rgba(255, 226, 130, .9), rgba(255, 214, 110, .45) 40%, rgba(255, 210, 110, 0)); }
+.bc-sey[data-ne="lamp"].mutlu::before { opacity: 1; }
+/* counted: its number over it */
+.bc-sayi { position: absolute; left: 50%; top: 0; translate: -50% -70%; min-width: 1.5em; height: 1.5em; border: 2px solid #fff; border-radius: 50%; background: #0b7285; color: #fff; font: 900 clamp(18px, 2.8vmin, 26px)/1.5em Nunito, sans-serif; text-align: center; opacity: 0; box-shadow: 0 2px 6px rgba(60, 35, 15, .35); }
+.bc-sey.sayildi .bc-sayi { opacity: 1; animation: bc-say .35s cubic-bezier(.3, .7, .4, 1.5); }
+@keyframes bc-say { from { scale: .2; } }
+.bc-sey.sayildi .bc-ic { filter: drop-shadow(0 0 2px #fffbe8) drop-shadow(0 0 8px #ffe27a); }
+
+/* the sentence, in a pill under the bar; a tap says it. On a narrow phone it may take two lines */
+.bc-yazi { position: absolute; z-index: 13; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 50px); translate: -50% 0; width: max-content; max-width: calc(100% - 20px); box-sizing: border-box; margin: 0; padding: 5px 16px 6px; border: 2px solid #8a6a3f; border-radius: 18px;
+  background: #fffdf8; color: #4a2c16; box-shadow: 0 3px 8px rgba(60, 35, 15, .22); cursor: pointer; font: 900 clamp(20px, 2.9vmin, 30px)/1.22 Nunito, ui-rounded, system-ui, sans-serif; text-align: center; text-wrap: balance; }
+.bc-yazi b { color: #0b7285; font-weight: 900; white-space: nowrap; }
+.bc-yazi b.bos { display: inline-block; width: 4.7em; height: 1.1em; box-sizing: border-box; vertical-align: -.2em; border: 2px dashed #b39a72; border-radius: 9px; background: #f6eeda; }
+.bc-yazi small { margin-left: 4px; font-size: .76em; font-weight: 800; color: #7a5a3c; white-space: nowrap; }
+@media (max-width: 760px) { .bc-yazi small { display: block; margin: 0; } }
+.bc.ub-bekle .bc-yazi { visibility: hidden; }
+.bc.alcak .bc-yazi { padding: 2px 12px 3px; font-size: 18px; top: 54px; }
+/* a phone sideways: the lamps reach up to the bar, the sentence stands left of them over the empty table */
+.bc.alcak[data-ne="lamp"] .bc-yazi { left: 12px; translate: none; } .bc.alcak[data-ne="lamp"] .bc-yazi small { display: block; margin: 0; }
+.bc.alcak[data-ne="bird"] .bc-yazi { left: auto; right: 64px; translate: none; } .bc.alcak[data-ne="bird"] .bc-yazi small { display: block; margin: 0; }
+.bc .ev-dugme.sondu { opacity: .5; }
+.bc .ev-dugmeler { display: flex; justify-content: center; max-width: 560px; width: 100%; margin-inline: auto; } .bc .ev-dugme { flex: 1 1 0; width: auto; }
+
+/* the Kural Kartı: one beside two */
+.bc .yk-ornekler { grid-template-columns: repeat(4, 1fr); }
+.bc .yk-ornek { background: linear-gradient(#fbf1da 62%, #e6c391 62%); }
+.bc .yk-resim { height: clamp(56px, 11vh, 100px); }
+.bc .yk-ornek[data-k="ball"] img { height: 66%; }
+/* darker than on white: it stands on the brown floor */
+.bc .yk-ornek b { color: #064a57; } .bc .yk-ornek { color: #3d2210; }
+.bc-soz { font-size: clamp(15px, 2.1vh, 20px); text-wrap: balance; }
+@media (max-aspect-ratio: 1/1) and (max-width: 560px) { .bc .yk-ornekler { grid-template-columns: 1fr 1fr; } }
+
+.en-renk.bc-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff6e2, #e9cf9f); }
+.bc-rozet img { position: absolute; bottom: 20%; left: 8%; width: 46%; } .bc-rozet img + img { left: 46%; width: 48%; }

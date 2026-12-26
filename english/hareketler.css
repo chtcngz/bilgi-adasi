@@ -1,0 +1,32 @@
+/* Hayvanlar Harekette (app/english/hareketler.js; Ada 6 · Hareketler, 1. etap). The look is evde.css's (.ev); here only its own layers,
+   back to front: 2 the shadows, 3 the horse and the bird on its bush, 4 the duck and the monkey, 5 the rabbit, 7 the bird in the air. The
+   moves are drawn by the script, frame by frame. Animations always play. */
+/* depth (the layers: sahne.js, evde.css): all of it but the corner plants and the names is in one layer; it stands still. The haze goes while an
+   animal moves */
+.hk-dunya { position: absolute; inset: 0; z-index: 2; }
+.hk-hayvan { filter: var(--pus, none); transition: filter .4s; }
+.hk .hk-hayvan.isde { filter: none; }
+.hk-hayvan { position: absolute; z-index: 4; pointer-events: none; will-change: transform; }
+.hk-hayvan[data-k="run"], .hk-hayvan[data-k="fly"] { z-index: 3; }
+.hk-hayvan[data-k="jump"] { z-index: 5; }
+.hk-hayvan[data-k="fly"].isde { z-index: 7; }
+.hk-hayvan img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+.hk-hayvan img.acik { visibility: visible; }
+.hk .ev-golge { transition: none; background: radial-gradient(ellipse at 50% 50%, rgba(50, 60, 20, .5) 0 25%, rgba(50, 60, 20, .24) 52%, rgba(50, 60, 20, 0) 72%); }
+.hk .ev-golge.halka { background: radial-gradient(ellipse, rgba(30, 90, 130, .3) 0 30%, rgba(30, 90, 130, 0) 62%); }
+.hk .ev-ad { right: auto; width: max-content; }
+.hk.yazili .ev-ad { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+/* the names over a bright meadow, with no dimming: a dark line round the letters, so both languages read clear (the owner, 23.12.2026) */
+.hk .ev-ad { -webkit-text-stroke: calc(var(--ev-ad) * .14) #4a2c16; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 5px rgba(50, 28, 10, .55); }
+.hk .ev-ad span { color: #fff6dc; }
+/* waiting in its place, an animal breathes; its feet stay where they are */
+.hk-hayvan:not(.isde) img { transform-origin: 50% var(--ayak, 100%); animation: hk-nefes 3s ease-in-out infinite; }
+.hk-hayvan[data-k="fly"]:not(.isde) img { animation-duration: 2.3s; } .hk-hayvan[data-k="climb"]:not(.isde) img { animation-duration: 2.7s; animation-delay: -1.2s; } .hk-hayvan[data-k="jump"]:not(.isde) img { animation-duration: 2.5s; animation-delay: -.7s; }
+@keyframes hk-nefes { 0%, 100% { scale: 1 1; } 50% { scale: 1 1.018; } }
+/* what a move leaves behind (6: over the animals, under the bird in the air): water drops, dust, grass, leaves; each flies by the script */
+.hk-efekt { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.hk-efekt i { position: absolute; left: 0; top: 0; opacity: 0; }
+.hk-efekt .su { border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, #bfe6f7 45%, #6db9de); border: 1px solid #4d9cc4; }
+.hk-efekt .toz { border-radius: 50%; background: radial-gradient(circle, #e2c48c, rgba(196, 160, 100, .75) 50%, rgba(196, 160, 100, 0) 76%); }
+.hk-efekt .cimen { border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #a9ca55, #6f9434); border: 1px solid #4c6420; }
+.hk-efekt .yaprak { border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #9cc04b, #739a3a); border: 1px solid #3d451c; }

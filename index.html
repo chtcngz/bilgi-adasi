@@ -1,0 +1,179 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keşif Limanı · Bilgi Adası</title><meta name="surum" content="0.574.0 · 26.12.2026 21:24"><link rel="stylesheet" href="core/css/base.css?v=18"><link rel="stylesheet" href="core/css/harita.css?v=12"><link rel="stylesheet" href="core/css/genel-kultur-harita-yeni.css?v=27"><link rel="stylesheet" href="islands/elif-ba/style.css?v=31"><link rel="stylesheet" href="islands/elif-ba/games/listening.css?v=7"><link rel="stylesheet" href="islands/elif-ba/games/bridge.css?v=2"><link rel="stylesheet" href="islands/elif-ba/games/arcade.css?v=5"><link rel="stylesheet" href="core/css/quiz.css?v=17"><link rel="stylesheet" href="core/css/akvaryum.css?v=9"><link rel="stylesheet" href="core/css/ebeveyn.css?v=4"><link rel="stylesheet" href="islands/genel-kultur/gk-tasarim.css?v=7"><link rel="stylesheet" href="islands/genel-kultur/style.css?v=9"><link rel="stylesheet" href="islands/genel-kultur/analog-saat-tema.css?v=9"><link rel="stylesheet" href="islands/genel-kultur/dijital-saat-tema.css?v=3"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/dijital-saat/dijital-saat-kasa.webp"><link rel="stylesheet" href="islands/zaman-kesif/style.css?v=13"><link rel="stylesheet" href="islands/zaman-kesif/yonler-harita-tema.css?v=4"><link rel="stylesheet" href="islands/zaman-kesif/paralar-ve-olcme-tema.css?v=4"><link rel="stylesheet" href="islands/zaman-kesif/takvim-tema.css?v=3"><link rel="stylesheet" href="islands/zaman-kesif/mevsimler-tema.css?v=2"><link rel="stylesheet" href="islands/zaman-kesif/romen-rakamlari-tema.css?v=2"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/analog-saat/analog-saat-kadran-ahsap.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/paralar-ve-olcme/sahne-carsi.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/takvim/sahne-rasathane.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/takvim/takvim-cerceve.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/mevsimler/mevsim-carki.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/mevsimler/sahneler/sahne-ilkbahar.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/romen-rakamlari/sahne-medrese.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/yonler-ve-harita/pusula-cerceve.webp"><link rel="preload" as="image" type="image/webp" href="assets/images/genel-kultur/yonler-ve-harita/sahne-deniz.webp"><link rel="stylesheet" href="core/css/bilgi-adasi-ortak-ui.css?v=7"><link rel="stylesheet" href="core/css/genel-tema-iyilestirme.css?v=3"><link rel="stylesheet" href="core/css/liman-giris-tema.css?v=25"><link rel="preload" as="image" type="image/webp" href="assets/images/liman/ui/logo-bilgi-adasi.webp"><script>/* webOS TV (the browser, or the package: webos/tv/tv-once.js adds html.tv first): the harbour's endless loops stop (core/css/liman-giris-tema.css) */(function(){var d=document.documentElement;if(d.classList.contains("tv")||/web0s|webos|smarttv|netcast/i.test(navigator.userAgent)){d.classList.add("perf-lite","is-webos");}})();</script></head><body>
+<header class="ba-wood-header"><div class="brand"><img class="brand-logo" src="assets/images/liman/ui/logo-bilgi-adasi.webp" width="512" height="512" alt="" decoding="async" loading="eager"><span class="brand-text">Bilgi Adası</span></div><div class="head-right"><button id="player" aria-haspopup="dialog">Oyuncu seç</button><div id="game-tools" hidden><button id="open-stats" aria-haspopup="dialog">İstatistikler</button><span id="stars">⭐ 0 yıldız</span></div><button id="aquarium-button" aria-haspopup="dialog" hidden></button><button id="sound" class="ba-icon-btn" aria-label="Sesi aç" aria-pressed="false">♫</button><button type="button" id="ust-ebeveyn" class="ba-icon-btn" aria-label="Ebeveyn Paneli" title="Ebeveyn Paneli"><img src="assets/images/liman/ui/ikon-ebeveyn.webp" width="128" height="128" alt="" decoding="async" loading="eager"></button><button id="settings-button" class="ba-icon-btn" aria-label="Ayarlar" title="Ayarlar" aria-haspopup="dialog" hidden>⚙</button></div></header>
+<main>
+<section id="catalog" hidden aria-labelledby="catalog-title">
+  <div class="harbor-heading">
+    <span id="catalog-grade" class="grade"></span>
+    <h1 id="catalog-title" tabindex="-1">Keşif <em>Limanı</em></h1>
+    <p id="catalog-greeting" class="greeting"></p>
+  </div>
+  <button id="aquarium-card" class="ak-card" aria-haspopup="dialog" hidden></button>
+  <div id="kesif" class="kesif" hidden><div id="kesif-map" class="kh-map"></div><div id="kesif-panel" class="kh-panel" hidden></div></div>
+  <div class="game-grid" id="game-grid">
+    <button id="elif-card" class="catalog-card" data-grades="Okul öncesi|1. sınıf|2. sınıf|3. sınıf|4. sınıf" data-akvaryum hidden>
+      <img class="ba-koy-art" src="assets/images/liman/koyler/koy-elif-ba.webp" width="512" height="512" loading="eager" decoding="async" alt="">
+      <span class="catalog-caption"><span><small>Kur’an harfleri</small><strong>Elif Ba Adası</strong></span><span class="card-arrow" aria-hidden="true">▶</span></span>
+    </button>
+  </div>
+  <p id="empty-catalog" hidden>Bu yaş aralığında henüz oyun eklenmemiş.</p>
+  <!-- The bays of Keşif Haritası (core/js/harita.js): which grades see each one, and that it fills the aquarium. -->
+  <div hidden>
+    <span id="multiplication-card" data-koy data-akvaryum data-grades="2. sınıf|3. sınıf|4. sınıf"></span>
+    <span id="mat-card" data-koy data-akvaryum data-grades="4. sınıf"></span>
+    <span id="turkce-card" data-koy data-akvaryum data-grades="4. sınıf"></span>
+    <span id="din-card" data-koy data-akvaryum data-grades="4. sınıf"></span>
+    <span id="fen-card" data-koy data-akvaryum data-grades="4. sınıf"></span>
+    <span id="sosyal-card" data-koy data-akvaryum data-grades="4. sınıf"></span>
+    <span id="genel-card" data-koy data-akvaryum data-grades="2. sınıf|3. sınıf|4. sınıf"></span>
+  </div>
+</section>
+<section id="elif-view" hidden aria-labelledby="elif-title">
+  <nav class="elif-nav"><button id="elif-back" class="btn-back">Keşif Limanı</button><span id="elif-shells"></span></nav>
+  <div id="elif-hub">
+    <div class="elif-hero"><div><h1 id="elif-title" tabindex="-1">Elif Ba <em>Adası</em></h1><p>Minik kaplumbağayla Kur’an harflerini tanı, sesinden bul ve okumayı öğren.</p></div></div>
+    <button id="elif-next-step" class="elif-action elif-next-step" hidden></button>
+    <p id="elif-done" class="elif-done" hidden>🎉 Yolun sonuna geldin! Elif Ba’nın bütün koylarını bitirdin.</p>
+    <p id="elif-hub-note" class="elif-hub-note" role="status"></p>
+    <button id="elif-aquarium-open" class="elif-aquarium-card"></button>
+    <h2 class="elif-h">Yolculuk</h2>
+    <div id="elif-map" class="elif-map"></div>
+  </div>
+  <div id="elif-section" hidden>
+    <div class="elif-section-head"><button id="elif-up" class="btn-back" aria-label="Yola dön">Yol</button><h2 id="elif-section-title" tabindex="-1"></h2><span id="elif-section-count"></span></div>
+    <p id="elif-guide" class="elif-guide" data-cue></p>
+    <div id="elif-cards" class="elif-cards" data-cue></div>
+    <p id="elif-note" role="status"></p>
+    <div class="elif-toolbar"><button id="elif-play" class="elif-action">▶ Oyna</button></div>
+  </div>
+</section>
+<dialog id="mat-game" class="soru-game" aria-labelledby="mat-prompt"><button id="mat-close" class="soru-close btn-round" aria-label="Haritaya dön"></button><div id="mat-stage" class="soru-stage"></div></dialog>
+<dialog id="din-game" class="soru-game" aria-labelledby="din-prompt"><button id="din-close" class="soru-close btn-round" aria-label="Haritaya dön"></button><div id="din-stage" class="soru-stage"></div></dialog>
+<dialog id="turkce-game" class="soru-game" aria-labelledby="turkce-prompt"><button id="turkce-close" class="soru-close btn-round" aria-label="Haritaya dön"></button><div id="turkce-stage" class="soru-stage"></div></dialog>
+<dialog id="fen-game" class="soru-game" aria-labelledby="fen-prompt"><button id="fen-close" class="soru-close btn-round" aria-label="Haritaya dön"></button><div id="fen-stage" class="soru-stage"></div></dialog>
+<dialog id="sosyal-game" class="soru-game" aria-labelledby="sosyal-prompt"><button id="sosyal-close" class="soru-close btn-round" aria-label="Haritaya dön"></button><div id="sosyal-stage" class="soru-stage"></div></dialog>
+<dialog id="genel-game" class="soru-game saat-game" aria-labelledby="genel-prompt"><button id="genel-close" class="soru-close btn-round" aria-label="Haritaya dön"></button><div id="genel-stage" class="soru-stage"></div></dialog>
+<dialog id="kesif-game" aria-labelledby="kz-ad"><div class="kz-head"><h2 id="kz-ad"></h2><span class="kz-sayac"><span id="kz-seri"></span><span id="kz-ilerleme"></span></span><button type="button" id="kz-defter-ac" class="kz-defter-ac" aria-label="Keşif Defteri" title="Keşif Defteri"></button><button type="button" id="kz-kapat" class="soru-close btn-round" aria-label="Haritaya dön"></button></div><div id="kz-ders" hidden></div><div id="kz-oyun"><div id="kz-asama" class="kz-asama-wrap" hidden></div><div id="kz-sahne" class="kz-world"><div id="kz-arka"></div><div id="kz-alan"></div></div><div class="kz-mission"><span id="kz-rehber" aria-hidden="true"></span><button type="button" id="kz-dinle" class="kz-dinle" aria-label="Görevi dinle"></button><h3 id="kz-gorev"></h3></div><div id="kz-aletler"></div><p id="kz-mesaj" class="kz-mesaj" role="status"></p></div><section id="kz-defter" hidden><p id="kz-defter-ozet"></p><div id="kz-defter-icerik"></div></section></dialog>
+<dialog id="elif-game" aria-labelledby="elif-prompt"><button id="elif-close" class="btn-round" aria-label="Adacığa dön"></button><div id="elif-stage" data-cue></div></dialog>
+<dialog id="elif-rain" aria-label="Harf Yağmuru"></dialog>
+
+<dialog id="elif-bridge" aria-label="Cam Köprü"></dialog><dialog id="elif-arcade" aria-label="Oyun"></dialog><dialog id="elif-pick" aria-labelledby="elif-pick-title"></dialog>
+<dialog id="akvaryum" aria-label="Akvaryum"></dialog>
+</main>
+<nav class="ba-mobile-tabbar" aria-label="Keşif Limanı"><button type="button" id="tab-harita" class="ba-tab" aria-current="page"><img src="assets/images/liman/ui/ikon-harita.webp" width="128" height="128" alt="" decoding="async"><span>Harita</span></button><button type="button" id="tab-akvaryum" class="ba-tab"><img src="assets/images/liman/ui/ikon-akvaryum.webp" width="128" height="128" alt="" decoding="async"><span>Akvaryum</span></button><button type="button" id="tab-oduller" class="ba-tab"><img src="assets/images/liman/ui/ikon-oduller.webp" width="128" height="128" alt="" decoding="async"><span>Ödüller</span></button></nav>
+<dialog id="game" aria-labelledby="gameTitle"><button id="close" class="btn-round" aria-label="Haritaya dön"></button><button class="secondary" id="switch-game">Oyuncu değiştir</button><div id="stage"></div></dialog><dialog id="stats" aria-labelledby="stats-title">
+  <div class="stats-heading"><h2 id="stats-title">İstatistikler</h2><button id="close-stats" aria-label="İstatistikleri kapat">×</button></div>
+  <div id="stats-content"></div>
+</dialog>
+<dialog id="profiles" class="lg-giris" aria-labelledby="profiles-title">
+  <div class="welcome" aria-hidden="true"><img class="lg-logo" src="assets/images/liman/ui/logo-bilgi-adasi.webp" width="512" height="512" alt="" decoding="async" loading="eager"></div>
+  <div class="lg-kart ba-parchment-card">
+  <p class="welcome-eyebrow">Bilgi Adası’na hoş geldin!</p>
+  <h2 id="profiles-title">Kim keşfe çıkıyor?</h2>
+  <div id="players"></div>
+  <form id="register" hidden>
+    <label>Oyuncunun adı<input id="player-name" required maxlength="32" autocomplete="off" enterkeyhint="done" placeholder="Kaptanın adı"></label>
+    <fieldset class="grades"><legend>Sınıf</legend><div id="grade-choices"></div></fieldset>
+    <fieldset class="lg-ikonlar"><legend>Oyuncu ikonu</legend><div id="icons"></div></fieldset>
+    <button class="primary ba-btn-primary" data-cue>Kaydet ve keşfet</button>
+    <button type="button" class="secondary ba-btn-secondary" id="cancel-register">Vazgeç</button>
+  </form>
+  <form id="join" hidden>
+    <p class="join-hint">Diğer cihazdaki <b>Ayarlar → Oyuncu</b> kodunu yaz; tüm ilerlemen bu cihaza gelsin.</p>
+    <label class="lg-kod">Kaptan kodu<span class="lg-kod-kutu"><img src="assets/images/liman/ui/ikon-anahtar.webp" width="128" height="128" alt="" decoding="async" loading="eager"><input id="join-code" required maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ABCD-EFGH"></span></label>
+    <p id="join-note" class="set-note" role="status"></p>
+    <button class="primary ba-btn-primary" data-cue><span aria-hidden="true">⬇</span> Oyuncuyu getir</button>
+    <button type="button" class="secondary ba-btn-secondary" id="cancel-join">Vazgeç</button>
+  </form>
+  </div>
+  <div class="lg-giris-alt">
+  <button type="button" id="add-player" class="ba-btn-primary"><span aria-hidden="true">＋</span> Yeni oyuncu ekle</button>
+  <button type="button" id="join-player" class="join-link ba-btn-secondary"><img src="assets/images/liman/ui/ikon-anahtar.webp" width="128" height="128" alt="" decoding="async" loading="eager"> Oyuncu kodum var</button>
+  </div>
+  <!-- the parent button stands in the top corner (liman-giris-tema.css); last in the order so the players get the first focus -->
+  <button type="button" id="ebeveyn-giris" class="ebeveyn-giris"><img src="assets/images/liman/ui/ikon-ebeveyn.webp" width="128" height="128" alt="" decoding="async" loading="eager"><span>Ebeveyn girişi</span></button>
+  <p class="app-version"></p>
+</dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="stats-heading"><h2 id="settings-title">Ayarlar</h2><button id="close-settings" aria-label="Ayarları kapat">×</button></div>
+  <div class="set-tabs" role="tablist" aria-label="Ayar bölümleri">
+    <button role="tab" id="tab-player" aria-controls="panel-player" aria-selected="true"><span aria-hidden="true">🧒</span> Oyuncu</button>
+    <button role="tab" id="tab-sound" aria-controls="panel-sound" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔊</span> Ses</button>
+    <button role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1"><span aria-hidden="true">🗺️</span> İlerleme</button>
+  </div>
+  <div id="panel-player" class="set-panel" role="tabpanel" aria-labelledby="tab-player"><form id="edit-player">
+    <div class="set-who"><span id="edit-face" class="player-face" aria-hidden="true"></span><div><strong id="edit-title"></strong><small>Oyuncu bilgilerini düzenle</small></div></div>
+    <label class="set-field">Ad<input id="edit-name" name="name" required maxlength="32" autocomplete="off"></label>
+    <fieldset class="grades"><legend>Sınıf</legend><div id="edit-grades" class="grade-choices"></div></fieldset>
+    <fieldset><legend>İkon</legend><div id="edit-icons" class="icon-choices"></div></fieldset>
+    <button class="primary">Değişiklikleri kaydet</button>
+    <p id="edit-note" class="set-note" role="status"></p>
+    <div class="set-code"><div><strong>🔑 Oyuncu kodu</strong><small>Başka bir cihazda aynı ilerlemeyle devam etmek için bu kodu kullan (yalnızca güvendiğin kişilerle paylaş).</small></div><div class="set-code-row"><code id="edit-code"></code><button type="button" class="secondary" id="copy-code"><span aria-hidden="true">📋</span> Kopyala</button></div></div>
+    <div class="set-code eb-ayar"><div><strong>👨‍👩‍👧 Ebeveyn</strong><small id="ebeveyn-durum"></small></div><div class="set-code-row"><button type="button" id="ebeveyn-ac" class="secondary eb-ac"><span aria-hidden="true">🔐</span> Ebeveyn Paneli</button></div></div>
+    <div class="danger-zone"><div><strong>Oyuncuyu sil</strong><small><span id="delete-here-note">Oyuncu ve ilerlemesi yalnızca bu cihazdan silinir. Başka cihazlardaki ilerlemesi ve buluttaki kopyası kalır; oyuncu koduyla yeniden getirebilirsin.</span><span id="delete-all-note" hidden>Oyuncunun bütün ilerlemesi ve istatistikleri bu cihazdan, buluttan ve oyuncunun açıldığı öteki cihazlardan silinir (o cihazlarda oyun internete bağlıyken açılınca). Oyuncu kodu artık çalışmaz.</span> Onaylamak için kutuya <b>SİL</b> yaz.</small></div><label class="danger-check"><input type="checkbox" id="delete-everywhere"><span>Her yerden sil: bütün cihazlardan ve buluttan</span></label><div class="danger-confirm"><input id="delete-confirm" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="SİL" aria-label="Onaylamak için SİL yaz"><button type="button" class="danger" id="delete-player" disabled>Sil</button></div></div>
+  </form></div>
+  <div id="panel-sound" class="set-panel" role="tabpanel" aria-labelledby="tab-sound" hidden>
+    <label class="switch-row"><span><strong>Ses efektleri</strong><small>Doğru, yanlış, geri sayım ve kutlama sesleri</small></span><input type="checkbox" id="sound-switch" role="switch"><i aria-hidden="true"></i></label>
+    <div class="sound-tests"><span>Sesleri dene</span>
+      <button type="button" data-cue data-try="correct">✓ Doğru</button>
+      <button type="button" data-cue data-try="retry">✕ Yanlış</button>
+      <button type="button" data-cue data-try="tick-1">⏱ Süre</button>
+      <button type="button" data-cue data-try="island">⭐ Ada</button>
+    </div>
+    <fieldset id="elif-voice" class="voice-choice" hidden><legend>Elif Ba sesleri</legend>
+      <label><input type="radio" name="elif-voice" value="cocuk"><span><strong>👧 Kız çocuk sesi</strong><small>Harf adları ve heceler çocuk sesiyle; çocuk sesinde olmayanlar erkek sesiyle</small></span></label>
+      <label><input type="radio" name="elif-voice" value="kayit"><span><strong>👨 Erkek sesi</strong><small>Bütün kayıtlar erkek sesiyle</small></span></label>
+      <label><input type="radio" name="elif-voice" value="turkce"><span><strong>🗣️ Türkçe okunuş</strong><small>Harf adları ve heceler, cihazın Türkçe sesiyle</small></span></label>
+    </fieldset>
+    <p class="set-note">Telefonun sessiz modu açıksa ses duyulmayabilir.</p>
+    <details class="set-info"><summary>Ses kaynakları hakkında</summary>
+      <small id="elif-voice-credit" class="set-note"></small>
+      <p class="set-note">Türkçe seslendirmeler yapay zekâ ile üretilmiştir (VoxCPM2, Apache-2.0).</p>
+    </details>
+  </div>
+  <div id="panel-progress" class="set-panel" role="tabpanel" aria-labelledby="tab-progress" hidden>
+    <section id="carpim-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">🏝️</span><div><strong>Çarpım Koyu</strong><small id="carpim-summary"></small></div></div>
+      <p class="set-hint">Yeniden başlamak istediğin tabloya dokun.</p>
+      <div id="reset-map" class="reset-map"></div>
+      <p id="reset-info" class="set-note" role="status"></p>
+      <button type="button" class="danger wide" id="reset-go" disabled>Buradan yeniden başla</button>
+    </section>
+    <section id="elif-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">🐚</span><div><strong>Elif Ba Adası</strong><small id="elif-summary"></small></div></div>
+      <button type="button" class="danger wide" id="elif-reset">Elif Ba ilerlemesini sıfırla</button>
+    </section>
+    <section id="mat-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">📐</span><div><strong>Matematik Koyu</strong><small id="mat-summary"></small></div></div>
+      <ul id="mat-units" class="soru-units"></ul>
+      <button type="button" class="danger wide" id="mat-reset">Matematik ilerlemesini sıfırla</button>
+    </section>
+    <section id="turkce-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">📖</span><div><strong>Türkçe Koyu</strong><small id="turkce-summary"></small></div></div>
+      <ul id="turkce-units" class="soru-units"></ul>
+      <button type="button" class="danger wide" id="turkce-reset">Türkçe ilerlemesini sıfırla</button>
+    </section>
+    <section id="din-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">🕌</span><div><strong>Din Bilgisi Koyu</strong><small id="din-summary"></small></div></div>
+      <ul id="din-units" class="soru-units"></ul>
+      <button type="button" class="danger wide" id="din-reset">Din Bilgisi ilerlemesini sıfırla</button>
+    </section>
+    <section id="fen-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">🔬</span><div><strong>Fen Bilimleri Koyu</strong><small id="fen-summary"></small></div></div>
+      <ul id="fen-units" class="soru-units"></ul>
+      <button type="button" class="danger wide" id="fen-reset">Fen Bilimleri ilerlemesini sıfırla</button>
+    </section>
+    <section id="sosyal-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">🧭</span><div><strong>Sosyal Bilgiler Koyu</strong><small id="sosyal-summary"></small></div></div>
+      <ul id="sosyal-units" class="soru-units"></ul>
+      <button type="button" class="danger wide" id="sosyal-reset">Sosyal Bilgiler ilerlemesini sıfırla</button>
+    </section>
+    <section id="genel-progress">
+      <div class="set-who"><span class="player-face" aria-hidden="true">🌍</span><div><strong>Genel Kültür Koyu</strong><small id="genel-summary"></small></div></div>
+      <ul id="genel-units" class="soru-units"></ul>
+      <button type="button" class="danger wide" id="genel-reset">Genel Kültür ilerlemesini sıfırla</button>
+    </section>
+    <p id="no-progress" class="set-note" hidden>Bu oyuncunun sınıfı için sıfırlanacak ilerleme yok.</p>
+  </div>
+  <p class="app-version"></p>
+</dialog><script src="core/js/app.js?v=3"></script><script src="core/js/bulut-ayar.js?v=4"></script><script src="core/js/sync.js?v=12"></script><script src="core/js/sounds.js?v=19"></script><script src="assets/audio/turkce/kayitlar.js?v=6"></script><script src="core/js/turkce-ses.js?v=2"></script><script src="core/js/fx.js?v=4"></script><script src="core/js/harita-sanat.js?v=4"></script><script src="core/js/akvaryum-veri.js?v=2"></script><script src="core/js/akvaryum-sanat.js?v=3"></script><script src="core/js/akvaryum-3d/akvaryum-3d-config.js?v=2"></script><script src="core/js/akvaryum-3d/akvaryum-3d-shaders.js?v=3"></script><script src="core/js/akvaryum-3d/akvaryum-3d-balik-modelleri.js?v=2"></script><script src="core/js/akvaryum-3d/akvaryum-3d-sus-modelleri.js?v=1"></script><script src="core/js/akvaryum-3d/akvaryum-3d-fizik.js?v=7"></script><script src="core/js/akvaryum-3d/akvaryum-3d-motor.js?v=1"></script><script src="core/js/akvaryum.js?v=15"></script><script src="core/js/genel-kultur-harita-yeni.js?v=28"></script><script src="core/js/harita.js?v=27"></script><script src="islands/carpim/game.js?v=9"></script><script src="core/js/stats.js?v=5"></script><script src="core/js/ebeveyn.js?v=8"></script><script src="core/js/profiles.js?v=13"></script><script src="islands/elif-ba/okuma.js?v=1"></script><script src="islands/elif-ba/data.js?v=15"></script><script src="assets/audio/elif-ba/kayitlar.js?v=19902"></script><script src="islands/elif-ba/voice.js?v=20"></script><script src="islands/elif-ba/games/art.js?v=1"></script><script src="islands/elif-ba/games/kinds.js?v=3"></script><script src="islands/elif-ba/games/listening.js?v=18"></script><script src="islands/elif-ba/games/bridge.js?v=14"></script><script src="islands/elif-ba/games/arcade.js?v=4"></script><script src="islands/elif-ba/games/yengec.js?v=1"></script><script src="islands/elif-ba/games/kabuk.js?v=2"></script><script src="islands/elif-ba/games/olta.js?v=1"></script><script src="islands/elif-ba/games/sepet.js?v=4"></script>
+<script src="islands/elif-ba/map.js?v=16"></script><script src="islands/elif-ba/game.js?v=37"></script><script src="core/js/quiz.js?v=31"></script><script src="islands/matematik/cizim.js?v=2"></script><script src="islands/matematik/sorular.js?v=3"></script><script src="islands/matematik/game.js?v=3"></script><script src="islands/turkce/sorular.js?v=3"></script><script src="islands/turkce/game.js?v=3"></script><script src="islands/din-bilgisi/sorular.js?v=10"></script><script src="islands/din-bilgisi/game.js?v=8"></script><script src="islands/fen-bilimleri/sorular.js?v=5"></script><script src="islands/fen-bilimleri/game.js?v=5"></script><script src="islands/sosyal-bilgiler/sorular.js?v=5"></script><script src="islands/sosyal-bilgiler/game.js?v=4"></script><script src="islands/genel-kultur/gk-sanat.js?v=4"></script><script src="islands/genel-kultur/gk-motor.js?v=6"></script><script src="islands/genel-kultur/saat-veri.js?v=2"></script><script src="islands/genel-kultur/saat.js?v=9"></script><script src="islands/genel-kultur/analog-dersler.js?v=3"></script><script src="islands/genel-kultur/dijital-dersler.js?v=2"></script><script src="islands/zaman-kesif/bilgiler.js?v=8"></script><script src="islands/zaman-kesif/cizim.js?v=15"></script><script src="islands/zaman-kesif/motor.js?v=9"></script><script src="islands/zaman-kesif/deniz-dersler.js?v=3"></script><script src="islands/zaman-kesif/deniz.js?v=7"></script><script src="islands/zaman-kesif/pazar-dersler.js?v=3"></script><script src="islands/zaman-kesif/pazar.js?v=7"></script><script src="islands/zaman-kesif/takvim-dersler.js?v=2"></script><script src="islands/zaman-kesif/takvim.js?v=2"></script><script src="islands/zaman-kesif/agac-dersler.js?v=2"></script><script src="islands/zaman-kesif/agac.js?v=2"></script><script src="islands/zaman-kesif/tapinak-dersler.js?v=1"></script><script src="islands/zaman-kesif/tapinak.js?v=2"></script><script src="islands/genel-kultur/game.js?v=15"></script><script src="core/js/ortak-ui.js?v=2"></script><script src="core/js/liman-giris.js?v=3"></script><script src="core/js/settings.js?v=37"></script></body></html>

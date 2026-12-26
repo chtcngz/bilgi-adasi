@@ -1,0 +1,271 @@
+/* ==========================================================================
+   BİLGİ ADASI · BÖLÜM 7: ROMEN RAKAMLARI (MEDRESE KÜTÜPHANESİ)
+   (core/css/bilgi-adasi-ortak-ui.css ile birlikte kullanılır — SIFIR SCROLL!)
+   ========================================================================== */
+
+/* 1. DİNAMİK ROMEN TAŞ BLOĞU (I..XXI TEK WEBP ÜZERİNDEN!) */
+.ba-roman-tile {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: clamp(56px, 13vw, 88px);
+  aspect-ratio: 1 / 1;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ba-spring), filter 0.2s ease;
+}
+.ba-roman-tile:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+.ba-roman-tile:active {
+  transform: scale(0.95);
+}
+.ba-roman-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(74, 55, 40, 0.2));
+}
+.ba-roman-tile-text {
+  position: relative;
+  z-index: 2;
+  font-family: 'Fredoka', 'Nunito', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 2.8vmin, 1.65rem);
+  color: #4A3728;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 0 rgba(255, 253, 247, 0.85);
+}
+
+/* Durumlar: Vurgu (Altın), Geçersiz (Mercan), Boş Yuva */
+.ba-roman-tile.is-highlight {
+  filter: drop-shadow(0 0 12px rgba(255, 183, 3, 0.75));
+}
+.ba-roman-tile.is-invalid .ba-roman-tile-text {
+  color: #C44242;
+}
+.ba-roman-tile.is-empty {
+  opacity: 0.72;
+}
+
+/* 2. KANDİL AVI (SÖNÜK → YANIK ALTIN PARILTI GEÇİŞİ) */
+@keyframes ba-lantern-glow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 183, 3, 0.45)); }
+  50% { transform: scale(1.04); filter: drop-shadow(0 0 16px rgba(255, 183, 3, 0.8)); }
+}
+.ba-kandil-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(68px, 16vw, 112px);
+  cursor: pointer;
+}
+.ba-kandil-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.25s var(--ba-spring);
+}
+.ba-kandil-wrap.is-lit .ba-kandil-img {
+  animation: ba-lantern-glow 2.4s ease-in-out infinite;
+}
+.ba-kandil-badge {
+  position: absolute;
+  bottom: 12%;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #FFFDF7;
+  border: 2.2px solid #4A3728;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #4A3728;
+}
+
+/* 3. KIRIK ROMEN SAATİ KADRANI (12 BOŞ TAŞ YUVASI) */
+.ba-roman-clock-wrap {
+  position: relative;
+  width: min(280px, 68vw, 40dvh);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  user-select: none;
+  contain: layout paint;
+}
+.ba-roman-clock-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(74, 55, 40, 0.18));
+}
+/* 12 saat yuvası: JS ile polar(saat * 30deg, 32.5%) konumlandırılır */
+.ba-roman-clock-slot {
+  position: absolute;
+  width: 15.5%;
+  height: 15.5%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Fredoka', 'Nunito', serif;
+  font-weight: 800;
+  font-size: clamp(0.68rem, 1.7vmin, 0.96rem);
+  color: #4A3728;
+  cursor: pointer;
+  transition: transform 0.2s var(--ba-spring), background-color 0.2s ease;
+}
+.ba-roman-clock-slot.is-filled {
+  background: #FFF6E0;
+  border: 2px solid #D4A373;
+}
+.ba-roman-clock-slot.is-target {
+  border: 2.5px dashed #FFB703;
+  background: rgba(255, 224, 130, 0.35);
+}
+
+/* 4. 5 RENKLİ CİLTLİ KİTAP & MEDRESE BİNASI */
+.ba-book-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: clamp(64px, 15vw, 104px);
+  aspect-ratio: 260 / 320;
+  cursor: pointer;
+  transition: transform 0.22s var(--ba-spring);
+}
+.ba-book-wrap:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+.ba-book-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(74, 55, 40, 0.2));
+}
+.ba-book-roman-label {
+  position: relative;
+  z-index: 2;
+  margin-top: -8%;
+  font-family: 'Fredoka', 'Nunito', serif;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 2.1vmin, 1.2rem);
+  color: #4A3728;
+}
+
+.ba-medrese-sprite {
+  width: clamp(92px, 22vw, 160px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 12px rgba(74, 55, 40, 0.18));
+}
+
+/* ==========================================================================
+   Bölüm 7 · #kesif-game[data-ada="tapinak"] Sahne, Ders ve Oyun Entegrasyonu
+   ========================================================================== */
+#kesif-game[data-ada="tapinak"] {
+  --ba-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#kesif-game[data-ada="tapinak"] #kz-sahne.kz-world {
+  border: 3px solid var(--ba-wood-mid, #D4A373);
+  outline: 0;
+  background: #F6E7CF;
+  box-shadow: 0 8px 20px rgba(74, 55, 40, .14);
+  contain: layout paint;
+}
+#kesif-game[data-ada="tapinak"] #kz-arka > .ba-sahne-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Dinamik Romen taşı: mini/küçük/normal boyut uyumu */
+#kesif-game[data-ada="tapinak"] .rm-tas .ba-roman-tile {
+  width: 100%;
+  height: auto;
+}
+#kesif-game[data-ada="tapinak"] .rm-tas.mini .ba-roman-tile {
+  width: 34px;
+}
+#kesif-game[data-ada="tapinak"] .rm-tas.mini .ba-roman-tile-text {
+  font-size: 0.9rem;
+}
+#kesif-game[data-ada="tapinak"] .rm-tas.kucuk .ba-roman-tile {
+  width: clamp(46px, 9vw, 68px);
+}
+#kesif-game[data-ada="tapinak"] .ba-roman-tile-text.is-long {
+  font-size: clamp(0.75rem, 1.9vmin, 1.15rem);
+}
+
+/* Kandil Avı: buton ve kart içinde simetrik hizalama */
+#kesif-game[data-ada="tapinak"] :is(.rm-oyun-kandil, .rm-kandil-btn, .rm-kandil) .ba-kandil-wrap {
+  width: 100%;
+  max-width: 104px;
+}
+#kesif-game[data-ada="tapinak"] .rm-oyun-kandil {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 4px;
+}
+#kesif-game[data-ada="tapinak"] .rm-oyun-kandil.yanlis {
+  filter: drop-shadow(0 0 10px rgba(217, 69, 54, 0.7));
+}
+
+/* Kırık Kadran: 12 boş taş yuvası ve altın vurgu */
+#kesif-game[data-ada="tapinak"] :is(.rm-oyun-kadran, .rm-kadran-kutu) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#kesif-game[data-ada="tapinak"] .rm-kadran-mini .ba-roman-clock-wrap {
+  width: clamp(92px, 16vw, 128px);
+}
+#kesif-game[data-ada="tapinak"] .rm-kadran-mini .ba-roman-clock-slot {
+  font-size: 0.55rem;
+}
+#kesif-game[data-ada="tapinak"] .ba-roman-clock-slot.is-highlight {
+  background: #FFE082;
+  border: 2.5px solid #FFB703;
+  color: #4A3728;
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.75);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+/* 5 Renkli Ciltli Kitap & Medrese binası */
+#kesif-game[data-ada="tapinak"] .rm-cilt .ba-book-wrap {
+  width: 100%;
+  max-width: 94px;
+}
+#kesif-game[data-ada="tapinak"] .rm-cilt.buyuk .ba-book-wrap {
+  width: clamp(82px, 16vw, 120px);
+  max-width: 120px;
+}
+#kesif-game[data-ada="tapinak"] .rm-cilt.bos .ba-book-wrap {
+  opacity: 0.72;
+}
+#kesif-game[data-ada="tapinak"] :is(.rm-oyun-medrese, .rm-medrese-kutu) {
+  background: rgba(255, 253, 247, 0.9);
+  border-color: var(--ba-wood-mid, #D4A373);
+}
+#kesif-game[data-ada="tapinak"] :is(.rm-oyun-medrese, .rm-medrese-kutu) .ba-medrese-sprite {
+  width: 100%;
+  height: auto;
+}
+
