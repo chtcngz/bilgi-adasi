@@ -1,0 +1,23 @@
+/* Zeynep Göl Kenarında (app/english/golde.js; Ada 10 · Duyular ve İletişim, 1. etap). The buttons and the heading are evde.css's, dugme.css's and kimlik.css's (.ev, .tema-dug, .yeni-gorunus). Layers,
+   from the back: the lake (over the whole window), Zeynep's shadow, Zeynep, the effects, the word. The light comes from the left. Animations always play. */
+.soru-game:has(.zgk), .zgk { background: #cfe6cf; }
+.zgk .ev-sahne, .zgk .ev-sahne.yatay { background: #cfe6cf; }
+.zgk .ev-oda, .zgk .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: none; mask: none; }
+.zgk-golge, .zgk-temas, .zgk-zeynep, .zgk-fx { position: absolute; pointer-events: none; }
+.zgk-golge, .zgk-temas { z-index: var(--z-golge); }
+.zgk-zeynep { z-index: var(--z-figur); }
+.zgk-nefes { position: absolute; inset: 0; }
+.zgk-fx { z-index: var(--z-efekt); inset: 0; width: 100%; height: 100%; }
+
+/* the word on the sky and the trees: dark letters in a pale blue outline, the Turkish a step softer */
+.zgk .ev-ad { --soz-kontur: #fffdf2; right: auto; width: max-content; height: auto; font-size: var(--zgk-ad, 34px); line-height: 1.1; z-index: var(--z-soz); color: #3d2a00; }
+.zgk .ev-ad i { color: #a46306; } .zgk .ev-ad span { color: #6b4a05; }
+.zgk .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+
+.zgk .ev-alt:not(.yan-tek, .yan-iki) { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); }
+.zgk .ev-alt:not(.yan-tek, .yan-iki) > .ev-dugmeler { width: var(--zgk-en, 100%); max-width: 100%; }
+.zgk .ev-alt:not(.yan-tek, .yan-iki) .ev-dugme { width: auto; padding: 0 var(--zgk-pay, 9px); font-size: var(--zgk-yazi, 22px); }
+.zgk.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.zgk-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fffdf2, #ffe48a); }
+.en-renk.zgk-rozet img { position: absolute; left: -12%; top: 10%; width: 124%; height: auto; max-width: none; border-radius: 0; background: none; }

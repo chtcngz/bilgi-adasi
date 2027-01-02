@@ -1,0 +1,82 @@
+/* Zeynep ile Parkta Oyun (app/english/eylem.js): Ada 4 · Vücut · Hareket Et!. Zeynep on the grass of a park, six buttons at the bottom
+   (upright 3 + 3, wide in one row), cream with a light-brown edge as kol.css (the owner). Zeynep's colour is yellow (the owner: Efe blue,
+   Ela pink): the progress, the figures' moving parts and a pressed button are sun yellow #FFD32A, their marks turquoise #00D2D3; the
+   effects are drawn on the canvas .ey-fx (eylem.js). The window is renkler.css's (.rk, .rk-alan). Animations always play. */
+.ey .rk-alan { container-type: size; background: #cfe3bf; --ey-ink: #4A3525; --ey-kahve: #C9A27A; --ey-krem: #FFFDF7; --ey-sari: #FFD32A; --ey-koyu: #F2B500; --ey-turkuaz: #00D2D3; --ey-yesil: #3dbb5c;
+  font-family: Nunito, ui-rounded, system-ui, sans-serif; touch-action: manipulation; }
+.ey-bg { position: absolute; inset: 0; background-repeat: no-repeat; pointer-events: none; }
+
+/* the top bar is the shared one (ust-bar.css); its dots and Dinle in the character's yellow */
+
+/* Zeynep, her shadow on the grass; the effects' canvas over the whole stage */
+.ey-zeynep { position: absolute; z-index: 3; opacity: 0; transition: opacity .4s; }
+.ey.canli .ey-zeynep { opacity: 1; }
+.ey-nefes { position: absolute; inset: 0; transform-origin: 50% 96%; }
+
+.ey-golge { position: absolute; left: 50%; top: 97%; width: 52%; height: 5%; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #3f5a2a4d, #3f5a2a1f 60%, #3f5a2a00); }
+.ey-golge::after { content: ''; position: absolute; left: 50%; top: 50%; width: 64%; height: 46%; translate: -50% -60%; border-radius: 50%; background: radial-gradient(closest-side, #2c401c59, #2c401c00); }
+.ey-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+/* the word: floats up over his head and fades (no box) */
+.ey-kelime { position: absolute; z-index: 8; left: 50%; top: var(--ey-bas, 30%); translate: -50% -100%; pointer-events: none; opacity: 0; white-space: nowrap;
+  font: 900 clamp(30px, 8cqmin, 48px)/1 Nunito, ui-rounded, system-ui, sans-serif; color: var(--ey-ink); letter-spacing: .5px;
+  -webkit-text-stroke: 6px #fff; paint-order: stroke fill; text-shadow: 0 3px 10px #4a352533; }
+.ey-kelime.gir { animation: ey-kelime 1.25s ease-out both; }
+
+/* the buttons: cream with a light-brown edge (the owner); upright 4 + 4, wide one row */
+.ey-dugmeler { position: absolute; z-index: 10; left: 50%; bottom: 16px; translate: -50% 0; width: calc(100% - 20px); max-width: 400px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; transition: opacity .35s; }
+.ey-dug { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 72px; padding: 0 2px;
+  border: 2px solid var(--ey-kahve); border-radius: 18px; background: var(--ey-krem); color: var(--ey-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font: 800 clamp(14px, 4cqw, 17px)/1 Nunito, ui-rounded, system-ui, sans-serif; box-shadow: 0 4px 0 var(--ey-kahve), 0 8px 14px #6e481c24; transition: transform .08s, box-shadow .08s, background .2s; }
+.ey-dug svg { width: 40px; height: 40px; flex: none; overflow: visible; }
+.ey-dug svg .ey-g { fill: #d9c6a6; }
+.ey-dug svg .ey-c { fill: none; stroke: #d9c6a6; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.ey-dug svg .ey-c.ey-on { stroke: var(--ey-koyu); filter: drop-shadow(0 0 1px #FFD32A); }
+.ey-dug svg .ey-iz { fill: none; stroke: var(--ey-turkuaz); stroke-width: 1.2; stroke-linecap: round; }
+.ey-dug:active, .ey-dug.bas { transform: translateY(3px); box-shadow: 0 1px 0 var(--ey-kahve), 0 3px 6px #6e481c24; }
+.ey-dug.bas { animation: ey-bas .45s ease-out; }
+.ey-dug[disabled] { opacity: .55; pointer-events: none; }
+.ey-dug.titre { animation: ey-titre .45s; }
+.ey-dug.yanlis { background: #fff1ee; }
+.ey-dug.ipucu { animation: ey-ipucu 1.2s ease-in-out 2; }
+.ey-tik { position: absolute; right: -6px; top: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--ey-yesil); display: grid; place-items: center; transform: scale(0); box-shadow: 0 2px 0 #29913f; }
+.ey-dug .ey-tik svg { width: 14px; height: 14px; } .ey-dug .ey-tik svg path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.ey-dug.tamam .ey-tik { transform: scale(1); animation: ey-pop .5s cubic-bezier(.3, 1.7, .5, 1); }
+@container (min-aspect-ratio: 11/10) {
+  .ey-dugmeler { max-width: 1000px; display: flex; justify-content: center; gap: 10px; bottom: 14px; }
+  .ey-dug { flex: 1 1 0; max-width: 160px; flex-direction: row; gap: 7px; height: 54px; padding: 0 10px; font-size: clamp(14px, 1.7cqw, 18px); }
+  .ey-dug svg { width: 36px; height: 36px; }
+}
+
+/* the congratulation card */
+.ey-kapla { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: #50321f61; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); animation: ey-fade .35s both; }
+.ey-kart { position: relative; width: min(88cqw, 360px); padding: 64px 22px 22px; text-align: center; border-radius: 30px; background: linear-gradient(#fffdf8, #fff4de); border: 4px solid var(--ey-kahve);
+  box-shadow: 0 8px 0 #b98a52, 0 30px 50px #3c230566; animation: ey-kart .7s cubic-bezier(.2, 1.4, .4, 1) both; color: var(--ey-ink); }
+.ey-kart h2 { margin: 0 0 6px; font-size: 32px; font-weight: 800; }
+.ey-kart p { margin: 0 0 12px; font-size: 16px; color: #8d5f2c; }
+.ey-ist { display: inline-block; margin-bottom: 16px; padding: 7px 15px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #f0dcb8; font-size: 15px; }
+.ey-ist b { margin-left: 6px; color: #e07f0e; font-size: 18px; }
+.ey-eylem { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ey-dug.ey-k { flex-direction: row; height: 48px; padding: 0 16px; font-size: 16px; }
+.ey-dug.ey-k.birinci { background: linear-gradient(#ffbd4a, #ff9a1f); border-color: #d97a0b; box-shadow: 0 4px 0 #d97a0b, 0 9px 14px #d97a0b40; color: #4a2a08; }
+.ey-madalya { position: absolute; left: 50%; top: -44px; width: 98px; height: 98px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a3, #ffc43a 55%, #f29a12); border: 5px solid #fff3cf; box-shadow: 0 6px 0 #d9830e, 0 14px 22px #78460059; display: grid; place-items: center; animation: ey-madalya 2.4s ease-in-out .8s infinite; }
+.ey-madalya svg { width: 54px; height: 54px; fill: #fff; stroke: #d9830e; stroke-width: 1.2; stroke-linejoin: round; }
+.ey-konfeti { position: absolute; top: -20px; z-index: 41; width: var(--w); height: calc(var(--w) * 1.6); background: var(--c); border-radius: 2px; pointer-events: none; animation: ey-konfeti var(--d) linear var(--dl) both; }
+
+/* the etap's picture on the path */
+.en-renk.ey-rozet { display: block; overflow: hidden; }
+.en-daire .ey-rozet img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; background: none; filter: none; }
+.en-etap.locked .ey-rozet img { filter: grayscale(1) opacity(.5); }
+
+@keyframes ey-kelime { 0% { opacity: 0; transform: translateY(10px) scale(.9); } 18% { opacity: 1; transform: translateY(0) scale(1); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(-38px); } }
+@keyframes ey-bas { 0% { background: #fff6cc; box-shadow: 0 1px 0 var(--ey-kahve), 0 0 0 5px #FFD32A99, 0 0 16px #00D2D366; } 100% { background: var(--ey-krem); } }
+@keyframes ey-ipucu { 0%, 100% { box-shadow: 0 4px 0 var(--ey-kahve), 0 0 0 0 #FFD32A00; } 50% { box-shadow: 0 4px 0 var(--ey-kahve), 0 0 0 6px #FFD32Acc, 0 0 12px #00D2D366; } }
+@keyframes ey-titre { 0%, 100% { translate: 0; } 18% { translate: -7px; } 36% { translate: 6px; } 54% { translate: -4px; } 72% { translate: 3px; } }
+@keyframes ey-pop { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes ey-fade { from { opacity: 0; } }
+@keyframes ey-kart { 0% { opacity: 0; transform: translateY(40px) scale(.8); } 100% { opacity: 1; transform: none; } }
+@keyframes ey-madalya { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) scale(1.04); } }
+@keyframes ey-konfeti { 0% { transform: translate3d(0, 0, 0) rotate(0); } 100% { transform: translate3d(var(--x), 105cqh, 0) rotate(var(--r)); } }

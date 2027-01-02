@@ -1,0 +1,126 @@
+/* Spot Işığında Kim Var? (app/english/zamir.js). The window and the bottom bar are renkler.css's (.rk, .rk-alan,
+   .rk-alt); the floating tag is bebek.css's (.bb-etiket). The stage (the owner: a dark ground, so the spotlight reads): a deep
+   night-blue room and a wooden floor, 3:2, kept whole above the buttons; a soft cone of light from the top and its pool on the
+   floor for each one a pronoun means, the others dim. */
+.zm .rk-alan { background: radial-gradient(ellipse 80% 60% at 50% 0%, #2c3a66 0%, #1c2547 55%, #121833 100%); }
+.zm-sahne { position: absolute; inset: 0; overflow: hidden; }
+.zm-oda, .zm-duvar { position: absolute; inset: 0; display: block; }
+.zm-zemin { position: absolute; display: block; }
+.zm-duvar { background: radial-gradient(ellipse 70% 70% at 50% 20%, #34467a 0%, #24305a 55%, #1a2245 100%); }
+/* the floor: wooden boards from the back row's feet down, darker at the back */
+.zm-oda .zm-zemin { top: 52%; bottom: 0; inset-inline: 0; background: linear-gradient(180deg, #3e2c22 0%, #5a3e2c 35%, #6b4a36 100%); box-shadow: 0 -2px 0 #7a5a44 inset; }
+.zm-zemin::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #0000 0 9%, #00000030 9% 9.3%); }
+.zm-zemin::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #8a654b; }
+/* the dark that falls on the room when a light is on (the lit ones stay bright: they stand over it) */
+.zm-perde { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #070a18; opacity: 0; transition: opacity .45s; }
+.zm-sahne.karanlik .zm-perde { opacity: .45; }
+
+/* the people and the bag: their poses are stacked pictures, the current one shown */
+.zm-kisi { position: absolute; z-index: var(--z, 2); transform-origin: 50% 98%; filter: drop-shadow(0 4px 4px #0007); }
+.zm-kisi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .22s; pointer-events: none; }
+.zm-kisi img.acik, .zm-esya img { opacity: 1; }
+.zm-kisi.isikta { z-index: 6; }
+/* the lit ones over the dark: a warm rim of light */
+.zm-sahne.karanlik .zm-kisi.isikta { filter: drop-shadow(0 0 6px rgb(var(--renk, 255 233 184) / .67)) drop-shadow(0 4px 4px #0007) brightness(1.06); }
+
+/* the spotlight: a soft cone from the top, its pool on the floor; --renk: its colour (Üç Renkli Spot), else a warm white */
+.zm-isik { position: absolute; top: 0; z-index: 7; display: block; translate: -50% 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: linear-gradient(180deg, rgb(var(--renk, 255 243 208) / .42) 0%, rgb(var(--renk, 255 233 184) / .24) 60%, rgb(var(--renk, 255 233 184) / .12) 100%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); filter: blur(6px); mix-blend-mode: screen; }
+.zm-havuz { position: absolute; z-index: 5; display: block; translate: -50% -55%; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(closest-side, rgb(var(--renk, 255 233 184) / .67), rgb(var(--renk, 255 233 184) / .2) 60%, #0000); }
+.zm-isik.acik, .zm-havuz.acik { opacity: 1; }
+
+/* the tag: the word and its Turkish, at the top of the stage */
+.zm .zm-etiket { z-index: 8; top: 72px; translate: -50% 0; min-width: 96px; padding: 7px 18px 8px; border-radius: 16px; background: #fffdf6; white-space: nowrap;
+  color: #1f2c5c; box-shadow: 0 0 0 3px #ffe08a, 0 0 18px 4px #ffe9b866, 0 5px 12px #0006; }
+.zm .zm-etiket::before { content: none; }
+.zm .zm-etiket .bb-etiket-yazi { display: block; min-height: 0; font-size: clamp(24px, min(6.4vw, 5vh), 34px); font-weight: 900; line-height: 1; }
+.zm .zm-etiket i { font-style: normal; }
+.zm .zm-etiket :is(b, .bb-davet) { font-size: inherit; font-weight: 900; color: inherit; line-height: 1; }
+.zm .zm-etiket .bb-davet { font-size: .72em; }
+.zm .zm-etiket small { font-size: .7em; font-weight: 900; color: inherit; }
+.zm .zm-etiket.parla { animation: zm-etiket-parla 1.6s ease-in-out 2; }
+@media (max-height: 480px) { .zm .zm-etiket { top: 72px; } .zm .zm-etiket .bb-etiket-yazi { font-size: 22px; } }
+@keyframes zm-etiket-parla { 50% { scale: 1.08; } }
+
+/* the buttons: 4 + 3, the pronoun in big letters */
+.zm .rk-alt { padding: 0 8px 4px; }
+.zm-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(100%, 480px); }
+.zm-dugme { position: relative; flex: 0 0 calc((100% - 24px) / 4); max-width: 110px; margin: 0; padding: 9px 4px 10px; border: 0; border-radius: 16px; cursor: pointer;
+  font: inherit; font-size: clamp(19px, min(5.6vw, 3.6vh), 26px); font-weight: 950; line-height: 1; color: #2d3a66; background: #fffaf0;
+  box-shadow: inset 0 0 0 2px #c9d3ff, 0 4px 0 #8f9cd6, 0 6px 10px #0005; -webkit-tap-highlight-color: transparent; transition: background .25s; }
+.zm-dugme:active { translate: 0 3px; box-shadow: inset 0 0 0 2px #c9d3ff, 0 1px 0 #8f9cd6, 0 2px 6px #0005; }
+.zm-dugme.secili { background: #fff3c4; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 14px 3px #ffe06699, 0 4px 0 #c9a227, 0 6px 10px #0005; }
+.zm-dugme .rk-tik { position: absolute; top: -7px; right: -6px; display: none; width: 20px; height: 20px; border-radius: 50%; font-style: normal;
+  font-size: 13px; line-height: 20px; text-align: center; color: #fff; background: #40c057; box-shadow: 0 0 0 2px #fff; }
+.zm-dugme.yapildi .rk-tik { display: block; }
+/* you: one person or two under the word (the owner: the plural you shows it is more than one) */
+.zm-kac { display: block; margin-top: 2px; font-size: .55em; line-height: 1; filter: saturate(.8); }
+/* 2: three buttons, the right one green, a wrong one red and shaking, the right one glowing after two wrong ones */
+.zm-dugmeler.uc .zm-dugme { flex-basis: calc((100% - 16px) / 3); max-width: 130px; padding: 13px 4px 14px; }
+.zm-dugme.dogru { background: #d3f9d8; box-shadow: inset 0 0 0 3px #51cf66, 0 4px 0 #2f9e44, 0 6px 10px #0005; }
+.zm-dugme.yanlis { background: #ffe3e3; box-shadow: inset 0 0 0 3px #ff8787, 0 4px 0 #e03131, 0 6px 10px #0005; opacity: .75; animation: bb-salla .45s; }
+.zm-dugme.sondu, .zm-dugme:disabled:not(.yanlis):not(.dogru) { opacity: .45; }
+.zm-dugme.ipucu-kalici { animation: zm-parla 1.1s ease-in-out infinite; }
+@keyframes zm-parla { 0%, 100% { scale: 1; } 50% { scale: 1.08; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 16px 5px #ffe066, 0 4px 0 #8f9cd6; } }
+/* 2: Next Stage ▶ where the buttons were (they are hidden, their place kept) */
+.zm .rk-alt .rk-ileri { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; }
+
+/* 2: Efe's speech bubble over his head, its tail pointing down at him (--kuyruk: from its left edge) */
+.zm-balon { position: absolute; z-index: 9; display: none; padding: 8px 12px; border-radius: 18px; background: #fff; color: #2d3a66;
+  font-size: clamp(14px, calc(var(--kh, 240px) * .06), 22px); font-weight: 900; line-height: 1.2; text-wrap: balance; text-align: center;
+  box-shadow: 0 0 0 3px #4a3a2e, 0 6px 14px #0006; transform-origin: var(--kuyruk, 30%) 100%; }
+.zm-balon.acik { display: block; }
+.zm-balon::before, .zm-balon::after { content: ''; position: absolute; top: 100%; width: 0; height: 0; border-style: solid; }
+.zm-balon::before { left: calc(var(--kuyruk, 30%) - 12px); border-width: 16px 9px 0 12px; border-color: #4a3a2e transparent transparent transparent; margin-top: 2px; }
+.zm-balon::after { left: calc(var(--kuyruk, 30%) - 8px); border-width: 12px 6px 0 8px; border-color: #fff transparent transparent transparent; margin-top: -1px; }
+
+
+/* Üç Renkli Spot: no tag at the top; the words over the lit ones' heads, the verb in its colour */
+.zm-be .zm-etiket { display: none; }
+/* coloured, the cones are a little stronger, so blue, orange and turquoise read on the dark */
+.zm-be .zm-isik { background: linear-gradient(180deg, rgb(var(--renk, 255 243 208) / .6) 0%, rgb(var(--renk, 255 233 184) / .36) 60%, rgb(var(--renk, 255 233 184) / .18) 100%); }
+.zm-ust { position: absolute; z-index: 9; display: none; translate: -50% 0; padding: 4px 12px 5px; border-radius: 14px; white-space: nowrap; pointer-events: none;
+  background: #fffdf6; color: #2d3a66; font-weight: 950; line-height: 1.05; font-size: clamp(17px, calc(var(--kh, 240px) * .075), 28px);
+  box-shadow: 0 0 0 3px rgb(var(--renk, 255 233 184)), 0 0 18px 4px rgb(var(--renk, 255 233 184) / .55), 0 5px 12px #0006; }
+.zm-ust.acik { display: block; }
+.zm-ust b { font-weight: 950; }
+/* the Kural Kartı: at the top of the stage, a row a verb, tapping a row says it */
+.zm-kart { position: absolute; z-index: 10; top: 62px; left: 50%; translate: -50% 0; width: min(90%, 310px); padding: 5px 8px 8px; border-radius: 18px;
+  background: #fffdf6f2; box-shadow: 0 0 0 3px #4a3a2e, 0 10px 24px #0008; display: flex; flex-direction: column; gap: 5px; }
+.zm-kart[hidden] { display: none; }
+.zm-kart-bas { margin: 0; text-align: center; font-weight: 900; font-size: 13px; color: #5c4a3a; }
+.zm-kart-satir { display: flex; align-items: center; gap: 8px; margin: 0; padding: 3px 6px 3px 12px; border: 0; border-radius: 12px; cursor: pointer; font: inherit;
+  font-weight: 900; font-size: clamp(15px, 4.4vw, 20px); color: #2d3a66; text-align: left; background: rgb(var(--renk) / .2);
+  box-shadow: inset 0 0 0 2px rgb(var(--renk) / .9); -webkit-tap-highlight-color: transparent; }
+.zm-kart-z { flex: 1; }
+.zm-kart-ok { color: #8a7a6a; }
+.zm-kart-satir b { min-width: 2.2em; padding: 2px 8px; border-radius: 9px; text-align: center; color: #fff; background: var(--yazi); }
+/* the verb buttons stay plain (the owner: the colour is in the light, not on the button) */
+.zm-fiil .zm-nokta { opacity: .45; font-weight: 700; }
+.zm-dugmeler.uc .zm-fiil { padding: 14px 4px 15px; }
+.zm-balon .zm-bos { display: inline-block; min-width: 1.6em; color: #9aa3c7; }
+.zm-balon .zm-kac { display: inline; font-size: .8em; }
+
+/* the etap's picture on the path: Efe in a spotlight on the dark stage */
+.en-renk.zm-rozet { position: relative; background: radial-gradient(circle at 50% 30%, #34467a, #1a2245); overflow: hidden; }
+.zm-rozet-isik { position: absolute; left: 50%; top: -6%; width: 70%; height: 100%; translate: -50% 0;
+  background: linear-gradient(180deg, rgb(var(--renk, 255 243 208) / .47), rgb(var(--renk, 255 233 184) / .13)); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); filter: blur(3px); }
+/* Üç Renkli Spot: three lights, blue, orange and turquoise, falling together */
+.zm-rozet-uc .zm-rozet-isik { width: 46%; background: linear-gradient(180deg, rgb(var(--renk) / .75), rgb(var(--renk) / .2)); mix-blend-mode: screen; }
+.zm-rozet-uc .zm-rozet-isik:nth-child(1) { left: 26%; rotate: 14deg; }
+.zm-rozet-uc .zm-rozet-isik:nth-child(3) { left: 74%; rotate: -14deg; }
+.en-daire .zm-rozet img { position: absolute; left: 50%; bottom: -4%; width: 78%; height: auto; translate: -50% 0; border-radius: 0; object-fit: contain; background: none; filter: none; }
+.en-etap.locked .zm-rozet img { filter: grayscale(1) opacity(.5); }
+
+/* Kısık Spot: the grey not that drops in after the verb; the light turns low (not = değil); ✓ / ✗ at the bubble's front */
+.zm-balon .zm-not { display: inline-block; padding: 0 6px; border-radius: 8px; background: #e7e9f0; color: #5b6275; font-weight: 950; }
+.zm-sahne.kisik .zm-isik.acik, .zm-sahne.kisik .zm-havuz.acik { opacity: .42; transition: opacity .5s; }
+.zm-sahne.kisik .zm-kisi.isikta { filter: brightness(.82); }
+.zm-balon .zm-isaret { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; vertical-align: -.2em; color: #fff;
+  background: #2b9348; font-weight: 950; box-shadow: 0 2px 0 #1e6b33; }
+.zm-balon .zm-isaret.yok { background: #d64545; box-shadow: 0 2px 0 #9e2e2e; }
+.zm-not-dugmeler .zm-dugme { font-size: clamp(18px, min(4.6vw, 3vh), 24px); }
+.zm-rozet-soru { position: absolute; right: 12%; top: 10%; font-size: 1.5em; font-weight: 950; color: #fff; text-shadow: 0 0 6px #ffd43b, 0 2px 0 #0006; }
+.zm-rozet-kisik .zm-rozet-isik { opacity: .5; }

@@ -1,0 +1,24 @@
+/* Zeynep Bahçede (app/english/bahcede.js; Ada 10 · El ile Yapılanlar, 1. etap). The buttons and the heading are evde.css's, dugme.css's and kimlik.css's (.ev, .tema-dug, .yeni-gorunus). Layers,
+   from the back: the garden (over the whole window), Zeynep's shadow, the table and the dark under the things, Zeynep, the other things and the effects, the word. The light comes from the right. Animations always play. */
+.soru-game:has(.zbh), .zbh { background: #cfe3a8; }
+.zbh .ev-sahne, .zbh .ev-sahne.yatay { background: #cfe3a8; }
+.zbh .ev-oda, .zbh .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: none; mask: none; }
+.zbh-golge, .zbh-temas, .zbh-arka, .zbh-zeynep, .zbh-fx { position: absolute; pointer-events: none; }
+.zbh-golge, .zbh-temas, .zbh-arka { z-index: var(--z-golge); }
+.zbh-zeynep { z-index: var(--z-figur); }
+.zbh-nefes { position: absolute; inset: 0; }
+.zbh-fx { z-index: var(--z-efekt); }
+.zbh-arka, .zbh-fx { inset: 0; width: 100%; height: 100%; }
+
+/* the word on the sky and the trees: dark letters in a cream outline, the Turkish a step softer */
+.zbh .ev-ad { --soz-kontur: #fffbf4; right: auto; width: max-content; height: auto; font-size: var(--zbh-ad, 34px); line-height: 1.1; z-index: var(--z-soz); color: #2c1e00; }
+.zbh .ev-ad i { color: #038298; } .zbh .ev-ad span { color: #4f3902; }
+.zbh .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+
+.zbh .ev-alt:not(.yan-tek, .yan-iki) { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); }
+.zbh .ev-alt:not(.yan-tek, .yan-iki) > .ev-dugmeler { width: var(--zbh-en, 100%); max-width: 100%; }
+.zbh .ev-alt:not(.yan-tek, .yan-iki) .ev-dugme { width: auto; padding: 0 var(--zbh-pay, 9px); font-size: var(--zbh-yazi, 22px); }
+.zbh.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.zbh-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fffbf4, #f2deb8); }
+.en-renk.zbh-rozet img { position: absolute; left: -12%; top: 10%; width: 124%; height: auto; max-width: none; border-radius: 0; background: none; }

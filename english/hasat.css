@@ -1,0 +1,89 @@
+/* Bahçede Hasat (app/english/hasat.js; Ada 5 · Sebzeler, 1. etap). The owner's garden (a cut through the soil; upright on a
+   phone, wide on a tablet, set by hasat.js) shows its whole width with the soil cut just over the 4 + 4 grid; over it and under
+   it the picture's own sky and grass colours go on (its top and bottom edges fade into them). The window and Next Stage ▶ are renkler.css's (.rk, .rk-alan, .rk-ileri). Animations always play. */
+.hs { user-select: none; -webkit-tap-highlight-color: transparent; }
+.hs-baslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hs .rk-alan { background: #a9d8ec; }
+.hs-sahne { position: absolute; inset: 0; }
+.hs-bahce { position: absolute; background: no-repeat 0 0 / 100% 100%;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 3%, #000 95%, transparent 100%);
+  mask: linear-gradient(180deg, transparent 0, #000 3%, #000 95%, transparent 100%); }
+
+/* the holes' soft soil (the owner's note): the hole's own shape (yuva-*.webp), loose soil with little crumbs, a soft edge */
+.hs-dolgu { position: absolute; z-index: 1; pointer-events: none;
+  -webkit-mask: no-repeat 0 0 / 100% 100%; mask: no-repeat 0 0 / 100% 100%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(60, 36, 16, .35) 0 1.5px, transparent 2.5px) 0 0 / 23px 19px,
+    radial-gradient(circle at 70% 60%, rgba(190, 140, 90, .45) 0 1.5px, transparent 2.5px) 6px 4px / 17px 23px,
+    radial-gradient(circle at 50% 50%, rgba(80, 50, 24, .3) 0 2.5px, transparent 3.5px) 3px 9px / 31px 27px,
+    linear-gradient(180deg, #a3734a 0%, #93653d 40%, #7f5532 100%); }
+
+/* the vegetables in their places; a root vegetable's little soil patch sits on its lower edge */
+.hs-sebze { position: absolute; z-index: 2; cursor: pointer; transform-origin: 50% 12%; }
+/* a little more than the picture can be tapped, so a small one is easy to hit */
+.hs-sebze::after { content: ''; position: absolute; inset: -14%; }
+.hs-sebze.hs-ek { z-index: 1; }
+.hs-sebze[data-k="carrot"], .hs-sebze[data-k="potato"], .hs-sebze[data-k="onion"] { transform-origin: 50% 50%; }
+.hs-sebze[data-k="mushroom"] { transform-origin: 50% 100%; }
+.hs.mesgul .hs-sebze { cursor: default; }
+.hs-sebze img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgba(60, 40, 20, .3)); }
+.hs-yama { position: absolute; z-index: 2; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 45%, rgba(60, 36, 16, .35) 0 1.5px, transparent 2.5px) 0 0 / 13px 11px,
+    radial-gradient(ellipse at 50% 60%, #93653d 0 45%, rgba(147, 101, 61, .85) 60%, rgba(147, 101, 61, 0) 72%);
+  filter: drop-shadow(0 -2px 2px rgba(60, 36, 16, .25)); }
+
+/* the basket: its back, what is in it, its front edge (the picture again, cut under the rim) */
+.hs-sepet { position: absolute; z-index: 3; pointer-events: none; transform-origin: 50% 100%; }
+.hs-sepet > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; }
+.hs-sepet-arka { filter: drop-shadow(0 6px 5px rgba(60, 40, 20, .3)); }
+.hs-sepet-on { clip-path: polygon(0 50%, 10% 52%, 25% 57%, 40% 59.5%, 50% 60%, 60% 59.5%, 75% 57%, 90% 52%, 100% 50%, 100% 100%, 0 100%); }
+.hs-sepet-ic { position: absolute; inset: 0; }
+.hs-sepette { position: absolute; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(60, 40, 20, .3)); }
+
+/* the vegetable on its way: in the middle, big and glowing, its names over it; then into the basket */
+.hs-ucan { position: absolute; z-index: 7; object-fit: contain; pointer-events: none; transform-origin: 50% 50%;
+  filter: drop-shadow(0 6px 6px rgba(60, 40, 20, .3)); }
+.hs-ucan.parla { animation: hs-isilti 1.4s ease-in-out infinite; }
+@keyframes hs-isilti { 0%, 100% { filter: drop-shadow(0 0 4px #fff3b0) drop-shadow(0 0 14px #ffe066); }
+  50% { filter: drop-shadow(0 0 6px #fff8cc) drop-shadow(0 0 26px #ffd43b); } }
+.hs-vitrin { position: absolute; z-index: 8; opacity: 0; pointer-events: none; }
+.hs-vitrin.acik { opacity: 1; }
+.hs-kart { position: absolute; left: 50%; bottom: 100%; translate: -50% -8px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 7px 16px 8px; border: 1.5px solid #e6d6b8; border-radius: 16px; background: #fffaf0; white-space: nowrap;
+  box-shadow: 0 3px 0 #e2cfa8, 0 6px 14px rgba(90, 58, 34, .22); }
+.hs-kart b { font: 900 clamp(20px, calc(var(--hs-fs, 120px) * .2), 34px)/1.05 Nunito, ui-rounded, system-ui, sans-serif; color: #2d3a66; }
+.hs-kart small { font: 700 clamp(13px, calc(var(--hs-fs, 120px) * .12), 18px)/1.1 Nunito, ui-rounded, system-ui, sans-serif; color: #8a6a4a; }
+
+
+
+/* the vegetables: 4 + 4 at the bottom, over the garden path; each its picture on a light, soft ring */
+.hs-alt { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center;
+  padding: 12px 10px max(12px, env(safe-area-inset-bottom)); }
+.hs-alt .rk-ileri { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.hs-dugmeler { display: grid; grid-template-columns: repeat(4, var(--hs-k, 84px)); gap: var(--hs-gap, 10px); }
+.hs-dugme { position: relative; width: var(--hs-k, 84px); height: var(--hs-k, 84px); margin: 0; padding: 10%; border: 0; border-radius: 24%; cursor: pointer;
+  background: radial-gradient(circle at 50% 42%, #fffdf7 0 55%, #f5f0dc 100%);
+  box-shadow: inset 0 0 0 2px #e6e0c2, 0 4px 0 #b8a77a, 0 7px 12px rgba(60, 50, 20, .3); transition: background .25s, box-shadow .25s, opacity .25s; }
+.hs-dugme img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; transition: scale .2s; }
+.hs-dugme:active { translate: 0 3px; box-shadow: inset 0 0 0 2px #e6e0c2, 0 1px 0 #b8a77a, 0 3px 6px rgba(60, 50, 20, .25); }
+.hs.mesgul .hs-dugme:not(.secili):not(.dogru) { opacity: .75; }
+.hs-dugme.yapildi { box-shadow: inset 0 0 0 2.5px #b2dc9c, 0 4px 0 #b8a77a, 0 7px 12px rgba(60, 50, 20, .3); }
+.hs-dugme.secili { background: #fff3c4; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 14px 3px #ffe06699, 0 4px 0 #c9a227, 0 7px 12px rgba(60, 50, 20, .3); }
+.hs-dugme.secili img { scale: 1.06; }
+.hs-dugme.dogru { background: #e6fbe9; box-shadow: inset 0 0 0 3px #51cf66, 0 0 16px 4px #8ce99a99, 0 4px 0 #2f9e44, 0 7px 12px rgba(60, 50, 20, .3); }
+.hs-dugme.yanlis { background: #ffe3e3; box-shadow: inset 0 0 0 3px #ff8787, 0 4px 0 #e03131, 0 7px 12px rgba(60, 50, 20, .3); animation: hs-salla .45s; }
+.hs-dugme.ipucu-kalici { animation: hs-parla 1.1s ease-in-out infinite; }
+@keyframes hs-salla { 0%, 100% { translate: 0 0; } 20% { translate: -7px 0; } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 4px 0; } }
+@keyframes hs-parla { 0%, 100% { scale: 1; } 50% { scale: 1.08; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 18px 6px #ffe066, 0 4px 0 #c9a227; } }
+
+/* the etap's picture on the path: the basket with a corn, a carrot and a tomato in it */
+.en-renk.hs-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 35%, #f4fbe6, #cfe6b0); }
+.en-daire .hs-rozet img { position: absolute; border-radius: 0; background: none; filter: none; object-fit: contain; height: auto; }
+.en-daire .hs-rozet .hs-rozet-sepet, .en-daire .hs-rozet .hs-rozet-on { left: 14%; bottom: 6%; width: 72%; }
+.en-daire .hs-rozet .hs-rozet-on { clip-path: polygon(0 50%, 10% 52%, 25% 57%, 40% 59.5%, 50% 60%, 60% 59.5%, 75% 57%, 90% 52%, 100% 50%, 100% 100%, 0 100%); }
+.en-daire .hs-rozet .hs-rozet-corn { left: 24%; bottom: 36%; width: 26%; rotate: -18deg; }
+.en-daire .hs-rozet .hs-rozet-carrot { left: 46%; bottom: 34%; width: 28%; rotate: 10deg; }
+.en-daire .hs-rozet .hs-rozet-tomato { left: 36%; bottom: 33%; width: 24%; }
+.en-etap.locked .hs-rozet img { filter: grayscale(1) opacity(.5); }

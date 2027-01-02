@@ -1,0 +1,64 @@
+/* Okulu Gezelim (app/english/gezelim.js; Ada 8 · Okulu Gezelim, 1. etap). The names, the heading and the buttons are evde.css's (.ev). .gz-dunya is what the camera
+   moves: 1 the picture, 2 the lights and the flag (svg), 3 the teacher and Efe, 6 the dimming and the hint (svg). Animations always play. */
+.soru-game:has(.gz), .gz { background: #ebd0b0; }
+.gz .ev-sahne, .gz .ev-sahne.yatay { cursor: pointer; background: linear-gradient(#c3e2ee 0, #c9e6ef calc(var(--gz-ufuk) - 40px), #cbd68c var(--gz-ufuk), #c3cf80 calc(var(--gz-yer) - 6px), #ebd4b1 var(--gz-yer), #e6cdaf); }
+.gz-dunya { position: absolute; inset: 0; transform-origin: 0 0; transition: transform .75s cubic-bezier(.35,.05,.25,1); }
+.gz .ev-oda, .gz .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: linear-gradient(transparent, #000 3%); mask: linear-gradient(transparent, #000 3%); }
+.gz .ev-sahne.dar .ev-oda { -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.gz-svg { position: absolute; overflow: visible; pointer-events: none; }
+.gz-arka { z-index: 2; } .gz-on { z-index: 6; }
+
+/* the lights */
+.gz-isik { opacity: 0; transition: opacity .35s; }
+.gz-isik.acik { opacity: 1; }
+.gz-oda.acik { animation: gz-yan .45s ease-out; }
+@keyframes gz-yan { 0% { opacity: 0; } 18% { opacity: .8; } 32% { opacity: .25; } 55%, 100% { opacity: 1; } }
+/* school: a cream light round the building, not the hint's gold */
+.gz-hale { fill: none; stroke: #fff1c4; stroke-width: 64; stroke-linejoin: round; filter: blur(calc(20px * var(--gz-s) * 2)); }
+.gz-isik.acik .gz-hale { animation: gz-hale 1.6s ease-in-out infinite alternate; }
+@keyframes gz-hale { from { opacity: 1; } to { opacity: .6; } }
+.gz-bina { fill: none; stroke: #fffbe8; stroke-width: 9; stroke-linejoin: round; }
+.gz-cam { fill: #ffe08a; opacity: .74; }
+.gz-isik[data-k="playground"] { filter: blur(calc(26px * var(--gz-s))); }
+.gz-karart { fill: #1d2440; opacity: 0; transition: opacity .45s; }
+.gz-karart.acik { opacity: .5; } .gz-karart.yumusak { filter: blur(calc(26px * var(--gz-s))); } .gz-karart.acik.yumusak { opacity: .36; }
+/* the hint after two wrong tries */
+.gz-cerceve { fill: #ffd43b; fill-opacity: .16; stroke: #ffc21a; stroke-width: 14; stroke-linejoin: round; opacity: 0; }
+.gz-cerceve.ipucu { animation: gz-ipucu 1.1s ease-in-out infinite; }
+@keyframes gz-ipucu { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* the flag: 25 strips, still at the pole, wider in its move at the other end; school: it waves more */
+.gz-dilim { --boy: calc(var(--i) * .3px); animation: gz-dalga 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * .052s - 3s); }
+.coskun .gz-dilim { --boy: calc(var(--i) * .62px); }
+@keyframes gz-dalga { 0%, 100% { transform: translateY(calc(var(--boy) * -1)); } 50% { transform: translateY(var(--boy)); } }
+.gz-kivrim { opacity: 0; animation: gz-kivrim 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * .052s - 3.4s); }
+@keyframes gz-kivrim { 0%, 100% { opacity: 0; } 50% { opacity: .22; } }
+
+/* the teacher and Efe */
+.gz-kisi { position: absolute; z-index: 3; pointer-events: none; }
+.gz-kisi[data-k="student"] { z-index: 4; }
+.gz-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.gz-kisi img { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.gz-kisi[data-poz="dur"] .dur, .gz-kisi[data-poz="zipla"] .zipla, .gz-kisi[data-poz="salla"] :is(.salla, .kol) { display: block; }
+.gz-kisi .dur { transform-origin: 50% 100%; animation: ev-nefes 3s ease-in-out infinite; }
+.gz-kisi .kol { transform-origin: 20% 27.24%; animation: gz-salla .42s ease-in-out infinite alternate; }
+@keyframes gz-salla { from { rotate: -13deg; } to { rotate: 15deg; } }
+/* on the ground: dark right under the feet, a soft one to the right (the light comes from the left) */
+.gz-golge { position: absolute; left: 14%; width: 86%; bottom: -3.200%; height: 7.500%; background: radial-gradient(ellipse 34% 32% at 42% 50%, rgba(48, 40, 22, .55) 40%, rgba(48, 40, 22, 0)), radial-gradient(ellipse 50% 48% at 52% 52%, rgba(48, 40, 22, .3) 30%, rgba(48, 40, 22, 0)); }
+.gz-kisi.parlak .gz-ic { filter: drop-shadow(0 0 2px #fffbe8) drop-shadow(0 0 6px #fff1c4) drop-shadow(0 0 12px #ffeeb0); }
+.gz-kisi.ipucu .gz-ic { animation: gz-kisi 1.1s ease-in-out infinite; }
+@keyframes gz-kisi { 0%, 100% { filter: drop-shadow(0 0 2px #ffb300) drop-shadow(0 0 4px #ffc928); scale: 1; } 50% { filter: drop-shadow(0 0 3px #ffb300) drop-shadow(0 0 9px #ffc928) drop-shadow(0 0 14px #ffd43b); scale: 1.05; } }
+.gz .ev-bulut { -webkit-mask: linear-gradient(transparent, #000 25%, #000 80%, transparent); mask: linear-gradient(transparent, #000 25%, #000 80%, transparent); opacity: .5; }
+
+.gz .ev-ad { right: auto; width: max-content; -webkit-text-stroke: calc(var(--ev-ad) * .13) #27456b; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 6px rgba(20, 36, 66, .55); }
+.gz .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+.gz .ev-baslik { color: #3e2723; text-shadow: 0 0 3px #f4fbfd, 0 0 6px #f4fbfd, 0 0 10px #f4fbfd; } .gz .ev-baslik p { color: #4e342e; }
+.gz.yakinda .ev-baslik { opacity: 0; }
+/* the words: upright four short ones, then three long ones; wide: one row */
+.gz .ev-dugmeler { width: var(--ev-en); }
+.gz .ev-dugme { width: var(--ev-dar); } .gz .ev-dugme:is([data-k="classroom"], [data-k="playground"], [data-k="student"]) { width: var(--ev-genis); }
+.gz.asama-2 .ev-dugmeler { visibility: hidden; }
+@media (max-height: 480px) { .gz .ev-baslik { right: auto; text-align: left; } }
+
+.en-renk.gz-rozet { position: relative; display: block; overflow: hidden; background: #c9e6ef; }
+.gz-rozet img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

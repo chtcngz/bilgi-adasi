@@ -1,0 +1,78 @@
+/* Oturma Odası (app/english/oturma.js; Ada 7 · Oturma Odası, 1. etap). The buttons, the names and the heading are evde.css's (.ev). Layers: the room, its dimming
+   (.ot-los), the sunbeam and the lamp's light, the things (each darkens itself: they keep their order, the sofa stays before the door), Pamuk, the names.
+   Animations always play. */
+.soru-game:has(.ot), .ot { background: #fbf2e0; }
+.ot .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: linear-gradient(transparent, #000 5%); mask: linear-gradient(transparent, #000 5%); }
+.ot .ev-sahne.yatay { background-image: linear-gradient(var(--ev-tavan) 55%, var(--ev-yer) 72%, var(--ev-yer2)); }
+.ot-los { position: absolute; inset: 0; z-index: 2; background: #000; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.ot[data-canli] .ot-los { opacity: .34; }
+.ot-esya { position: absolute; z-index: 4; transition: filter .35s; pointer-events: none; }
+.ot[data-canli] .ot-esya:not(.canli) { filter: brightness(.66); }
+.ot-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.ot-ic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* two pictures laid exactly one over the other: only the upper one's opacity changes */
+.ot-ic .acik { opacity: 0; transition: opacity .3s; }
+.acildi .ot-ic .acik { opacity: 1; }
+.asama-1 .ev-sahne { cursor: pointer; }
+
+/* the lamp: a warm light round its shade, breathing */
+.ot-hale { position: absolute; z-index: 3; border-radius: 50%; opacity: 0; scale: .5; transition: opacity .45s, scale .5s cubic-bezier(.3,.7,.4,1.2); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 226, 130, .95), rgba(255, 214, 110, .5) 38%, rgba(255, 210, 110, .16) 70%, rgba(255, 210, 110, 0)); }
+.var-lamp .ot-hale { opacity: .8; scale: 1; }
+.ot[data-canli="lamp"].var-lamp .ot-hale { opacity: 1; animation: ot-nefes 1.8s ease-in-out .5s infinite alternate; }
+@keyframes ot-nefes { from { scale: 1; } to { scale: 1.1; } }
+.ot[data-canli]:not([data-canli="lamp"]) .ot-hale { opacity: 0; }
+/* the TV: a flash as it comes on, a cool light round it */
+.acildi[data-k="TV"] .acik { animation: ot-ekran .6s ease-out; }
+@keyframes ot-ekran { 0% { filter: brightness(3) saturate(0); } 35% { filter: brightness(1.9) saturate(.6); } 100% { filter: none; } }
+.canli.acildi[data-k="TV"] { filter: drop-shadow(0 0 9px rgba(190, 232, 255, .95)); }
+/* the window: the sun comes in onto the rug */
+.ot-isin { position: absolute; z-index: 3; opacity: 0; filter: blur(7px); transition: opacity .7s; pointer-events: none; }
+.ot-isin b { position: absolute; inset: 0; background: linear-gradient(rgba(255, 246, 200, .85), rgba(255, 240, 180, .5) 55%, rgba(255, 238, 170, .12)); }
+.var-window .ot-isin { opacity: .42; }
+.ot[data-canli="window"].var-window .ot-isin { opacity: 1; animation: ot-gunes 2.2s ease-in-out .7s infinite alternate; }
+@keyframes ot-gunes { to { opacity: .72; } }
+.ot[data-canli]:not([data-canli="window"]) .ot-isin { opacity: 0; }
+/* the sofa springs, again and again with a rest between; a thin cream line of light round it */
+.canli[data-k="sofa"] { filter: drop-shadow(0 0 2px #fffbe8) drop-shadow(0 0 7px #fff3c4); }
+.canli[data-k="sofa"] .ot-ic { animation: ot-yay 2.6s ease-out .18s infinite; }
+@keyframes ot-yay { 0%, 42%, 100% { transform: none; } 6% { transform: scale(1.05, .9); } 14% { transform: scale(.98, 1.05); } 21% { transform: scale(1.03, .95); } 28% { transform: scale(.99, 1.02); } }
+/* the key hops and shakes on the table, small glints over it */
+.canli[data-k="key"] { filter: drop-shadow(0 0 5px #fff3c4); }
+.canli[data-k="key"] .ot-ic { animation: ot-zipla 2.4s ease-in-out .18s infinite; transform-origin: 50% 60%; }
+@keyframes ot-zipla { 0%, 46%, 100% { transform: none; } 9% { transform: translateY(-62%) rotate(-9deg); } 16% { transform: translateY(-66%) rotate(9deg); } 23% { transform: translateY(-58%) rotate(-7deg); } 32% { transform: none; } 38% { transform: translateY(-14%) rotate(3deg); } }
+.ot-piril b { position: absolute; translate: -50% -50%; color: #fff; font: 900 clamp(13px, 2.6vmin, 24px)/1 system-ui, sans-serif; text-shadow: 0 0 6px #ffd43b, 0 0 2px #c98a00; opacity: 0; }
+.ot-piril b:nth-child(1) { left: 14%; top: 4%; } .ot-piril b:nth-child(2) { left: 60%; top: -8%; } .ot-piril b:nth-child(3) { left: 98%; top: 44%; }
+.canli .ot-piril b { animation: ot-isilti 2.4s ease-out .35s infinite; } .canli .ot-piril b:nth-child(2) { animation-delay: .6s; } .canli .ot-piril b:nth-child(3) { animation-delay: .85s; }
+@keyframes ot-isilti { 0%, 45%, 100% { opacity: 0; scale: 0; } 14% { opacity: 1; scale: 1.2; } }
+/* the ground under them: the sofa's shadow (tools/golge_yap.py), the lamp's and the key's */
+.ot-esya > .golge { position: absolute; left: -4.64%; width: 109.28%; top: 79.56%; height: 26.73%; }
+.ot-golge { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(66, 36, 12, .5) 40%, rgba(66, 36, 12, 0)); }
+[data-k="lamp"] .ot-golge { left: 12%; width: 82%; top: 91.5%; height: 11%; }
+[data-k="key"] .ot-golge { left: 3%; width: 98%; top: 42%; height: 68%; opacity: .65; }
+
+/* Pamuk at the end, on the rug */
+.ot-pamuk { position: absolute; z-index: 6; visibility: hidden; pointer-events: none; }
+.ot-pamuk.var { visibility: visible; }
+.ot-pic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.ot-pamuk img { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.ot-pamuk .golge { display: block; inset: auto; left: -7.018%; width: 114.036%; top: 78.86%; height: 27.64%; }
+.ot-pamuk[data-poz="salla"] :is(.salla, .kol), .ot-pamuk[data-poz="zipla"] .zipla { display: block; }
+.ot-pamuk .kol { transform-origin: 28.7% 56.2%; animation: ot-salla .52s ease-in-out infinite alternate; }
+@keyframes ot-salla { from { rotate: -10deg; } to { rotate: 8deg; } }
+
+.ot .ev-ad { right: auto; width: max-content; -webkit-text-stroke: calc(var(--ev-ad) * .12) #4a2c16; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 6px rgba(50, 28, 10, .6); }
+.ot .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+/* in the darker room the heading is light */
+.ot .ev-baslik, .ot .ev-baslik p { transition: color .35s, text-shadow .35s, opacity .2s; }
+.ot[data-canli] .ev-baslik { color: #fff8e6; text-shadow: 0 1px 3px #3a2412, 0 0 7px #3a2412; } .ot[data-canli] .ev-baslik p { color: #ffeec2; }
+.ot.bitti .ev-baslik { opacity: 0; }
+/* a low window: the heading on the left, off the curtains */
+@media (max-height: 480px) { .ot .ev-baslik { right: auto; text-align: left; } }
+
+.en-renk.ot-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 45%, #fff8e6, #f2ddb8); }
+.ot-rozet img { position: absolute; left: 12%; top: 20%; width: 76%; height: 60%; object-fit: contain; }
+
+/* the right button after two wrong: a gold line that stays while it beats (between two beats it could not be told) */
+/* nothing is left to listen to at the end */
+.ot.bitti .ub-dinle { visibility: hidden; }

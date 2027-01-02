@@ -1,0 +1,114 @@
+/* Mutfakta İçecekler (app/english/icecek.js; Ada 5 · İçecekler, 1. etap). The owner's kitchen covers the window (upright on a phone,
+   wide on a tablet, set by icecek.js), the counter's lip just over the 3 × 2 word buttons on its wooden front; on the counter, in four
+   columns, the jug, the blender (Meyve Suyu Mikseri's, its jar's classes are mikser.css's: .mk-govde, .mk-hazne, .mk-sivi, .mk-girdap,
+   .mk-kopuk, .mk-kapak), nothing, the machine with its pot; the glass in front. The window and Next Stage ▶ are renkler.css's
+   (.rk, .rk-alan, .rk-ileri). Animations always play. */
+.ic { user-select: none; -webkit-tap-highlight-color: transparent; }
+.ic-baslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ic .rk-alan { background: #f6e8c8; }
+.ic-sahne { position: absolute; inset: 0; overflow: hidden; background: #f6e8c8 no-repeat; }
+
+/* the tools: on the counter's back row; the one pouring comes over the glass */
+.ic-alet { position: absolute; z-index: 2; transform-origin: 50% 50%; }
+.ic-alet > img, .ic-makine .ic-salla > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill; pointer-events: none;
+  filter: drop-shadow(0 5px 5px rgba(90, 58, 34, .22)); }
+.ic-alet.dokuyor { z-index: 6; }
+.ic-demlik { z-index: 3; }
+.ic-salla { position: absolute; inset: 0; }
+/* the blender is mirrored: its spout toward the glass */
+.ic-ayna { position: absolute; inset: 0; transform: scaleX(-1); }
+.ic-mikser .mk-sivi { bottom: 42.5%; }
+/* the machine: its button lights while it runs; steam from its spout */
+.ic-isik { position: absolute; left: 72%; top: 30%; width: 13%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fffbe0 0 30%, #ffe48a 55%, rgba(255, 228, 138, 0) 72%); transition: opacity .2s; }
+.makine-calisiyor .ic-isik { opacity: 1; }
+.ic-mbuhar { position: absolute; left: 30%; width: 40%; top: 16%; height: 36%; pointer-events: none; }
+
+/* the fruit flying into the blender */
+.ic-ucan { position: absolute; z-index: 7; object-fit: contain; pointer-events: none; transform-origin: 50% 50%;
+  filter: drop-shadow(0 5px 5px rgba(90, 58, 34, .3)); }
+
+/* the contact shadows: soft, right under each tool and the glass; a tool's fades while it is up pouring */
+.ic-golge { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; transition: opacity .25s;
+  background: radial-gradient(ellipse at 50% 50%, rgba(105, 66, 30, .5) 0 38%, rgba(105, 66, 30, .22) 60%, rgba(110, 72, 36, 0) 75%); }
+.ic-golge.kalkti { opacity: .25; }
+
+/* the stream: from the spout down into the glass, to the glass's back rim, behind the glass; inside it .ic-akis-ic goes on to the drink */
+.ic-akis { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; opacity: 0; overflow: visible; }
+.ic-akis path { fill: none; stroke-linecap: round; }
+
+/* the glass: its picture, the drink in its mask (the body only), the glass's shine again over the drink */
+.ic-bardak { position: absolute; z-index: 4; pointer-events: none; }
+.ic-bardak > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill; }
+.ic-bardak > img:first-child { filter: drop-shadow(0 5px 5px rgba(90, 58, 34, .2)); }
+.ic-parlak { opacity: .22; mix-blend-mode: screen; }
+/* the stream inside the glass: over the drink, under the glass's shine (.ic-parlak comes after it) */
+.ic-akis-ic { position: absolute; opacity: 0; translate: -50% 0; border-radius: 0 0 999px 999px; pointer-events: none; }
+.ic-maske { position: absolute; inset: 0;
+  -webkit-mask: url("../assets/images/english/icecekler/bardak-maske.webp?v=1") 0 0 / 100% 100% no-repeat;
+  mask: url("../assets/images/english/icecekler/bardak-maske.webp?v=1") 0 0 / 100% 100% no-repeat; }
+.ic-sivi { --renk: #ffa23f; --yuz: #ffe0b3; position: absolute; left: 0; right: 0; bottom: 12.8%; height: 0; overflow: hidden;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--renk) 82%, #6b4a2a) 0, var(--renk) 18%, color-mix(in srgb, var(--renk) 90%, #fff) 42%, var(--renk) 70%, color-mix(in srgb, var(--renk) 82%, #6b4a2a) 100%); }
+/* the surface: a lighter band at the top; with foam a little thicker and creamy */
+.ic-sivi::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--yuz); opacity: .85; transition: height .35s; }
+.ic-sivi.kopuklu::before { height: calc(var(--ic-gw, 120px) * .055 + 2px); opacity: 1;
+  background: radial-gradient(circle at 6px 60%, var(--yuz) 0 4px, transparent 5px) 0 0 / 11px 100% repeat-x, var(--yuz); }
+.ic-kabarcik { position: absolute; bottom: 4%; width: calc(var(--ic-gw, 120px) * .035 * var(--s, 1)); aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .25); animation: ic-kabar 1.1s ease-in infinite; opacity: 0; }
+@keyframes ic-kabar { 0% { translate: 0 0; opacity: 0; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { translate: 3px calc(var(--ic-gw, 120px) * -.5); opacity: 0; } }
+
+/* the last touches: an ice-blue sparkle and a drop on the glass (no gold), steam */
+.ic-efekt { position: absolute; inset: 0; }
+.ic-isilti { position: absolute; translate: -50% -50%; color: #e8f7ff; font: 900 calc(var(--ic-gw, 120px) * .13)/1 system-ui, sans-serif;
+  text-shadow: 0 0 6px #9fd8f5, 0 0 12px #bfe9ff; animation: ic-isilti 1.3s ease-out both; }
+@keyframes ic-isilti { 0% { scale: 0; opacity: 0; rotate: -30deg; } 35% { scale: 1.15; opacity: 1; } 70% { scale: .9; opacity: .9; } 100% { scale: 1; opacity: .75; rotate: 0deg; } }
+.ic-damla { position: absolute; width: 5%; aspect-ratio: 2 / 3; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 35% 35%, #fff 0 25%, #cdeefc 55%, #8fcfee 100%); opacity: .85; animation: ic-damla 1.6s ease-in both; }
+@keyframes ic-damla { 0% { translate: 0 0; opacity: 0; } 20% { opacity: .9; } 100% { translate: 0 calc(var(--ic-gw, 120px) * .25); opacity: .6; } }
+.ic-buhar { position: absolute; left: 12%; width: 50%; bottom: 86%; height: 55%; pointer-events: none; }
+.ic-buhar svg { position: absolute; bottom: 0; width: 22%; height: 100%; overflow: visible; opacity: 0; animation: ic-buhar 1.9s ease-out infinite; }
+.ic-buhar path { fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; }
+.ic-buhar svg { filter: drop-shadow(0 0 1.5px rgba(150, 120, 90, .55)); }
+@keyframes ic-buhar { 0% { translate: 0 25%; opacity: 0; scale: .8 1; } 30% { opacity: .85; } 100% { translate: 0 -25%; opacity: 0; scale: 1.1 1; } }
+.ic-buhar-makine { inset: 0; width: auto; height: auto; }
+.ic-buhar-makine svg { width: 30%; animation-duration: 1.1s; animation-iteration-count: 1; }
+
+/* the names: over the glass on the plain wall, no box */
+.ic-ad { position: absolute; z-index: 8; translate: 0 0; transform: translate(-50%, 0); display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 2px; opacity: 0; pointer-events: none; white-space: nowrap; }
+.ic-ad.acik { opacity: 1; }
+.ic-ad b { font: 900 clamp(26px, calc(var(--ic-ad, 64px) * .52), 42px)/1 Nunito, ui-rounded, system-ui, sans-serif; color: #2d3a66;
+  text-shadow: 0 0 2px #fffaf0, 0 0 8px #fffaf0, 0 2px 0 rgba(255, 250, 240, .9); }
+.ic-ad small { font: 800 clamp(15px, calc(var(--ic-ad, 64px) * .28), 22px)/1.1 Nunito, ui-rounded, system-ui, sans-serif; color: #8a5a34;
+  text-shadow: 0 0 2px #fffaf0, 0 0 6px #fffaf0; }
+
+
+
+/* the words: 3 × 2 on the counter's wooden front, only the English word, light cream with a thin dark-brown edge */
+.ic-alt { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center;
+  padding: 12px 10px max(12px, env(safe-area-inset-bottom)); }
+.ic-alt .rk-ileri { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.ic-dugmeler { display: grid; grid-template-columns: repeat(3, var(--ic-bw, 140px)); gap: var(--ic-gap, 10px); }
+.ic-dugme { width: var(--ic-bw, 140px); height: var(--ic-bh, 50px); margin: 0; padding: 0 8px; border: 1.5px solid #6b4426; border-radius: 999px; cursor: pointer;
+  background: #fff8e8; color: #4a2c16; font: 900 clamp(18px, calc(var(--ic-bh, 50px) * .44), 25px)/1 Nunito, ui-rounded, system-ui, sans-serif;
+  box-shadow: 0 4px 0 #6b4426, 0 7px 12px rgba(60, 35, 15, .32); transition: background .25s, box-shadow .25s, opacity .3s, color .25s; }
+.ic-dugme:active { translate: 0 3px; box-shadow: 0 1px 0 #6b4426, 0 3px 6px rgba(60, 35, 15, .25); }
+/* 1: the pressed one glows; once tried, a thin green ring */
+.ic-dugme.yapildi { box-shadow: inset 0 0 0 2.5px #b2dc9c, 0 4px 0 #6b4426, 0 7px 12px rgba(60, 35, 15, .32); }
+.ic-dugme.secili { background: #fff3c4; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 14px 3px #ffe06699, 0 4px 0 #6b4426, 0 7px 12px rgba(60, 35, 15, .3); }
+/* 2: right turns green; wrong shakes with a dull warning edge; after two wrong the right one glows */
+.ic-dugme.dogru { background: #e6fbe9; color: #1f6b33; border-color: #2f9e44; box-shadow: inset 0 0 0 2px #51cf66, 0 0 16px 4px #8ce99a99, 0 4px 0 #2f9e44, 0 7px 12px rgba(60, 35, 15, .3); }
+.ic-dugme.yanlis { background: #f6e9e2; color: #8a5a4a; border-color: #b9807a; box-shadow: inset 0 0 0 2px #d9a49a, 0 4px 0 #8a5a4a, 0 7px 12px rgba(60, 35, 15, .3); animation: ic-salla .45s; }
+.ic-dugme.ipucu-kalici { animation: ic-parla 1.1s ease-in-out infinite; }
+.ic-dugme:disabled { cursor: default; }
+@keyframes ic-salla { 0%, 100% { translate: 0 0; } 20% { translate: -7px 0; } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 4px 0; } }
+@keyframes ic-parla { 0%, 100% { scale: 1; } 50% { scale: 1.08; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 18px 6px #ffe066, 0 4px 0 #c9a227; } }
+
+/* the etap's picture on the path: the glass full of orange juice on a cream disc */
+.en-renk.ic-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fffaf0, #f0dfbf); }
+.ic-rozet-bardak { position: absolute; left: 14%; top: 20%; width: 74%; aspect-ratio: 900 / 874; }
+.en-daire .ic-rozet img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: none; filter: none; object-fit: fill; }
+.ic-rozet-sivi { position: absolute; inset: 0; opacity: .93; background: linear-gradient(180deg, transparent 0 30%, #ffd9a8 30% 34%, #ffa23f 34%);
+  -webkit-mask: url("../assets/images/english/icecekler/bardak-maske.webp?v=1") 0 0 / 100% 100% no-repeat;
+  mask: url("../assets/images/english/icecekler/bardak-maske.webp?v=1") 0 0 / 100% 100% no-repeat; }
+.en-etap.locked .ic-rozet img, .en-etap.locked .ic-rozet-sivi { filter: grayscale(1) opacity(.5); }

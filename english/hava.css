@@ -1,0 +1,52 @@
+/* Hava Olayları, Hava Nasıl? (app/english/hava.js; Ada 11 · Hava Durumu). The tints, the .7 s change, the sun's turn and the clouds' drift are the owner's css (2.1.2027). The buttons, the heading and
+   the word are evde.css's, dugme.css's and kimlik.css's (.ev, .tema-dug, .yeni-gorunus). Layers, from the back: the picture, 2 the weather (.hv-kat: one for each, the going one under the coming one),
+   the word, the end's. Animations always play. */
+.soru-game:has(.hv), .hv { background: #a5d8ef; }
+.hv .ev-sahne, .hv .ev-sahne.yatay { background: #a5d8ef; }
+.hv .ev-oda { position: absolute; background: 0 0 / 100% 100% no-repeat; -webkit-mask: none; mask: none; }
+.hv-efekt-kapsayici { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.hv-kat { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; } .hv-kat.gorunur { opacity: 1; }
+.hv-atmosfer, .hv-kara, .hv-svg-katman, .hv-canvas-katman { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* the sky's tint, and the meadow's (.hv-cayir, cut to the land) */
+[data-mod="snow"] > .hv-atmosfer { background: linear-gradient(rgba(74, 159, 214, .5), rgba(96, 170, 216, .66) 75%); } [data-mod="snow"] > .hv-cayir { background: rgba(47, 111, 154, .08); }
+[data-mod="sunny"] > .hv-atmosfer { background: linear-gradient(rgba(90, 192, 255, .24), rgba(255, 224, 130, .16) 62%, rgba(255, 232, 138, .22)); }
+[data-mod="cloudy"] > .hv-atmosfer { background: linear-gradient(rgba(196, 210, 224, .48), rgba(216, 226, 235, .36) 65%, rgba(92, 114, 138, .16)); }
+[data-mod="rainy"] > .hv-atmosfer { background: linear-gradient(rgba(72, 92, 116, .62), rgba(96, 116, 138, .48) 65%, rgba(46, 62, 78, .34)); }
+[data-mod="snowy"] > .hv-atmosfer { background: linear-gradient(rgba(104, 151, 187, .82), rgba(150, 186, 211, .84) 75%); } [data-mod="snowy"] > .hv-cayir { background: rgba(169, 203, 230, .3); }
+[data-mod="windy"] > .hv-atmosfer { background: linear-gradient(rgba(142, 176, 204, .34), rgba(184, 208, 226, .24) 65%, rgba(98, 128, 148, .14)); }
+
+/* what moves by itself */
+.hv-arka, .hv-on { position: absolute; inset: 0; } .hv-on { isolation: auto; }
+.hv .cz-isin { animation: hv-don 160s linear infinite; } @keyframes hv-don { to { transform: rotate(360deg); } }
+.hv .cz-isikta { animation: hv-parla 5s ease-in-out infinite; } @keyframes hv-parla { 50% { opacity: .86; } }
+/* near clouds drift farther than far ones (--n: far … near), and their shade goes with them */
+.hv :is(.cz-bulut, .cz-golge) { animation: hv-kay calc(13s - var(--n) * .5s) ease-in-out infinite alternate; } @keyframes hv-kay { from { transform: translateX(calc(var(--n) * -2px - 2px)); } to { transform: translateX(calc(var(--n) * 2px + 2px)); } }
+
+/* the word under the bar */
+.hv .ev-ad { --soz-kontur: #fff; z-index: var(--z-soz, 18); right: auto; width: max-content; height: auto; font-size: var(--hv-ad, 36px); line-height: 1.1; color: #0b2c4a; }
+.hv .ev-ad i { color: #1d77c5; } .hv .ev-ad span { color: #1d4f75; }
+.hv.koyu .ev-ad { --soz-kontur: #16304a; color: #fff; } .hv.koyu .ev-ad i { color: #ffd166; } .hv.koyu .ev-ad span { color: #fff3d6; }
+.hv .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3, .7, .4, 1) backwards; }
+.hv-kutlu { position: absolute; inset: 0; z-index: var(--z-odak, 30); width: 100%; height: 100%; pointer-events: none; }
+
+.hv .ev-alt:not(.yan-tek, .yan-iki) { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); }
+.hv .ev-alt:not(.yan-tek, .yan-iki) > .ev-dugmeler { width: var(--hv-en, 100%); max-width: 100%; }
+.hv .ev-alt:not(.yan-tek, .yan-iki) .ev-dugme { width: auto; padding: 0 var(--hv-pay, 9px); font-size: var(--hv-yazi, 22px); }
+.hv.bitti .ub-dinle { visibility: hidden; }
+
+/* the card of the 2. etap: sun → sunny */
+.hv.kartta .ev-sahne { filter: blur(5px); } .hv.kartta :is(.ev-alt, .ub-atla, .ev-ad) { visibility: hidden; }
+.hv-perde { position: absolute; inset: 62px 0 0; z-index: var(--z-odak, 30); display: grid; place-items: center; padding: 6px 14px 12px; transition: opacity .3s, scale .3s; } .hv-perde.gitti { opacity: 0; scale: .94; pointer-events: none; }
+.hv-kart { display: grid; justify-items: center; gap: clamp(4px, 1vh, 10px); padding: clamp(8px, 1.8vh, 20px) clamp(14px, 4vw, 34px); border: 3px solid #c9b48c; border-radius: 22px; background: #fffbf1; box-shadow: 0 8px 22px #05213533; animation: hv-gel .4s cubic-bezier(.3, .7, .4, 1.3); }
+@keyframes hv-gel { from { opacity: 0; transform: scale(.85); } }
+.hv-satir { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: center; justify-items: center; column-gap: 10px; width: min(78vw, 440px); min-height: 48px; margin: 0; padding: clamp(1px, .7vh, 8px) 8px; border: 0; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px #dfe9f1; cursor: pointer;
+  color: #0b2c4a; font: 800 clamp(23px, 3.6vh, 36px)/1.05 var(--font-oyun); -webkit-tap-highlight-color: transparent; }
+.hv-satir.okunuyor { background: #e3f1fd; box-shadow: inset 0 0 0 2.5px #1d77c5; } .hv-satir:focus-visible { outline: 3px solid #1d77c5; outline-offset: 2px; }
+.hv-satir b { font-weight: 800; } .hv-satir em { font-style: normal; color: #1d77c5; } .hv-satir i { font-style: normal; color: #8a6a3c; } .hv-satir small { font: 600 clamp(15px, 2.1vh, 21px)/1.1 var(--font-alt); color: #3d5b74; }
+.hv-basla { min-height: 44px; margin: 2px 0 4px; padding: 6px 28px; border: 0; border-radius: 14px; background: #2f8a43; color: #fff; box-shadow: 0 4px 0 #1f6a31; cursor: pointer; font: 700 20px/1.3 var(--font-oyun); } .hv-basla:active { translate: 0 3px; box-shadow: 0 1px 0 #1f6a31; }
+.hv-basla:focus-visible { outline: 3px solid #1d77c5; outline-offset: 2px; }
+@media (max-height: 480px) { .hv-perde { inset: 52px 0 0; padding: 0 14px 4px; } .hv-kart { padding: 6px 16px; } .hv-satir { grid-template-columns: 1fr 30px 1fr 1.1fr 20px 1.3fr; width: min(70vw, 500px); min-height: 44px; } .hv-satir i:nth-of-type(2)::before { content: '→'; } .hv-basla { margin: 0 0 4px; padding: 3px 26px; } }
+
+.en-renk.hv-rozet { position: relative; display: block; overflow: hidden; background: linear-gradient(#8fd2f0, #d6effa); } .en-renk.hv-rozet.yagmurlu { background: linear-gradient(#5d7c97, #a9bfcf); }
+.hv-rozet svg { display: block; width: 100%; height: 100%; }

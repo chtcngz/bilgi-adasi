@@ -1,0 +1,96 @@
+/* Kimin Şapkası? (app/english/iyelik.js; Ada 4 · Kural İstasyonu, 1. etap). The owner's night stage covers the room (upright on a
+   phone, wide on a tablet, set by iyelik.js); the people are cut from the owner's pose sheets (tools/poz_kes.py, tools/poz/iyelik.json). A light slides
+   from Efe to the owner; the others stay a little dim (the front row never too dark). The window and Next Stage ▶ are renkler.css's
+   (.rk, .rk-alan, .rk-ileri); the buttons are Ada 3's Spot buttons (zamir.css), 2 × 4. Animations always play. */
+.iy { user-select: none; -webkit-tap-highlight-color: transparent; }
+.iy-baslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.iy .rk-alan { display: flex; flex-direction: column; background: #1b2350; }
+
+/* the stage: the picture, a soft dark veil while a light is on, the people over it */
+.iy-sahne { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #1b2350 center / cover no-repeat; }
+.iy-perde { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(6, 10, 34, 0); transition: background .7s ease; }
+.iy-sahne.karanlik .iy-perde { background: rgba(6, 10, 34, .34); }
+
+.iy-kisi { position: absolute; z-index: 3; transform-origin: 50% 100%; transition: filter .6s ease; }
+.iy-kisi.iy-arka { z-index: 2; }
+.iy-kisi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .18s ease; pointer-events: none; }
+.iy-kisi img.acik { opacity: 1; }
+/* the ones out of the light: a little dim, never dark (the owner: the front row never goes too dark) */
+.iy-sahne.karanlik .iy-kisi { filter: brightness(.68) saturate(.85); }
+.iy-sahne.karanlik .iy-kisi.isikta { filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 236, 179, .55)); }
+.iy-sahne.kutlama .iy-kisi { filter: brightness(1.06) drop-shadow(0 0 8px rgba(255, 236, 179, .45)); }
+
+/* the beams: from the lamps' height down to the owner's feet (clip-path set by iyelik.js, sliding softly), a warm pool on the floor */
+.iy-huzme { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(180deg, rgba(255, 241, 184, .55) 0%, rgba(255, 241, 184, .22) 60%, rgba(255, 241, 184, .05) 100%);
+  transition: opacity .5s ease, clip-path .75s cubic-bezier(.45, .05, .25, 1); }
+.iy-havuz { position: absolute; z-index: 2; pointer-events: none; opacity: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 179, .6), rgba(255, 236, 179, 0));
+  transition: opacity .7s ease, left .65s cubic-bezier(.45, .05, .25, 1), top .65s cubic-bezier(.45, .05, .25, 1), width .65s ease, height .65s ease; }
+.iy-huzme.acik { opacity: 1; }
+.iy-havuz.acik { opacity: 1; transition-delay: .3s, 0s, 0s, 0s, 0s; }
+.iy-huzme.aninda, .iy-havuz.aninda { transition: opacity .7s ease; }
+
+/* Efe's bubble over his head (its tail at --kuyruk from its left edge); the Turkish small under the English in the tanıtım */
+.iy-balon { position: absolute; z-index: 8; display: none; box-sizing: border-box; padding: 8px 12px 9px; border-radius: 20px; background: #fff; color: #2d3a66;
+  text-align: center; line-height: 1.15; box-shadow: 0 0 0 3px #4a3a2e, 0 6px 14px #0006; transform-origin: var(--kuyruk, 30%) 100%; }
+.iy-balon.acik { display: block; }
+.iy-balon b { display: block; font-size: var(--yazi, 20px); font-weight: 950; }
+.iy-balon small { display: block; margin-top: 3px; font-size: calc(var(--yazi, 20px) * .62); font-weight: 800; color: #7a6a5a; }
+.iy-balon::before, .iy-balon::after { content: ''; position: absolute; top: 100%; width: 0; height: 0; border-style: solid; }
+.iy-balon::before { left: calc(var(--kuyruk, 30%) - 12px); border-width: 16px 9px 0 12px; border-color: #4a3a2e transparent transparent transparent; margin-top: 2px; }
+.iy-balon::after { left: calc(var(--kuyruk, 30%) - 8px); border-width: 12px 6px 0 8px; border-color: #fff transparent transparent transparent; margin-top: -1px; }
+
+/* 2: the blank in Efe's bubble (a dashed box), the word that fills it in green */
+.iy-bos { display: inline-block; min-width: 2.2em; padding: 0 4px; border: 2px dashed #8f9cd6; border-radius: 8px; color: transparent; line-height: 1.05; }
+.iy-dolu { display: inline-block; color: #2f9e44; }
+/* the buttons' 👤 / 👥 after hat / hats (the owner, 19.12.2026: the two yous told apart in the bubble too) */
+.iy-isaret { font-size: .8em; vertical-align: .05em; }
+
+
+
+/* the buttons: 2 × 4 under the stage, on the dark wood of the stage's front */
+.iy-alt { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 12px 10px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #4a3020, #2e1d13); box-shadow: inset 0 3px 0 #6b4a30; }
+.iy-alt .rk-ileri { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.iy-dugmeler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; width: min(100%, 520px); }
+.iy-dugme { position: relative; margin: 0; padding: 10px 4px 11px; border: 0; border-radius: 16px; cursor: pointer; font: inherit;
+  font-size: clamp(19px, min(5.4vw, 3.4vh), 26px); font-weight: 950; line-height: 1; color: #2d3a66; background: #fffaf0;
+  box-shadow: inset 0 0 0 2px #c9d3ff, 0 4px 0 #8f9cd6, 0 6px 10px #0005; transition: background .25s; }
+.iy-dugme:active { translate: 0 3px; box-shadow: inset 0 0 0 2px #c9d3ff, 0 1px 0 #8f9cd6, 0 2px 6px #0005; }
+.iy-dugme.secili { background: #fff3c4; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 14px 3px #ffe06699, 0 4px 0 #c9a227, 0 6px 10px #0005; }
+.iy-kac { display: block; margin-top: 3px; font-size: .55em; line-height: 1; }
+.iy-tik { position: absolute; top: -7px; right: -6px; display: none; width: 20px; height: 20px; border-radius: 50%; font-style: normal;
+  font-size: 13px; line-height: 20px; text-align: center; color: #fff; background: #40c057; box-shadow: 0 0 0 2px #fff; }
+.iy-dugme.yapildi .iy-tik { display: block; }
+.iy-dugme.dogru { background: #d3f9d8; box-shadow: inset 0 0 0 3px #51cf66, 0 4px 0 #2f9e44, 0 6px 10px #0005; }
+.iy-dugme.yanlis { background: #ffe3e3; box-shadow: inset 0 0 0 3px #ff8787, 0 4px 0 #e03131, 0 6px 10px #0005; animation: bb-salla .45s; }
+.iy-dugme.ipucu-kalici { animation: iy-parla 1.1s ease-in-out infinite; }
+@keyframes iy-parla { 0%, 100% { scale: 1; } 50% { scale: 1.08; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 16px 5px #ffe066, 0 4px 0 #8f9cd6; } }
+
+/* the etap's picture on the path */
+.en-renk.iy-rozet { position: relative; background: radial-gradient(circle at 50% 30%, #34467a, #1a2245); overflow: hidden; }
+.iy-rozet-isik { position: absolute; left: 50%; top: -6%; width: 70%; height: 100%; translate: -50% 0; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 241, 184, .75), rgba(255, 241, 184, .15)); }
+.en-daire .iy-rozet img { position: absolute; left: 50%; bottom: -4%; width: 78%; height: auto; translate: -50% 0; border-radius: 0; object-fit: contain; background: none; filter: none; }
+.en-etap.locked .iy-rozet img { filter: grayscale(1) opacity(.5); }
+
+/* ---------- Renkli Şapkalar (2. etap, .iy-s): 's ---------- */
+/* the question capsule under the top bar (the owner, 19.12.2026): thin, its corners and edge the progress capsule's, one plain
+   cream colour on the night (never the colour it names), a plain 🔊 beside it; low enough to hide no head or cap */
+.iy-soru { position: absolute; z-index: 9; top: 58px; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px;
+  height: 38px; box-sizing: border-box; padding: 0 5px 0 18px; border: 1.5px solid rgba(255, 244, 214, .55); border-radius: 19px;
+  background: rgba(22, 26, 58, .82); box-shadow: 0 2px 8px rgba(0, 0, 0, .35); white-space: nowrap; }
+.iy-soru[hidden] { display: none; }
+.iy-soru-yazi { color: #fff4d6; font-size: 19px; font-weight: 900; letter-spacing: .01em; }
+.iy-soru-ses { width: 30px; height: 30px; padding: 6px; border: 0; border-radius: 50%; cursor: pointer; color: #fff4d6; background: rgba(255, 244, 214, .14); }
+.iy-soru-ses:active { translate: 0 1px; background: rgba(255, 244, 214, .26); }
+.iy-soru-ses svg { display: block; width: 100%; height: 100%; }
+/* five buttons: one row when it is wide, 3 + 2 on a phone; the names a little smaller */
+.iy-s .iy-dugmeler { grid-template-columns: repeat(5, 1fr); width: min(100%, 640px); }
+.iy-s .iy-dugme { font-size: clamp(16px, min(4.4vw, 3vh), 22px); padding: 12px 4px 13px; }
+@media (max-width: 560px) {
+  .iy-s .iy-dugmeler { grid-template-columns: repeat(6, 1fr); }
+  .iy-s .iy-dugme { grid-column: span 2; }
+  .iy-s .iy-dugme:nth-child(4) { grid-column: 2 / span 2; }
+}

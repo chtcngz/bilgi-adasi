@@ -1,0 +1,6 @@
+<svg viewBox="0 0 80 80" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dört Mevsim">
+  <circle cx="40" cy="43" r="34" fill="#4A3728" opacity="0.14"/>
+  <circle cx="40" cy="40" r="34" fill="#52B788" stroke="#4A3728" stroke-width="3.2"/>
+  <circle cx="40" cy="40" r="27" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.4"/>
+  <path d="M40 40 L40 18 A22 22 0 0 1 62 40 Z" fill="#FFD166"/><path d="M40 40 L62 40 A22 22 0 0 1 40 62 Z" fill="#F4A261"/><path d="M40 40 L40 62 A22 22 0 0 1 18 40 Z" fill="#8ECAE6"/><path d="M40 40 L18 40 A22 22 0 0 1 40 18 Z" fill="#FFAFCC"/><circle cx="40" cy="40" r="22" stroke="#4A3728" stroke-width="2.4"/><circle cx="40" cy="40" r="5" fill="#FFB703" stroke="#4A3728" stroke-width="2"/>
+</svg>

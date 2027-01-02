@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <g stroke="#0c465c" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <circle cx="120" cy="120" r="96" stroke-width="1.5"/>
+    <circle cx="120" cy="120" r="84" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="120" cy="120" r="46" stroke-width="1.2"/>
+    <line x1="120" y1="8" x2="120" y2="232" stroke-width="1"/>
+    <line x1="8" y1="120" x2="232" y2="120" stroke-width="1"/>
+    <line x1="40" y1="40" x2="200" y2="200" stroke-width="0.9"/>
+    <line x1="200" y1="40" x2="40" y2="200" stroke-width="0.9"/>
+    <polygon points="120,26 133,107 120,120 107,107" fill="#0c465c" opacity="0.35"/>
+    <polygon points="120,214 133,133 120,120 107,133" fill="#0c465c" opacity="0.2"/>
+    <polygon points="214,120 133,133 120,120 133,107" fill="#0c465c" opacity="0.28"/>
+    <polygon points="26,120 107,133 120,120 107,107" fill="#0c465c" opacity="0.28"/>
+    <polygon points="184,56 130,110 120,120 110,110" fill="#0c465c" opacity="0.16"/>
+    <polygon points="56,184 110,130 120,120 130,130" fill="#0c465c" opacity="0.16"/>
+    <polygon points="184,184 130,130 120,120 130,110" fill="#0c465c" opacity="0.16"/>
+    <polygon points="56,56 110,110 120,120 110,130" fill="#0c465c" opacity="0.16"/>
+    <circle cx="120" cy="120" r="8" fill="#0c465c" opacity="0.35"/>
+  </g>
+</svg>

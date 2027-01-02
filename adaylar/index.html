@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Ses Adayları (…/bilgi-adasi/adaylar/): the owner's page for listening to and picking VoxCPM2 voice candidates.
+     Not linked from the game. Audio files live in adaylar/ses/<id>.mp3 and metadata in adaylar/data.json.
+     Picks and local rejections stay in this browser (localStorage) and can be copied or downloaded as selection.json. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ses Adayları · Bilgi Adası</title>
+<link rel="stylesheet" href="sayfa.css?v=3">
+</head>
+<body class="has-pickbar">
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Bilgi Adası · Ses Adayları</h1>
+      <p class="sub">Belirlenen ses adayları · VoxCPM2 (MP3) · <a href="data.json">JSON</a></p>
+    </div>
+  </div>
+  <div id="pub-status" class="gpu ok" role="status" aria-live="polite">Adaylar yükleniyor…</div>
+</header>
+
+<main class="cand-page">
+  <section class="panel cand-summary" aria-labelledby="sum-h">
+    <div class="sum-head">
+      <div>
+        <h2 id="sum-h">Aday Özeti ve Grup Hedefleri</h2>
+        <p id="sum-text" class="muted">Adaylar yükleniyor…</p>
+      </div>
+      <div class="sum-actions">
+        <button id="reset-filters" type="button" class="secondary" hidden>Filtreyi temizle</button>
+      </div>
+    </div>
+    <div id="group-grid" class="group-grid" aria-label="Sekiz ses grubu ilerlemesi"></div>
+    <p id="cand-note" class="cand-note"></p>
+  </section>
+
+  <section class="panel filters" aria-label="Filtreler">
+    <div class="filter-group">
+      <span class="filter-label">Dil</span>
+      <div class="seg" role="group" aria-label="Dil filtresi">
+        <button type="button" class="seg-btn active" data-filter="lang" data-val="all">Tümü</button>
+        <button type="button" class="seg-btn" data-filter="lang" data-val="tr">Türkçe</button>
+        <button type="button" class="seg-btn" data-filter="lang" data-val="en">İngilizce</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Ses türü</span>
+      <div class="seg" role="group" aria-label="Ses türü filtresi">
+        <button type="button" class="seg-btn active" data-filter="voice" data-val="all">Tümü</button>
+        <button type="button" class="seg-btn" data-filter="voice" data-val="girl">Kız çocuk</button>
+        <button type="button" class="seg-btn" data-filter="voice" data-val="boy">Erkek çocuk</button>
+        <button type="button" class="seg-btn" data-filter="voice" data-val="woman">Kadın</button>
+        <button type="button" class="seg-btn" data-filter="voice" data-val="man">Erkek</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Aksan</span>
+      <div class="seg" role="group" aria-label="Aksan filtresi">
+        <button type="button" class="seg-btn active" data-filter="accent" data-val="all">Tümü</button>
+        <button type="button" class="seg-btn" data-filter="accent" data-val="us">US (Amerikan)</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Göster</span>
+      <div class="seg" role="group" aria-label="Durum filtresi">
+        <button type="button" class="seg-btn active" data-filter="view" data-val="compare">Geçen + Karşılaştırma</button>
+        <button type="button" class="seg-btn" data-filter="view" data-val="picked" id="pick-tab">Seçilenler (0)</button>
+        <button type="button" class="seg-btn" data-filter="view" data-val="passed">Yalnız geçenler</button>
+        <button type="button" class="seg-btn" data-filter="view" data-val="rejected" id="rej-tab">Kaldırılanlar (0)</button>
+      </div>
+    </div>
+    <div class="filter-count" id="filter-count"></div>
+  </section>
+
+  <section id="cand-list" class="cand-grid" aria-live="polite"></section>
+</main>
+
+<div class="pickbar" role="region" aria-label="Seçim özeti">
+  <div class="pickbar-inner">
+    <div class="pick-summary">
+      <span><strong>Türkçe:</strong> <code id="pick-tr">—</code></span>
+      <span><strong>İngilizce:</strong> <code id="pick-en">—</code></span>
+      <span id="pick-rej-wrap" hidden><strong>Kaldırılan:</strong> <code id="pick-rej">0</code></span>
+    </div>
+    <div class="pick-actions">
+      <button id="copy-pick" type="button" class="pick-btn">Seçimi kopyala</button>
+      <button id="dl-pick" type="button" class="pick-btn ghost">selection.json</button>
+      <button id="clear-pick" type="button" class="pick-btn ghost">Temizle</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>Seslendirmeler yapay zekâ (VoxCPM2) ile üretilmiştir. Seçimler ve kaldırmalar bu tarayıcıda saklanır; nihai seçim dinleyerek yapılır.</p>
+</footer>
+<script src="sayfa.js?v=3"></script>
+</body>
+</html>

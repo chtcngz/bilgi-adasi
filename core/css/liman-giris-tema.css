@@ -1,0 +1,1421 @@
+/* ==========================================================================
+   Bilgi Adası · Giriş Ekranları & Keşif Limanı teması (paket: liman-giris-tema 1.0.0)
+   Loaded after genel-tema-iyilestirme.css. Wood, parchment and honey, like Genel Kültür Koyu.
+   Platforms: phone < 640px · tablet 640–1023px · web 1024–1599px · webOS 32" ≥ 1600px or html.is-webos
+   Rules: only transform and opacity animate (never turned off for prefers-reduced-motion, CLAUDE.md); no backdrop-filter; 100dvh with a 100vh fallback; env(safe-area-inset-*).
+   The variables are --lg-*: the islands' own themes use --ba-* on :root and must keep their values.
+   ========================================================================== */
+
+:root {
+  --lg-wood-dark: #4c2710;
+  --lg-wood-mid: #8b4f24;
+  --lg-wood-light: #b9753c;
+  --lg-parchment: #fdf2d6;
+  --lg-parchment-deep: #f2dfb1;
+  --lg-ink: #3e220f;
+  --lg-ink-soft: #6b4528;
+  --lg-honey-top: #ffbe3b;
+  --lg-honey-bot: #e87a1a;
+  --lg-gold: #ffd454;
+  --lg-sea-top: #37a6c4;
+  --lg-sea-mid: #2d8aa9;
+  --lg-sea-bot: #1f6d8c;
+  --lg-header-h: 58px;
+  --lg-tabbar-h: 74px;
+  --lg-touch: 52px;
+  --lg-safe-top: env(safe-area-inset-top, 0px);
+  --lg-safe-bot: env(safe-area-inset-bottom, 0px);
+  --lg-safe-l: env(safe-area-inset-left, 0px);
+  --lg-safe-r: env(safe-area-inset-right, 0px);
+  --lg-font: "Baloo 2", "Nunito", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (min-width: 640px) { :root { --lg-header-h: 64px; } }
+@media (min-width: 1600px) { :root { --lg-header-h: 78px; --lg-touch: 62px; } }
+html.is-webos { --lg-header-h: 78px; --lg-touch: 62px; }
+
+/* Warm sand under everything that is not the sea */
+:root { background: #f4e5c2; color: var(--lg-ink); }
+body { background-color: #f4e5c2; background-image: radial-gradient(#b98a4a26 .8px, transparent .9px); background-size: 9px 9px; }
+
+/* --------------------------------------------------------------------------
+   1. Wooden top bar (header.ba-wood-header) and its icon buttons
+   -------------------------------------------------------------------------- */
+header.ba-wood-header {
+  position: sticky; top: 0; z-index: 40;
+  height: auto; min-height: calc(var(--lg-header-h) + var(--lg-safe-top));
+  padding: var(--lg-safe-top) max(12px, var(--lg-safe-r), calc((100vw - 1400px) / 2)) 0 max(12px, var(--lg-safe-l), calc((100vw - 1400px) / 2));
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+  background:
+    url("../../assets/images/liman/ui/ust-bar-ahsap-liman.webp") center / 100% 100% no-repeat,
+    linear-gradient(180deg, #9d5c2b, #6f3b18);
+  border-bottom: 0;
+  box-shadow: 0 3px 8px rgba(40, 18, 5, .3);
+  color: var(--lg-parchment);
+}
+header.ba-wood-header .brand { flex: none; gap: 6px; font-family: var(--lg-font); font-size: 22px; letter-spacing: 0; color: var(--lg-parchment); text-shadow: 0 2px 0 rgba(58, 28, 9, .8); }
+header.ba-wood-header .brand-logo { display: block; width: 52px; height: 52px; margin: -4px 0 -6px; object-fit: contain; }
+header.ba-wood-header .head-right { gap: 8px; min-width: 0; flex-wrap: nowrap; }
+@media (max-width: 639px) {
+  header.ba-wood-header .brand-text { display: none; }
+  header.ba-wood-header .brand-logo { width: 46px; height: 46px; }
+  header.ba-wood-header .head-right { gap: 4px; }
+  /* Çarpım Koyu's statistics and stars may need a second line on a phone */
+  header.ba-wood-header:has(#game-tools:not([hidden])) { flex-wrap: wrap; padding-bottom: 6px; }
+}
+@media (max-width: 359px) { header.ba-wood-header .brand { display: none; } }
+
+/* The player's badge: medallion + name on a plank */
+header.ba-wood-header .head-right #player {
+  display: inline-flex; align-items: center; gap: 8px; width: auto; height: 48px; max-width: 220px; padding: 0 14px 0 3px;
+  border: 2px solid #c58a4a; border-radius: 999px; background: linear-gradient(180deg, #6e3a17, #4c2710);
+  color: var(--lg-parchment); font: 800 16px var(--lg-font); box-shadow: inset 0 2px 0 rgba(255, 220, 160, .2), 0 3px 0 #2c1406;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+#player .avatar-img, #player .avatar-emoji { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; font-size: 24px; }
+header.ba-wood-header .head-right #player .player-name { min-width: 0; padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 639px) {
+  header.ba-wood-header:has(#game-tools:not([hidden])) .head-right #player { padding-right: 3px; }
+  header.ba-wood-header:has(#game-tools:not([hidden])) .head-right #player .player-name { display: none; }
+  header.ba-wood-header:has(#game-tools:not([hidden])) .brand { display: none; }
+}
+@media (max-width: 639px) {
+  header.ba-wood-header .head-right #player { max-width: 150px; height: 46px; font-size: 15px; }
+}
+@media (max-width: 389px) {
+  header.ba-wood-header .head-right #player { max-width: 118px; }
+}
+
+/* Icon buttons: sound, parent, settings (the emoji/♫ text the scripts write stays for screen readers only) */
+header.ba-wood-header .head-right :is(#sound, #settings-button, #ust-ebeveyn) {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--lg-touch); height: var(--lg-touch); padding: 0; border: 0; border-radius: 14px;
+  background: transparent center / contain no-repeat; color: transparent; font-size: 0; line-height: 0; overflow: hidden;
+  transition: transform .12s ease;
+}
+header.ba-wood-header .head-right :is(#sound, #settings-button, #ust-ebeveyn)[hidden] { display: none; }
+header.ba-wood-header .head-right #sound { background-image: url("../../assets/images/liman/ui/ikon-ses-kapali.webp"); }
+header.ba-wood-header .head-right #sound[aria-pressed="true"] { background-image: url("../../assets/images/liman/ui/ikon-ses-acik.webp"); }
+header.ba-wood-header .head-right #settings-button { background-image: url("../../assets/images/liman/ui/ikon-ayarlar.webp"); }
+header.ba-wood-header #ust-ebeveyn img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+header.ba-wood-header .head-right:has(#settings-button[hidden]) #ust-ebeveyn { display: none; }
+header.ba-wood-header .head-right :is(#sound, #settings-button, #ust-ebeveyn):active { transform: scale(.93); }
+@media (max-width: 639px) {
+  header.ba-wood-header .head-right :is(#sound, #settings-button, #ust-ebeveyn) { width: 46px; height: 46px; }
+}
+
+/* Akvaryum: a wooden plank with the fish bowl */
+header.ba-wood-header .head-right #aquarium-button {
+  height: 48px; padding: 0 12px 0 4px; gap: 6px; border: 2px solid #c58a4a; border-radius: 999px;
+  background: linear-gradient(180deg, #6e3a17, #4c2710); color: var(--lg-parchment); font: 800 16px var(--lg-font);
+  box-shadow: inset 0 2px 0 rgba(255, 220, 160, .2), 0 3px 0 #2c1406;
+}
+header.ba-wood-header .head-right #aquarium-button[hidden] { display: none; }
+header.ba-wood-header .head-right #aquarium-button > span:first-child {
+  width: 40px; height: 40px; font-size: 0; color: transparent;
+  background: url("../../assets/images/liman/ui/ikon-akvaryum.webp") center / contain no-repeat;
+}
+header.ba-wood-header .head-right #aquarium-button b { color: var(--lg-gold); }
+
+/* Çarpım Koyu's tools */
+header.ba-wood-header #open-stats { height: 44px; border: 2px solid #c58a4a; border-radius: 14px; background: var(--lg-parchment); color: var(--lg-ink); font: 800 15px var(--lg-font); }
+header.ba-wood-header #stars { background: var(--lg-parchment); color: #7a4b12; border: 2px solid #c58a4a; }
+
+:is(header.ba-wood-header, .ba-mobile-tabbar, #profiles, .ba-koy-node, #catalog) :is(button, [tabindex]):focus-visible {
+  outline: 4px solid var(--lg-gold); outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   2. The first screens: #profiles is a full-screen harbour scene
+      (01-ilk-oyuncu: the new player form · 02-oyuncu-secimi: the players · 03-oyuncu-kodu: the code)
+   -------------------------------------------------------------------------- */
+dialog#profiles.lg-giris {
+  width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; margin: 0; inset: 0;
+  padding: calc(10px + var(--lg-safe-top)) max(14px, var(--lg-safe-r)) calc(16px + var(--lg-safe-bot)) max(14px, var(--lg-safe-l));
+  border: 0; border-radius: 0; box-shadow: none; text-align: center; color: var(--lg-ink);
+  background: url("../../assets/images/liman/zeminler/giris-zemin-mobil.webp") center bottom / cover no-repeat, var(--lg-sea-top);
+  overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
+@supports (height: 100dvh) { dialog#profiles.lg-giris { height: 100dvh; max-height: 100dvh; } }
+dialog#profiles.lg-giris[open] { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: fade .3s ease-out; }
+dialog#profiles.lg-giris::backdrop { background: var(--lg-sea-mid); }
+@media (min-width: 640px) {
+  dialog#profiles.lg-giris { background-image: url("../../assets/images/liman/zeminler/giris-zemin-masaustu.webp"); background-position: center; }
+}
+
+/* Logo */
+#profiles.lg-giris .welcome { flex: none; height: auto; margin: 0; overflow: visible; background: none; }
+#profiles.lg-giris .welcome::after { display: none; }
+#profiles .lg-logo { display: block; width: clamp(128px, 36vw, 200px); height: auto; aspect-ratio: 1; margin: 0 auto -6px; }
+@media (max-height: 700px) { #profiles .lg-logo { width: clamp(100px, 26vw, 150px); } }
+
+/* Parent sign-in: a wooden padlock in the corner */
+#profiles .ebeveyn-giris {
+  position: absolute; left: max(10px, var(--lg-safe-l)); top: calc(10px + var(--lg-safe-top)); z-index: 2;
+  display: grid; justify-items: center; gap: 2px; width: 76px; margin: 0; padding: 0; border: 0; background: none;
+  color: #fff; font: 800 12.5px/1.15 var(--lg-font); text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 6px rgba(0, 0, 0, .35);
+  transition: transform .12s ease;
+}
+#profiles .ebeveyn-giris[hidden] { display: none; }
+#profiles .ebeveyn-giris img { width: var(--lg-touch); height: var(--lg-touch); object-fit: contain; }
+#profiles .ebeveyn-giris:active { transform: scale(.94); }
+
+/* The parchment card: real hand-painted wood + rope parchment frame (panel-parsomen.webp, 720×960) */
+.ba-parchment-card, #profiles .lg-kart {
+  position: relative; flex: none; width: min(94vw, 500px); margin: 0 auto;
+  padding: clamp(8px, 2vw, 18px) clamp(10px, 2.5vw, 22px) clamp(10px, 2.2vw, 18px);
+  background: transparent;
+  border: 24px solid transparent;
+  border-image-source: url("../../assets/images/liman/ui/panel-parsomen.webp");
+  border-image-slice: 165 155 165 155 fill;
+  border-image-width: 34px 30px 34px 30px;
+  border-image-outset: 8px;
+  border-image-repeat: stretch;
+  border-radius: 0; outline: 0; box-shadow: none;
+  color: var(--lg-ink); contain: layout style; animation: card-in .35s ease-out both;
+}
+@media (min-width: 640px) {
+  #profiles .lg-kart {
+    width: min(90vw, 560px);
+    border-width: 28px;
+    border-image-width: 40px 36px 40px 36px;
+  }
+}
+@media (min-width: 1024px) { #profiles .lg-kart { width: min(58vw, 600px); } }
+#profiles .welcome-eyebrow { margin: 0; color: var(--lg-ink-soft); font: 800 14.5px var(--lg-font); }
+#profiles #profiles-title { margin: 0 0 8px; font: 900 clamp(22px, 5.8vw, 32px)/1.12 var(--lg-font); letter-spacing: .01em; color: var(--lg-ink); text-transform: none; }
+#profiles.adding #profiles-title, #profiles.joining #profiles-title { margin-top: 0; }
+#profiles.adding #profiles-title::after, #profiles.joining #profiles-title::after { color: #b4561a; font-size: 16px; }
+#profiles .app-version { display: inline-block; margin: 2px 0 0; padding: 3px 11px; border-radius: 999px; background: rgba(58, 28, 9, .58); border: 1px solid rgba(255, 224, 155, .28); color: #FFF8E6; font-size: 12px; font-weight: 800; text-shadow: none; }
+
+/* 02 · Players: medallions with a wooden name plate */
+#profiles #players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin: 6px 0 4px; text-align: center; }
+#profiles #players:empty { display: none; }
+#profiles #players:has(> :only-child) { grid-template-columns: minmax(0, 190px); justify-content: center; }
+@media (min-width: 640px) {
+  /* Keep 2 or 4 players in a balanced 2×2 grid; 3, 5, 6+ players use 3 columns */
+  #profiles #players { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #profiles #players:has(> :only-child) { grid-template-columns: minmax(0, 190px); justify-content: center; }
+  #profiles #players:has(> :nth-child(4):last-child),
+  #profiles #players:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 190px)); justify-content: center; gap: 18px 28px; }
+}
+#profiles .player-card, #profiles .player-card.current {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 0; min-height: 0; padding: 0;
+  border: 0; border-radius: 18px; background: transparent; box-shadow: none; text-align: center; touch-action: manipulation;
+}
+#profiles .player-card:focus:not(:focus-visible) { outline: none; }
+#profiles .player-card .player-face {
+  display: block; width: min(100%, 126px); height: auto; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 64px;
+  transition: transform .16s ease;
+}
+#profiles .player-card .player-face img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#profiles .player-card .player-face .avatar-emoji { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; border: 6px solid #a8743c; background: #cfe9f2; }
+#profiles .player-card .player-text {
+  position: relative; display: grid; justify-items: center; width: auto; min-width: 96px; max-width: 100%; margin-top: -14px; padding: 2px 14px 3px;
+  border: 6px solid transparent;
+  border-image: url("../../assets/images/liman/ui/buton-ahsap-ikincil.webp") 44 64 44 64 fill / 12px 18px / 2px stretch;
+  border-radius: 0; background: transparent; color: var(--lg-parchment); box-shadow: none;
+}
+#profiles .player-card .player-text strong { font: 800 clamp(15px, 4.2vw, 18px)/1.12 var(--lg-font); text-shadow: 0 1px 0 rgba(58, 28, 9, .85); overflow-wrap: anywhere; }
+#profiles .player-card .player-text small { margin: 0; padding: 0; background: none; color: #ffe7b0; font-size: 12px; font-weight: 800; }
+#profiles .player-card .player-go { display: none; }
+#profiles .player-card.current .player-face { filter: none; }
+#profiles .player-card.current::before {
+  content: ""; position: absolute; left: 50%; top: 2px; width: min(94%, 122px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--lg-gold), 0 0 18px 6px rgba(255, 212, 84, .75); pointer-events: none;
+}
+#profiles .player-card.current .player-text {
+  border-image-source: url("../../assets/images/liman/ui/buton-bal-birincil.webp");
+  border-image-slice: 38 84 38 84 fill;
+  border-image-width: 12px 24px;
+  color: #fffdf7;
+}
+#profiles .player-card.current .player-text strong { text-shadow: 0 1px 0 rgba(76, 39, 16, .75); }
+#profiles .player-card.current .player-text small { color: #fff4d2; }
+#profiles .player-card:active { transform: none; box-shadow: none; }
+#profiles .player-card:active .player-face { transform: scale(.95); }
+@media (hover: hover) {
+  #profiles .player-card:hover { transform: none; border: 0; box-shadow: none; background: transparent; }
+  #profiles .player-card:hover .player-face { animation: none; transform: translateY(-4px) scale(1.03); }
+}
+
+/* Buttons under the card, in the thumb zone: real painted honey & riveted wood buttons */
+#profiles .lg-giris-alt { flex: none; display: grid; justify-items: center; gap: 6px; width: min(92vw, 400px); margin-top: auto; padding-top: 2px; }
+#profiles .lg-giris-alt:not(:has(> :not([hidden]))) { display: none; }
+#profiles .ba-btn-primary, #profiles #add-player {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: var(--lg-touch); margin: 0; padding: 4px 26px;
+  border: 10px solid transparent;
+  border-image: url("../../assets/images/liman/ui/buton-bal-birincil.webp") 38 84 38 84 fill / 16px 36px / 2px stretch;
+  border-radius: 999px; background: transparent;
+  color: #fffdf7; font: 800 clamp(18px, 2.2vw, 22px) var(--lg-font); letter-spacing: .2px; text-shadow: 0 2px 0 rgba(76, 39, 16, .65);
+  box-shadow: none; transition: transform .1s ease;
+}
+#profiles #add-player span { display: inline-grid; place-items: center; width: 26px; height: 26px; margin: 0; border-radius: 50%; background: rgba(255, 255, 255, .3); color: #fff; }
+#profiles .ba-btn-primary:active, #profiles #add-player:active { transform: translateY(3px); }
+#profiles .ba-btn-primary:disabled { opacity: .6; cursor: progress; }
+#profiles .ba-btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin: 6px 0 0; padding: 4px 20px;
+  border: 8px solid transparent;
+  border-image: url("../../assets/images/liman/ui/buton-ahsap-ikincil.webp") 44 64 44 64 fill / 14px 22px / 2px stretch;
+  border-radius: 12px; background: transparent;
+  color: #fffdf5; font: 800 clamp(15px, 1.8vw, 18px) var(--lg-font); text-decoration: none; text-shadow: 0 1.5px 2px rgba(40, 18, 5, .95);
+  filter: drop-shadow(0 2px 4px rgba(30, 14, 4, .32));
+  box-shadow: none; transition: transform .1s ease, filter .15s ease;
+}
+#profiles .ba-btn-secondary:active { transform: translateY(2px); }
+#profiles .lg-giris-alt .join-link { width: auto; min-width: min(100%, 260px); margin: 0; }
+#profiles .join-link img { width: 28px; height: 28px; object-fit: contain; }
+#profiles .join-link[hidden], #profiles #add-player[hidden], #profiles .ba-btn-secondary[hidden] { display: none; }
+
+/* 01 · New player: name, grade, icon */
+#profiles #register, #profiles #join { text-align: left; }
+#profiles #register > label, #profiles #join > label { min-width: 0; display: grid; gap: 4px; margin: 2px 0 8px; color: var(--lg-ink); font: 800 15px var(--lg-font); }
+#profiles #player-name, #settings #edit-name {
+  width: 100%; min-height: 48px; padding: 8px 14px; border: 3px solid var(--lg-wood-mid); border-radius: 14px;
+  background: #fffaf0; color: var(--lg-ink); font: 800 19px var(--lg-font); box-shadow: inset 0 3px 0 rgba(139, 79, 36, .15);
+}
+#profiles #player-name:focus, #settings #edit-name:focus { outline: none; border-color: #d68a1c; box-shadow: 0 0 0 4px rgba(255, 212, 84, .6); }
+:is(#register, #edit-player) fieldset { margin: 6px 0 8px; padding: 6px 8px 8px; border: 2px dashed #c99a5e; border-radius: 14px; background: rgba(255, 250, 235, .65); }
+:is(#register, #edit-player) legend { padding: 0 6px; color: var(--lg-ink); font: 800 15px var(--lg-font); }
+:is(#grade-choices, #edit-grades) { display: flex; flex-wrap: wrap; gap: 6px; }
+:is(#grade-choices, #edit-grades) span {
+  display: grid; place-items: center; min-height: 44px; padding: 6px 14px; border: 2.5px solid #b98a52; border-radius: 999px;
+  background: #fff4dc; color: var(--lg-ink-soft); font: 800 15px var(--lg-font); box-shadow: 0 2px 0 #c99a5e;
+}
+:is(#grade-choices, #edit-grades) input:checked + span {
+  border-color: var(--lg-gold); background: linear-gradient(180deg, #9a5a28, var(--lg-wood-dark)); color: #fff3d0;
+  box-shadow: 0 0 0 3px var(--lg-gold), 0 3px 0 #2c1406;
+}
+:is(#grade-choices, #edit-grades) input:focus-visible + span { outline: 4px solid var(--lg-gold); outline-offset: 3px; }
+:is(#icons, #edit-icons) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; justify-items: center; align-items: start; }
+:is(#icons, #edit-icons) label { display: block; width: 100%; line-height: 0; text-align: center; }
+@media (min-width: 480px) { :is(#icons, #edit-icons) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+:is(#icons, #edit-icons) span { display: inline-block; width: min(100%, 66px); height: auto; padding: 2px; border: 0; background: none; border-radius: 50%; font-size: 30px; transition: transform .15s ease; }
+:is(#icons, #edit-icons) span img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+:is(#icons, #edit-icons) input:checked + span { border: 0; background: none; transform: scale(1.06); box-shadow: 0 0 0 4px var(--lg-gold), 0 0 14px 4px rgba(255, 212, 84, .65); }
+:is(#icons, #edit-icons) input:focus-visible + span { outline: 4px solid var(--lg-gold); outline-offset: 2px; }
+#profiles #register .ba-btn-primary { margin-top: 2px; }
+
+/* 03 · Kaptan kodu */
+#profiles .join-hint { margin: 4px 0 10px; color: var(--lg-ink-soft); font-weight: 700; line-height: 1.4; }
+#profiles .lg-kod-kutu {
+  display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border: 3px solid var(--lg-wood-mid); border-radius: 16px;
+  background: #fffaf0; box-shadow: inset 0 3px 0 rgba(139, 79, 36, .15);
+}
+#profiles .lg-kod-kutu:focus-within { border-color: #d68a1c; box-shadow: 0 0 0 4px rgba(255, 212, 84, .6); }
+#profiles .lg-kod-kutu img { flex: none; width: 48px; height: 48px; object-fit: contain; }
+#profiles #join-code {
+  flex: 1; width: 100%; min-width: 0; min-height: 54px; padding: 6px 4px; border: 0; background: transparent; box-shadow: none; outline: none;
+  color: var(--lg-ink); font: 800 clamp(22px, 6vw, 28px) var(--lg-font); letter-spacing: .18em; text-transform: uppercase;
+}
+#profiles #join-code:focus { box-shadow: none; }
+#profiles #join-note { min-height: 1.4em; margin: 4px 0 8px; color: #9b3d12; font-weight: 800; }
+
+/* Keep the logo visible on adding/joining (beat base.css's #profiles.joining :is(..., #players) specificity) */
+#profiles#profiles.lg-giris:is(.adding, .joining) .welcome { display: block; }
+#profiles.lg-giris:is(.adding, .joining) .lg-logo { width: clamp(92px, 24vw, 150px); margin: 0 auto -8px; }
+#profiles.lg-giris:is(.adding, .joining) #players { display: none; }
+#profiles.lg-giris:is(.adding, .joining) .lg-giris-alt { display: none; }
+@media (max-height: 680px) {
+  #profiles#profiles.lg-giris:is(.adding, .joining) .welcome { display: none; }
+  #profiles.lg-giris:is(.adding, .joining) { padding-top: calc(74px + var(--lg-safe-top)); }
+}
+
+/* --------------------------------------------------------------------------
+   3. Keşif Limanı (04-kesif-limani): the harbour of painted bays
+   -------------------------------------------------------------------------- */
+/* The harbour (both grades 1-4 and preschool) fills the page edge to edge on one continuous painted sea */
+html:has(#catalog:not([hidden]) #kesif:not([hidden]) .kh-map.is-liman),
+body:has(#catalog:not([hidden]) #kesif:not([hidden]) .kh-map.is-liman),
+html:has(#catalog:not([hidden]) #elif-card:not([hidden])),
+body:has(#catalog:not([hidden]) #elif-card:not([hidden])) { background: var(--lg-sea-top); }
+body:has(#catalog:not([hidden]) #kesif:not([hidden]) .kh-map.is-liman) main,
+body:has(#catalog:not([hidden]) #elif-card:not([hidden])) main { width: 100%; margin: 0; }
+/* Continuous painted ocean from the bottom edge of the wooden header — zero horizontal seam */
+#catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman),
+#catalog:not([hidden]):has(#elif-card:not([hidden])) {
+  position: relative;
+  min-height: calc(100vh - var(--lg-header-h) - var(--lg-safe-top));
+  background: url("../../assets/images/liman/zeminler/liman-deniz-dikey.webp") center top / cover no-repeat, linear-gradient(180deg, var(--lg-sea-top), var(--lg-sea-mid) 55%, var(--lg-sea-bot));
+}
+@supports (min-height: 100dvh) {
+  #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman),
+  #catalog:not([hidden]):has(#elif-card:not([hidden])) {
+    min-height: calc(100dvh - var(--lg-header-h) - var(--lg-safe-top));
+  }
+}
+@media (min-width: 640px) and (orientation: landscape), (min-width: 1024px) {
+  #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman),
+  #catalog:not([hidden]):has(#elif-card:not([hidden])) {
+    background: url("../../assets/images/liman/zeminler/liman-deniz-yatay.webp") center / cover no-repeat, var(--lg-sea-top);
+  }
+}
+/* the harbour has Akvaryum İskelesi, and inside a bay the top bar and the tab bar open the tank */
+#catalog:not([hidden]):has(#kesif:not([hidden])) #aquarium-card { display: none; }
+#catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman) .kesif { display: block; margin: 0; }
+
+/* In Keşif Limanı: Captain badge (profil-cerceve.webp) on the left, ship-wheel "KEŞİF LİMANI" (baslik-kesif-limani.webp) in center, icons on right */
+body:has(#catalog:not([hidden])) header.ba-wood-header {
+  padding-inline: max(12px, var(--lg-safe-l)) max(12px, var(--lg-safe-r));
+}
+body:has(#catalog:not([hidden])) header.ba-wood-header .brand { display: none; }
+body:has(#catalog:not([hidden])) header.ba-wood-header .head-right { flex: 1; justify-content: flex-end; gap: 8px; }
+body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #aquarium-button { display: none; }
+@media (min-width: 1024px) {
+  body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #aquarium-button:not([hidden]) { display: inline-flex; }
+}
+body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #player.ba-player-badge {
+  --pb-h: clamp(54px, 4.8vw, 74px);
+  --pb-w: calc(var(--pb-h) * 2.42);
+  position: relative; isolation: isolate; overflow: visible; flex: none;
+  margin-right: auto; display: inline-flex; align-items: center;
+  width: var(--pb-w); height: var(--pb-h); max-width: none;
+  padding: 0 calc(var(--pb-h) * .28) 0 calc(var(--pb-h) * 1.08);
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: #fff8e6; text-align: left; z-index: 46;
+}
+body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #player.ba-player-badge::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: url("../../assets/images/liman/ui/profil-cerceve.webp") left center / 100% 100% no-repeat;
+}
+body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #player.ba-player-badge .ba-player-avatar {
+  position: absolute; left: calc(var(--pb-h) * .12); top: 50%; translate: 0 -50%; z-index: 1;
+  width: calc(var(--pb-h) * .78); height: calc(var(--pb-h) * .78); margin: 0; border: 0; border-radius: 50%;
+  object-fit: cover; box-shadow: none;
+}
+header.ba-wood-header .head-right #player.ba-player-badge span {
+  background: transparent; padding: 0; border-radius: 0; color: inherit; font-size: inherit;
+}
+header.ba-wood-header .head-right #player.ba-player-badge .ba-player-meta {
+  position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 3px; width: 100%; min-width: 0;
+}
+header.ba-wood-header .head-right #player.ba-player-badge .ba-player-name {
+  font-family: var(--lg-font); font-weight: 800; font-size: clamp(13px, 1.25vw, 18px); line-height: 1.05;
+  color: #fff8e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1.5px 0 #4c2710;
+}
+header.ba-wood-header .head-right #player.ba-player-badge .ba-player-bar {
+  display: block; width: 92%; height: 6px; border-radius: 99px; background: rgba(54, 26, 9, .65); overflow: hidden;
+}
+header.ba-wood-header .head-right #player.ba-player-badge .ba-player-bar > i {
+  display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffdf6b, #ff9d2e);
+}
+header.ba-wood-header .head-right #player.ba-player-badge .ba-player-stars {
+  font-family: var(--lg-font); font-size: clamp(10.5px, .95vw, 13.5px); font-weight: 800; color: #ffe37d; line-height: 1;
+  text-shadow: 0 1px 0 #4c2710;
+}
+/* Outside Keşif Limanı (inside a game): keep the compact pill without the bar/stars */
+body:not(:has(#catalog:not([hidden]))) #player :is(.ba-player-bar, .ba-player-stars) { display: none; }
+@media (max-width: 639px) {
+  body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #player.ba-player-badge {
+    --pb-h: 50px;
+  }
+  header.ba-wood-header .head-right #player.ba-player-badge .ba-player-bar { height: 5px; }
+}
+
+/* Ship-wheel & chained hanging "KEŞİF LİMANI" plaque (baslik-kesif-limani.webp) */
+#catalog:has(#kesif:not([hidden]) .kh-map.is-liman) .harbor-heading,
+#catalog:has(#elif-card:not([hidden])) .harbor-heading {
+  position: relative; z-index: 45; display: flex; align-items: flex-start; justify-content: center;
+  padding: 0; margin-top: -10px; background: transparent; text-align: center; pointer-events: none;
+}
+#catalog:has(#kesif:not([hidden]) .kh-map.is-liman) .harbor-heading :is(.grade, .greeting),
+#catalog:has(#elif-card:not([hidden])) .harbor-heading :is(.grade, .greeting) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+#catalog:has(#kesif:not([hidden]) .kh-map.is-liman) .harbor-heading h1,
+#catalog:has(#elif-card:not([hidden])) .harbor-heading h1 {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: .25em;
+  width: clamp(210px, 56vw, 290px); aspect-ratio: 640 / 317; margin: 0; padding: 8px 18px 0;
+  font: 900 clamp(17px, 4.4vw, 24px)/1 var(--lg-font); letter-spacing: .04em; text-transform: uppercase;
+  color: #fff8e6; text-shadow: 0 2px 0 #4c2710, 0 3px 6px rgba(40, 18, 5, .45);
+  background: url("../../assets/images/liman/ui/baslik-kesif-limani.webp") center / contain no-repeat;
+  border-radius: 0; box-shadow: none; pointer-events: auto;
+}
+#catalog #catalog-title:focus, #catalog #catalog-title:focus-visible { outline: none; }
+#catalog:has(#kesif:not([hidden]) .kh-map.is-liman) .harbor-heading h1 em,
+#catalog:has(#elif-card:not([hidden])) .harbor-heading h1 em { color: var(--lg-gold); font-style: normal; }
+@media (min-width: 1024px) {
+  #catalog:has(#kesif:not([hidden]) .kh-map.is-liman) .harbor-heading {
+    position: fixed; top: calc(var(--lg-safe-top) - 4px); left: 50%; right: auto; translate: -50% 0;
+    height: auto; padding: 0; margin: 0; pointer-events: none;
+  }
+  #catalog:has(#kesif:not([hidden]) .kh-map.is-liman) .harbor-heading h1 {
+    width: clamp(250px, 23vw, 350px);
+    font-size: clamp(19px, 1.85vw, 27px);
+  }
+}
+
+/* The map box while it shows the harbour: transparent so #catalog's continuous ocean shines through */
+.kh-map.is-liman, .kh-map.is-liman.is-diorama {
+  width: 100%; max-width: none; height: auto; aspect-ratio: auto; margin: 0; overflow: hidden;
+  border-radius: 0; box-shadow: none; background: transparent; container-type: normal;
+}
+.kh-map.is-liman > .kh-scene[data-level="koylar"] { position: relative; inset: auto; }
+.lg-liman {
+  --koy-w: min(64vw, 290px);
+  position: relative; display: flex; flex-direction: column; padding: 4px 0 28px;
+  background: transparent;
+}
+.lg-rota { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.lg-rota path {
+  fill: none; stroke: rgba(255, 250, 232, .68); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 8 8;
+  animation: lg-rota-ak 1.9s linear infinite;
+}
+@keyframes lg-rota-ak {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -16; }
+}
+
+/* Living harbor sea layer: sparkles, gliding gulls, interactive sailboat/buoys/whale, tap ripples */
+.ba-sea-decor {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+
+/* Sunlit ocean sparkles */
+.ba-sea-glint {
+  position: absolute; z-index: 2; left: var(--gmx); top: var(--gmy); width: var(--gs, 16px); height: auto;
+  translate: -50% -50%; opacity: 0; pointer-events: none; user-select: none;
+  animation: lg-glint var(--gdur, 4.5s) ease-in-out var(--gdel, 0s) infinite;
+}
+@keyframes lg-glint {
+  0%, 100% { opacity: 0; transform: scale(.45) rotate(0deg); }
+  45% { opacity: .82; transform: scale(1) rotate(22deg); }
+  70% { opacity: .2; transform: scale(.65) rotate(36deg); }
+}
+
+/* Distant gliding seagulls */
+.ba-sea-gull {
+  position: absolute; z-index: 2; left: -64px; top: var(--gmt, 10%); width: 46px; height: 22px;
+  pointer-events: none; user-select: none; opacity: .76;
+  animation: lg-gull-drift var(--gd, 32s) linear var(--gdelay, 0s) infinite;
+}
+.ba-sea-gull.is-rev {
+  left: auto; right: -64px;
+  animation-name: lg-gull-drift-rev;
+}
+.ba-sea-gull svg {
+  display: block; width: 100%; height: 100%;
+  animation: lg-gull-flap 1.7s ease-in-out infinite;
+}
+@keyframes lg-gull-drift {
+  0% { transform: translate3d(0, 0, 0) scale(var(--gsc, 1)); }
+  50% { transform: translate3d(calc(50vw + 64px), -12px, 0) scale(var(--gsc, 1)); }
+  100% { transform: translate3d(calc(100vw + 132px), 4px, 0) scale(var(--gsc, 1)); }
+}
+@keyframes lg-gull-drift-rev {
+  0% { transform: translate3d(0, 0, 0) scaleX(-1) scale(var(--gsc, 1)); }
+  50% { transform: translate3d(calc(-50vw - 64px), -10px, 0) scaleX(-1) scale(var(--gsc, 1)); }
+  100% { transform: translate3d(calc(-100vw - 132px), 6px, 0) scaleX(-1) scale(var(--gsc, 1)); }
+}
+@keyframes lg-gull-flap {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50% { transform: scaleY(.76) translateY(-2px); }
+}
+
+/* Sea props (buoys, sailboat, rocks): interactive toys on mobile + full panorama on desktop */
+.ba-sea-prop { display: none; }
+.ba-sea-prop.is-mobile-ok {
+  display: grid; place-items: center; position: absolute; z-index: 2;
+  left: var(--mx); top: var(--my); translate: -50% -50%;
+  user-select: none;
+}
+.ba-sea-prop.is-interactive {
+  z-index: 5; pointer-events: auto; cursor: pointer; min-width: 44px; min-height: 44px; padding: 6px;
+  border: 0; border-radius: 50%; background: transparent;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ba-sea-prop.is-interactive img {
+  position: relative; z-index: 2; display: block; width: var(--mw, var(--pw, 44px)); height: auto;
+  pointer-events: none; transform-origin: 50% 82%;
+}
+.ba-prop-wake {
+  position: absolute; left: 50%; bottom: 16%; z-index: 1; width: 78%; height: 14px;
+  translate: -50% 0; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .52); opacity: .55; pointer-events: none;
+  animation: lg-wake-pulse 3.2s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes lg-wake-pulse {
+  0%, 100% { transform: scale(.92); opacity: .42; }
+  50% { transform: scale(1.14); opacity: .72; }
+}
+.ba-sea-prop.is-boat img { animation: lg-boat-idle 4.6s ease-in-out var(--d, 0s) infinite; }
+.ba-sea-prop.is-buoy img { animation: lg-buoy-idle 3.4s ease-in-out var(--d, 0s) infinite; }
+.ba-sea-prop.is-whale img { animation: lg-whale-idle 3.1s ease-in-out var(--d, 0s) infinite; transform-origin: 50% 65%; }
+.ba-sea-prop.is-whale .ba-prop-wake { width: 88%; bottom: 8%; height: 16px; }
+.ba-sea-prop.is-boat.is-reacting img { animation: lg-boat-gust .95s cubic-bezier(.22, 1.3, .36, 1); }
+.ba-sea-prop.is-buoy.is-reacting img { animation: lg-buoy-bounce .88s cubic-bezier(.22, 1.35, .36, 1); }
+.ba-sea-prop.is-whale.is-leaping img { animation: lg-whale-leap 1.35s cubic-bezier(.32, .05, .28, 1); }
+.ba-whale-spray {
+  position: absolute; left: 50%; top: 48%; z-index: 3; width: 0; height: 0; pointer-events: none;
+}
+.ba-whale-spray i {
+  position: absolute; left: -4px; top: -6px; width: 8px; height: 12px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: #effdff; border: 1.2px solid rgba(76, 39, 16, .35);
+  opacity: 0; pointer-events: none;
+}
+.ba-whale-spray i:nth-child(1) { --dx: -32px; --dy: -48px; --rot: -30deg; --sdel: .04s; }
+.ba-whale-spray i:nth-child(2) { --dx: -10px; --dy: -64px; --rot: -10deg; --sdel: .08s; }
+.ba-whale-spray i:nth-child(3) { --dx: 16px; --dy: -66px; --rot: 12deg; --sdel: .06s; }
+.ba-whale-spray i:nth-child(4) { --dx: 38px; --dy: -46px; --rot: 28deg; --sdel: .12s; }
+.ba-whale-spray i:nth-child(5) { --dx: 32px; --dy: -34px; --rot: 24deg; --sdel: .68s; }
+.ba-sea-prop.is-whale.is-leaping .ba-whale-spray i {
+  animation: lg-whale-drop .68s cubic-bezier(.2, .85, .35, 1) var(--sdel, 0s) forwards;
+}
+@keyframes lg-whale-idle {
+  0%, 100% { transform: translate3d(-5px, 3px, 0) rotate(-5.5deg); }
+  50% { transform: translate3d(5px, -6px, 0) rotate(4.5deg); }
+}
+@keyframes lg-whale-leap {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); opacity: 1; }
+  14% { transform: translate3d(-8px, 14px, 0) rotate(13deg) scale(.92, .84); opacity: .88; }
+  40% { transform: translate3d(16px, -64px, 0) rotate(-26deg) scale(1.18, 1.12); opacity: 1; }
+  62% { transform: translate3d(34px, -42px, 0) rotate(16deg) scale(1.12, 1.06); opacity: 1; }
+  78% { transform: translate3d(42px, 18px, 0) rotate(34deg) scale(.86, .78); opacity: .28; }
+  92% { transform: translate3d(6px, -6px, 0) rotate(-7deg) scale(1.04, 1.02); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); opacity: 1; }
+}
+@keyframes lg-whale-drop {
+  0% { transform: translate3d(0, 0, 0) scale(.5) rotate(0deg); opacity: 0; }
+  22% { opacity: .95; }
+  100% { transform: translate3d(var(--dx), var(--dy), 0) scale(1.05) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes lg-boat-idle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2.2deg); }
+  50% { transform: translate3d(2px, -4px, 0) rotate(2.6deg); }
+}
+@keyframes lg-buoy-idle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50% { transform: translate3d(0, -3.5px, 0) rotate(4deg); }
+}
+@keyframes lg-boat-gust {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate3d(8px, -11px, 0) rotate(11deg) scale(1.1); }
+  58% { transform: translate3d(-4px, 2px, 0) rotate(-6deg) scale(.97); }
+  80% { transform: translate3d(2px, -2px, 0) rotate(3deg) scale(1.02); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes lg-buoy-bounce {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+  20% { transform: translate3d(0, 7px, 0) rotate(-10deg) scale(1.08, .86); }
+  48% { transform: translate3d(0, -13px, 0) rotate(13deg) scale(.93, 1.1); }
+  72% { transform: translate3d(0, 2px, 0) rotate(-7deg) scale(1.03, .97); }
+  88% { transform: translate3d(0, -3px, 0) rotate(4deg) scale(1, 1); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+}
+
+/* Water tap ripple */
+.ba-sea-ripple {
+  position: absolute; z-index: 1; width: 46px; height: 28px; translate: -50% -50%;
+  pointer-events: none;
+}
+.ba-sea-ripple.is-large { width: 68px; height: 40px; }
+.ba-sea-ripple::before,
+.ba-sea-ripple i {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, .82);
+  animation: lg-sea-ripple .78s cubic-bezier(.16, .84, .44, 1) forwards;
+}
+.ba-sea-ripple i {
+  border-width: 2px; border-color: rgba(255, 248, 224, .65);
+  animation-delay: .12s; opacity: 0;
+}
+@keyframes lg-sea-ripple {
+  0% { transform: scale(.22); opacity: .88; }
+  100% { transform: scale(2.05); opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+  .ba-sea-glint { left: var(--gx); top: var(--gy); }
+  .ba-sea-gull { top: var(--gt, 12%); }
+  .ba-sea-prop,
+  .ba-sea-prop.is-mobile-ok {
+    display: grid; place-items: center; position: absolute; z-index: 2;
+    left: var(--px); top: var(--py); translate: -50% -50%;
+    user-select: none;
+  }
+  .ba-sea-prop.is-interactive { z-index: 5; }
+  .ba-sea-prop.is-rock { display: block; width: var(--pw, 54px); height: auto; pointer-events: none; }
+  .ba-sea-prop.is-interactive img { width: var(--pw, 44px); }
+  @media (hover: hover) {
+    .ba-sea-prop.is-interactive:hover { transform: scale(1.09); transition: transform .16s ease; }
+  }
+}
+
+/* One bay: v2 sea-level island diorama (blends directly into the sea — NO artificial CSS rings or masks) */
+.ba-koy-node {
+  position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; flex: none;
+  width: var(--koy-w); margin: 0; padding: 0; border: 0; border-radius: 26px; background: transparent; color: inherit; font: inherit;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; contain: layout style;
+  transition: transform .16s ease;
+}
+.lg-liman > .ba-koy-node { align-self: flex-start; margin-left: 3%; }
+.lg-liman > .ba-koy-node:nth-of-type(even) { align-self: flex-end; margin-left: 0; margin-right: 3%; }
+.lg-liman > .ba-koy-node.is-hero { align-self: center; margin: 0 auto 6px; width: min(78vw, 330px); z-index: 4; }
+.lg-liman > .ba-koy-node + .ba-koy-node { margin-top: calc(var(--koy-w) * -.14); }
+.lg-liman > .ba-koy-node.is-hero + .ba-koy-node { margin-top: calc(var(--koy-w) * -.06); }
+.ba-koy-node:active { transform: scale(.96); }
+.ba-koy-node img.ba-koy-art {
+  position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; pointer-events: none;
+  animation: lg-ada-suz 5.2s ease-in-out calc(var(--n, 0) * -.65s) infinite;
+}
+@keyframes lg-ada-suz {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3.5px, 0); }
+}
+.lg-tekne {
+  position: absolute; z-index: 3; right: -5%; bottom: 24%; width: clamp(46px, 26%, 76px); height: auto; pointer-events: none;
+  transform-origin: 50% 80%; animation: lg-tekne-bob 3.8s ease-in-out infinite;
+}
+@keyframes lg-tekne-bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, -4.5px, 0) rotate(3deg); }
+}
+.ba-koy-hale {
+  position: absolute; z-index: 0; left: 50%; top: 52%; width: 92%; height: auto; aspect-ratio: 1; translate: -50% -50%;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.ba-koy-node.current .ba-koy-hale, .ba-koy-node.here .ba-koy-hale { opacity: .85; animation: lg-hale 2.4s ease-in-out infinite; }
+@keyframes lg-hale { 50% { opacity: .45; transform: scale(1.05); } }
+
+/* Thin compact bay plaque (tabela-koy-ince.webp): crisp, never overlaps neighboring islands */
+.ba-koy-sign {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 132px; max-width: 190px;
+  margin-top: -22px; padding: 6px 14px 7px;
+  background: url("../../assets/images/liman/ui/tabela-koy-ince.webp") center / 100% 100% no-repeat;
+  border-radius: 0; color: #fff8e7; font-family: var(--lg-font); text-align: center; text-shadow: 0 1.5px 0 rgba(58, 28, 9, .92);
+  box-shadow: none;
+}
+.ba-koy-sign .kh-bay-name { display: flex; align-items: center; justify-content: center; gap: 5px; font-weight: 800; font-size: clamp(13px, 3.3vw, 15.5px); line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+.ba-koy-sign .kh-badge { display: none; }
+.ba-koy-stars { display: inline-flex; align-items: center; gap: 3px; }
+.ba-koy-stars img { width: 16px; height: 16px; object-fit: contain; }
+.ba-koy-sign em { display: none; }
+.ba-koy-node[data-state="locked"] .ba-koy-sign em {
+  display: inline-block; font-size: 0; line-height: 0; margin-top: 1px;
+}
+.ba-koy-node[data-state="locked"] .ba-koy-sign em::before {
+  content: ""; display: inline-block; width: 18px; height: 18px;
+  background: url("../../assets/images/genel-kultur/harita-ortak/kilit-pirinc.webp") center / contain no-repeat;
+}
+.ba-koy-node.done .ba-koy-sign .kh-bay-name { color: var(--lg-gold); }
+.ba-koy-node[data-state="locked"] img.ba-koy-art { opacity: .68; }
+.ba-koy-node[data-state="locked"] .ba-koy-stars { display: none; }
+.ba-koy-node.lg-akvaryum .ba-koy-sign { background-color: transparent; }
+
+/* The player's medallion on the bay they were last in */
+.lg-liman .kh-me { left: 14%; top: 38%; translate: -50% -50%; z-index: 5; }
+.kh-me b { display: grid; place-items: center; width: 86%; height: 86%; }
+.kh-me b img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.kh-me span { background: var(--lg-honey-top); border-color: var(--lg-parchment); }
+.lg-liman .kh-me span { width: clamp(36px, 9.5vw, 50px); max-width: none; }
+
+/* Arriving: the islands rise out of the sea one after another */
+.kh-scene.arriving .ba-koy-node { animation: pop-in .5s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(.1s + var(--n, 0) * 70ms); }
+
+/* Tablet: two staggered columns, sea to the edges */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .lg-liman {
+    --koy-w: clamp(200px, 31vw, 280px);
+    display: grid; grid-template-columns: 1fr 1fr; justify-items: center; row-gap: 8px; padding: 16px 3% calc(var(--koy-w) * .5 + 24px);
+    background: transparent;
+  }
+  .lg-liman > .ba-koy-node, .lg-liman > .ba-koy-node:nth-of-type(even) { align-self: start; margin: 0; }
+  .lg-liman > .ba-koy-node + .ba-koy-node { margin-top: 0; }
+  .lg-liman > .ba-koy-node:nth-of-type(even) { top: calc(var(--koy-w) * .45); }
+  .ba-koy-sign .kh-bay-name { font-size: clamp(16px, 2.2vw, 19px); }
+}
+
+/* Web and TV: one panorama, no scrolling, every bay of the grade in one frame */
+@media (min-width: 1024px) {
+  body:has(#catalog:not([hidden]) #kesif:not([hidden]) .kh-map.is-liman):not(:has(#elif-card:not([hidden]))) { overflow: hidden; }
+  #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman) {
+    display: flex; flex-direction: column; height: calc(100vh - var(--lg-header-h) - var(--lg-safe-top));
+  }
+  @supports (height: 100dvh) {
+    #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman) { height: calc(100dvh - var(--lg-header-h) - var(--lg-safe-top)); }
+  }
+  /* When devAll (admin) shows Elif Ba alongside Keşif Limanı, keep the panorama full-size and let Elif Ba sit below it */
+  #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman):has(#elif-card:not([hidden])) {
+    height: auto;
+  }
+  #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman):has(#elif-card:not([hidden])) .kesif {
+    flex: none; width: 100%; height: calc(100vh - var(--lg-header-h) - var(--lg-safe-top));
+  }
+  @supports (height: 100dvh) {
+    #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman):has(#elif-card:not([hidden])) .kesif {
+      height: calc(100dvh - var(--lg-header-h) - var(--lg-safe-top));
+    }
+  }
+  #catalog:not([hidden]):has(#kesif:not([hidden]) .kh-map.is-liman) .kesif { flex: 1 1 auto; min-height: 0; width: 100%; }
+  #catalog:not([hidden]) .kesif:has(.kh-map.is-liman) .kh-map.is-liman { height: 100%; }
+  .kh-map.is-liman > .kh-scene[data-level="koylar"] { position: absolute; inset: 0; }
+  .lg-liman {
+    --koy-w: min(16.5vw, 31vh);
+    position: absolute; inset: 0; display: block; padding: 0; overflow: hidden;
+    background: transparent;
+  }
+  .lg-liman[data-boy="xs"] { --koy-w: min(14.2vw, 27vh); }
+  .lg-liman[data-boy="m"] { --koy-w: min(19.5vw, 37vh); }
+  .lg-liman[data-boy="l"] { --koy-w: min(23vw, 44vh); }
+  .lg-liman > .ba-koy-node, .lg-liman > .ba-koy-node:nth-of-type(even) {
+    position: absolute; left: var(--x); top: var(--y); margin: 0; translate: -50% -50%;
+  }
+  .lg-liman > .ba-koy-node.is-hero { width: calc(var(--koy-w) * 1.32); z-index: 2; margin: 0; }
+  .lg-liman > .ba-koy-node.is-hero .ba-koy-sign { min-width: min(86%, 210px); }
+  .lg-liman > .ba-koy-node.is-hero .ba-koy-sign .kh-bay-name { font-size: clamp(16px, 1.45vw, 22px); }
+  .lg-liman > .ba-koy-node + .ba-koy-node { margin-top: 0; }
+  .ba-koy-sign .kh-bay-name { font-size: clamp(14.5px, 1.25vw, 18.5px); }
+  @media (hover: hover) {
+    .ba-koy-node:hover { transform: translateY(-4px) scale(1.03); }
+  }
+  .ba-koy-node:focus-visible { transform: translateY(-4px) scale(1.03); }
+}
+
+/* webOS 32" (LG StanbyME 2) and other large screens: big islands, signs readable from a couple of metres */
+@media (min-width: 1600px) {
+  .lg-liman { --koy-w: clamp(220px, 16vw, 290px); }
+  .lg-liman[data-boy="xs"] { --koy-w: clamp(175px, 13.5vw, 225px); }
+  .lg-liman[data-boy="m"] { --koy-w: clamp(235px, 18vw, 310px); }
+  .lg-liman[data-boy="l"] { --koy-w: clamp(260px, 21vw, 340px); }
+  .lg-liman > .ba-koy-node.is-hero { width: clamp(275px, 21vw, 360px); }
+  .ba-koy-sign { min-width: 165px; max-width: 220px; padding: 7px 18px 8px; }
+  .ba-koy-sign .kh-bay-name { font-size: 18px; }
+  .ba-koy-stars img { width: 20px; height: 20px; }
+  header.ba-wood-header .brand { font-size: 28px; }
+  header.ba-wood-header .brand-logo { width: 66px; height: 66px; }
+  body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #player.ba-player-badge { --pb-h: 74px; }
+  body:not(:has(#catalog:not([hidden]))) header.ba-wood-header .head-right #player, header.ba-wood-header .head-right #aquarium-button { height: 60px; font-size: 21px; max-width: 300px; }
+  body:not(:has(#catalog:not([hidden]))) #player .avatar-img, #player .avatar-emoji, header.ba-wood-header .head-right #aquarium-button > span:first-child { width: 52px; height: 52px; }
+  #profiles .ba-btn-primary, #profiles #add-player { min-height: 62px; font-size: 24px; }
+  #profiles .ba-btn-secondary { min-height: 56px; font-size: 20px; }
+  #profiles #profiles-title { font-size: 38px; }
+  #profiles .player-card .player-text strong { font-size: 22px; }
+  #profiles .player-card .player-text small, #profiles .welcome-eyebrow { font-size: 18px; }
+  #profiles .lg-logo { width: 220px; }
+}
+html.is-webos :is(button, [tabindex]):focus-visible { outline: 5px solid var(--lg-gold) !important; outline-offset: 4px; }
+
+/* --------------------------------------------------------------------------
+   4. Inside a bay or an island: full-screen mobile-game diorama with floating wooden HUD (NO double top bar!)
+   -------------------------------------------------------------------------- */
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) { overflow: hidden; background: var(--lg-sea-mid); }
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) main { width: 100%; margin: 0; padding: 0; }
+#catalog:has(.kh-map.is-diorama) .harbor-heading { display: none !important; }
+#catalog:has(.kh-map.is-diorama) .game-grid { display: none !important; }
+#catalog:has(.kh-map.is-diorama) #kesif-panel,
+#catalog:has(.kh-map.is-liman) #kesif-panel { display: none !important; }
+
+/* Floating transparent HUD bar when inside any diorama (bays, islands, Elif Ba) */
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header,
+body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 44;
+  min-height: calc(var(--lg-header-h) + var(--lg-safe-top));
+  padding: calc(8px + var(--lg-safe-top)) max(14px, var(--lg-safe-r)) 6px max(14px, var(--lg-safe-l));
+  background: none !important;
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+  pointer-events: none;
+}
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .brand,
+body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header .brand {
+  display: none !important;
+}
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right,
+body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header .head-right {
+  width: 100%;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right > *,
+body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header .head-right > * {
+  pointer-events: auto;
+}
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right #player,
+body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header .head-right #player {
+  margin-left: 56px;
+  margin-right: auto;
+}
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right #aquarium-button,
+body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header .head-right #aquarium-button {
+  display: none;
+}
+body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right #game-tools:not([hidden]) {
+  position: fixed;
+  top: calc(var(--lg-header-h) + var(--lg-safe-top) + 6px);
+  right: max(14px, var(--lg-safe-r));
+  z-index: 45;
+  gap: 6px;
+  pointer-events: auto;
+}
+@media (max-width: 639px) {
+  body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right #player,
+  body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header .head-right #player {
+    display: none;
+  }
+  /* Simplify top-right HUD inside dioramas on phones so the wooden title ribbon has full breathing room;
+     sound & parent panel stay 1 tap away inside Settings and on the main harbor. */
+  body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right :is(#sound, #ust-ebeveyn),
+  body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) header.ba-wood-header .head-right :is(#sound, #ust-ebeveyn) {
+    display: none;
+  }
+  /* Dock Çarpım Koyu stats & stars cleanly in the thumb zone above the tabbar, zero collision with top islands */
+  body:has(#catalog:not([hidden]) .kh-map.is-diorama) header.ba-wood-header .head-right #game-tools:not([hidden]) {
+    top: auto;
+    bottom: calc(var(--lg-tabbar-h) + var(--lg-safe-bot) + 10px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(76, 39, 16, .88);
+    border: 2px solid #c58a4a;
+    box-shadow: 0 4px 12px rgba(26, 12, 3, .38);
+    flex-wrap: nowrap;
+  }
+  body:has(#elif-view:not([hidden]) #elif-section:not([hidden])) header.ba-wood-header .brand {
+    display: none;
+  }
+  body:has(#elif-view:not([hidden]) #elif-section:not([hidden])) header.ba-wood-header .head-right {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  body:has(#elif-view:not([hidden]) #elif-section:not([hidden])) header.ba-wood-header .head-right #player {
+    margin-right: auto;
+    min-width: 0;
+  }
+}
+
+/* Full-bleed viewport from very top of screen */
+.kesif:has(.kh-map.is-diorama) {
+  display: block; width: 100%; margin: 0; padding: 0;
+  height: 100vh;
+}
+@supports (height: 100dvh) {
+  .kesif:has(.kh-map.is-diorama) { height: 100dvh; }
+}
+@media (max-width: 639px), (max-width: 1023px) and (orientation: portrait) {
+  .kesif:has(.kh-map.is-diorama) {
+    height: calc(100dvh - var(--lg-tabbar-h) - var(--lg-safe-bot));
+  }
+}
+.kh-map.is-diorama {
+  width: 100% !important; max-width: none !important; height: 100% !important; aspect-ratio: auto !important;
+  margin: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+.kh-map.is-diorama .gkh-root { border-radius: 0; height: 100%; min-height: 0; }
+
+/* Floating .gkh-header: back button on far left, carved wooden ribbon banner dead-center, counter pill beside right icons */
+.kh-map.is-diorama .gkh-header,
+#elif-view #elif-map.is-diorama .gkh-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 46;
+  height: auto;
+  min-height: calc(var(--lg-header-h) + var(--lg-safe-top));
+  padding: calc(10px + var(--lg-safe-top)) max(14px, var(--lg-safe-r)) 6px max(14px, var(--lg-safe-l));
+  background: none !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.kh-map.is-diorama .gkh-header .gkh-back-btn,
+#elif-view #elif-map.is-diorama .gkh-header .gkh-back-btn {
+  pointer-events: auto;
+  width: var(--lg-touch);
+  height: var(--lg-touch);
+  filter: drop-shadow(0 3px 4px rgba(32, 16, 4, .4));
+}
+.kh-map.is-diorama .gkh-header .gkh-title-wrap,
+#elif-view #elif-map.is-diorama .gkh-header .gkh-title-wrap {
+  position: absolute;
+  left: 50%;
+  top: calc(4px + var(--lg-safe-top));
+  transform: translateX(-50%);
+  flex: none;
+  max-width: min(420px, calc(100vw - 380px));
+  pointer-events: none;
+}
+@media (max-width: 820px) {
+  .kh-map.is-diorama .gkh-header .gkh-title-wrap,
+  #elif-view #elif-map.is-diorama .gkh-header .gkh-title-wrap {
+    max-width: min(300px, calc(100vw - 260px));
+  }
+}
+@media (max-width: 639px) {
+  .kh-map.is-diorama .gkh-header .gkh-title-wrap,
+  #elif-view #elif-map.is-diorama .gkh-header .gkh-title-wrap {
+    left: 62px;
+    right: 62px;
+    top: calc(4px + var(--lg-safe-top));
+    transform: none;
+    max-width: none;
+    text-align: center;
+  }
+  .kh-map.is-diorama .gkh-header .gkh-back-btn,
+  #elif-view #elif-map.is-diorama .gkh-header .gkh-back-btn {
+    width: 46px; height: 46px;
+  }
+}
+/* Arched carved wooden scroll ribbon banner (tabela-baslik-kurdele.svg) */
+.kh-map.is-diorama .gkh-header .gkh-title,
+#elif-view #elif-map.is-diorama .gkh-header .gkh-title {
+  position: relative;
+  display: inline-block;
+  min-width: 240px;
+  max-width: 100%;
+  padding: 15px 62px 26px;
+  border: 0;
+  border-radius: 0;
+  background: url("../../assets/images/liman/ui/tabela-baslik-kurdele.svg") center / 100% 100% no-repeat;
+  box-shadow: none;
+  overflow: visible;
+  font-family: var(--lg-font);
+  font-size: clamp(17px, 2.2vw, 24px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff8e6;
+  text-shadow:
+    0 2px 0 #4a230c,
+    1.5px 0 0 #4a230c,
+    -1.5px 0 0 #4a230c,
+    0 -1.5px 0 #4a230c,
+    0 3px 6px rgba(34, 16, 4, .48);
+}
+@media (max-width: 639px) {
+  .kh-map.is-diorama .gkh-header .gkh-title,
+  #elif-view #elif-map.is-diorama .gkh-header .gkh-title {
+    min-width: 172px;
+    padding: 11px 28px 18px;
+    font-size: clamp(14px, 4vw, 16px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+/* Keep vertical-mode summit mini-island comfortably below the floating wooden ribbon & hanging pill */
+.kh-map.is-diorama .gkh-summit,
+#elif-view #elif-map.is-diorama .gkh-summit {
+  top: 94px;
+}
+
+/* Counter pill (0 / 7) sits right beside Sound/Parent/Settings icons on desktop/tablet,
+   and hangs cleanly centered right beneath the wooden ribbon on phones */
+.kh-map.is-diorama .gkh-header .gkh-pill,
+#elif-view #elif-map.is-diorama .gkh-header .gkh-pill {
+  pointer-events: auto;
+  margin-right: 184px;
+  padding: 7px 14px;
+  border: 2.5px solid #4c2710;
+  background: linear-gradient(180deg, #9d5c2b 0%, #6f3b18 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 226, 168, .4),
+    0 3px 0 #3a1b08,
+    0 4px 10px rgba(26, 12, 3, .36);
+  font-family: var(--lg-font);
+  font-size: 15px;
+  color: #fff6e0;
+}
+@media (max-width: 639px) {
+  .kh-map.is-diorama .gkh-header .gkh-pill,
+  #elif-view #elif-map.is-diorama .gkh-header .gkh-pill {
+    position: absolute;
+    left: 50%;
+    top: calc(52px + var(--lg-safe-top));
+    transform: translateX(-50%);
+    margin-right: 0;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .kh-map.is-diorama .gkh-header .gkh-pill-star,
+  #elif-view #elif-map.is-diorama .gkh-header .gkh-pill-star {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (min-width: 1600px) {
+  .kh-map.is-diorama .gkh-header .gkh-pill,
+  #elif-view #elif-map.is-diorama .gkh-header .gkh-pill {
+    margin-right: 214px;
+  }
+}
+/* Full-bleed edge-to-edge painted ocean / meadow on ALL screen sizes (phone, tablet, desktop, webOS) — ZERO pillarbox bars! */
+.kh-map.is-diorama .gkh-root[data-mode="koy"] .gkh-viewport {
+  background: url("../../assets/images/liman/zeminler/liman-deniz-dikey.webp") center / cover no-repeat, var(--lg-sea-mid);
+  background-attachment: scroll;
+}
+.kh-map.is-diorama .gkh-root[data-mode="ada"] .gkh-viewport {
+  background: #84ae5d;
+  scrollbar-width: none;
+}
+.kh-map.is-diorama .gkh-root[data-mode="ada"] .gkh-viewport::-webkit-scrollbar {
+  width: 0; height: 0;
+}
+.kh-map.is-diorama .gkh-canvas {
+  width: 100%; max-width: 820px; margin: 0 auto;
+  background: transparent !important; box-shadow: none !important;
+}
+.kh-map.is-diorama .gkh-root[data-mode="ada"] .gkh-canvas {
+  max-width: 620px;
+}
+@media (min-width: 720px) {
+  .kh-map.is-diorama .gkh-root[data-mode="koy"] .gkh-viewport,
+  .kh-map.is-diorama .gkh-root[data-mode="ada"] .gkh-viewport {
+    background: url("../../assets/images/liman/zeminler/liman-deniz-yatay.webp") center / cover no-repeat, var(--lg-sea-mid);
+    background-attachment: scroll;
+  }
+  .kh-map.is-diorama .gkh-root[data-mode="koy"] .gkh-canvas {
+    max-width: 860px;
+  }
+  .kh-map.is-diorama .gkh-root[data-mode="ada"] .gkh-canvas {
+    box-shadow: 0 0 0 4px rgba(246, 224, 174, .48), 0 0 42px rgba(15, 52, 72, .45) !important;
+  }
+}
+
+.kh-map:not(.is-liman):not(.is-diorama) { box-shadow: 0 0 0 5px var(--lg-wood-mid), 0 0 0 8px var(--lg-wood-dark), 0 12px 24px rgba(40, 20, 6, .3); }
+.kh-map:not(.is-liman) .kh-title { background: var(--lg-parchment); color: var(--lg-ink); border: 2px solid #c58a4a; }
+.kh-map:not(.is-liman) .kh-title small { color: var(--lg-ink-soft); }
+.kesif:has(.kh-map:not(.is-liman):not(.is-diorama)) { padding: 8px 6px 0; }
+.kh-panel .kh-box { background: var(--lg-parchment); border: 3px solid #c58a4a; border-radius: 18px; color: var(--lg-ink); }
+.kh-panel .kh-box :is(small, p) { color: var(--lg-ink-soft); }
+.kh-panel .kh-next {
+  border: 3px solid var(--lg-wood-dark); background: linear-gradient(180deg, var(--lg-honey-top), var(--lg-honey-bot)); color: #fffdf7;
+  text-shadow: 0 2px 0 rgba(76, 39, 16, .55); box-shadow: inset 0 3px 0 rgba(255, 245, 200, .55), 0 5px 0 var(--lg-wood-dark);
+}
+.kh-panel .kh-next:active { box-shadow: 0 2px 0 var(--lg-wood-dark); }
+.kh-panel .kh-quiet { border: 2.5px solid #c58a4a; background: #fff4dc; color: var(--lg-ink); }
+.kh-meter i { background: linear-gradient(90deg, #e8a02a, var(--lg-gold)); }
+/* Phone: #kesif-panel is a compact parchment strip right under the map */
+@media (max-width: 639px) {
+  .kh-panel:not([hidden]) { gap: 8px; margin-top: 12px; }
+  .kh-panel .kh-box { padding: 10px 12px; }
+  .kh-panel .kh-next { padding: 10px 14px; }
+}
+
+/* --------------------------------------------------------------------------
+   5. Preschool: Elif Ba Adası and the aquarium as island dioramas with a wooden sign
+      (scoped to #kesif[hidden] so admin/devAll showing both #kesif and #elif-card never collapses #kesif)
+   -------------------------------------------------------------------------- */
+#catalog:not([hidden]):has(#kesif[hidden]):has(#elif-card:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; }
+#catalog:has(#kesif[hidden]):has(#elif-card:not([hidden])) .harbor-heading { order: -2; justify-self: stretch; text-align: center; }
+#catalog:has(#kesif[hidden]):has(#elif-card:not([hidden])) > .game-grid { order: -1; }
+@media (min-width: 640px) {
+  #catalog:not([hidden]):has(#kesif[hidden]):has(#elif-card:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #catalog:has(#kesif[hidden]):has(#elif-card:not([hidden])) > :is(.harbor-heading, #kesif, #empty-catalog) { grid-column: 1 / -1; }
+  #catalog:has(#kesif[hidden]):has(#elif-card:not([hidden])) > .game-grid { grid-column: 1; grid-row: 2; }
+  #catalog:has(#kesif[hidden]):has(#elif-card:not([hidden])) > #aquarium-card { grid-column: 2; grid-row: 2; }
+}
+#catalog:has(#elif-card:not([hidden])) .game-grid { display: block; width: min(100%, 380px); margin: 0 auto 24px; }
+#elif-card.catalog-card, #catalog:has(#elif-card:not([hidden])) .ak-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; width: min(100%, 380px); margin: 0 auto; padding: 0;
+  overflow: visible; border: 0; border-radius: 26px; background: transparent; box-shadow: none; color: inherit; text-align: center;
+}
+#elif-card.catalog-card[hidden], #catalog:has(#elif-card:not([hidden])) .ak-card[hidden] { display: none; }
+#elif-card.catalog-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; transition: transform .2s ease; }
+#elif-card .catalog-caption, #catalog:has(#elif-card:not([hidden])) .ak-card .ak-card-text {
+  position: relative; z-index: 1; flex: none; display: grid; justify-items: center; width: auto; min-width: 170px; max-width: 230px; margin-top: -26px; padding: 7px 18px 8px;
+  background: url("../../assets/images/liman/ui/tabela-koy-ince.webp") center / 100% 100% no-repeat;
+  border-radius: 0; color: #fff8e7; font-family: var(--lg-font); text-shadow: 0 1.5px 0 rgba(58, 28, 9, .92); box-shadow: none;
+}
+#elif-card .catalog-caption small, #catalog:has(#elif-card:not([hidden])) .ak-card .ak-card-text :is(small, em) { color: #ffe7b0; font-size: 13px; }
+#elif-card .catalog-caption strong, #catalog:has(#elif-card:not([hidden])) .ak-card .ak-card-text strong { font-size: clamp(18px, 2.2vw, 22px); text-transform: uppercase; letter-spacing: .02em; }
+#elif-card .card-arrow, #catalog:has(#elif-card:not([hidden])) .ak-card .card-arrow { display: none; }
+#catalog:has(#elif-card:not([hidden])) .ak-card .ak-card-tank { display: none; }
+#catalog:has(#elif-card:not([hidden])) .ak-card::before { content: ""; display: block; width: 100%; aspect-ratio: 1; background: url("../../assets/images/liman/koyler/koy-akvaryum.webp") center / contain no-repeat; }
+#catalog:has(#elif-card:not([hidden])) .ak-card.fresh { box-shadow: none; }
+#catalog:has(#elif-card:not([hidden])) .ak-card.fresh .ak-card-text { box-shadow: 0 0 0 3px var(--lg-gold), 0 3px 0 rgba(44, 20, 6, .45); }
+@media (hover: hover) {
+  #elif-card.catalog-card:hover, #catalog:has(#elif-card:not([hidden])) .ak-card:hover { transform: translateY(-4px); box-shadow: none; }
+}
+#elif-card.catalog-card:active, #catalog:has(#elif-card:not([hidden])) .ak-card:active { transform: scale(.97); }
+
+/* The other headings in the harbour keep the warm palette */
+.harbor-heading h1 { color: var(--lg-ink); }
+.harbor-heading h1 em { color: #c0661a; }
+.harbor-heading .grade { background: var(--lg-parchment); color: var(--lg-ink); border: 2px solid #c58a4a; }
+#empty-catalog { background: var(--lg-parchment); border-inline-start-color: var(--lg-wood-mid); color: var(--lg-ink); }
+
+/* Hide the standalone #elif-card button below #kesif since Elif Ba Adası is now directly on Keşif Limanı map */
+#catalog:has(#kesif:not([hidden])) #elif-card { display: none !important; }
+#catalog:has(#kesif:not([hidden])) > .game-grid { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   5b. Elif Ba Adası (#elif-view): full-screen GenelKulturHarita diorama (identical to all other bays!)
+   -------------------------------------------------------------------------- */
+body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) { background: var(--lg-sea-mid); overflow: hidden; }
+body:has(#elif-view:not([hidden])) main { width: 100%; margin: 0; padding: 0; }
+#elif-view:not([hidden]) {
+  display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0; padding: 0;
+  min-height: calc(100vh - var(--lg-header-h) - var(--lg-safe-top));
+}
+@supports (min-height: 100dvh) {
+  #elif-view:not([hidden]) { min-height: calc(100dvh - var(--lg-header-h) - var(--lg-safe-top)); }
+}
+/* When the diorama hub is open, GenelKulturHarita has its own wooden header + back button */
+#elif-view:has(#elif-hub:not([hidden])) .elif-nav { display: none !important; }
+#elif-view .elif-nav {
+  position: sticky; top: calc(var(--lg-header-h) + var(--lg-safe-top)); z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  height: 58px; margin: 0; padding: 0 14px;
+  background: url("../../assets/images/genel-kultur/harita-ortak/ust-bar-ahsap.webp") center / 100% 100% no-repeat, #8b4f24;
+  border-bottom: 3px solid #592f14; box-shadow: 0 4px 10px rgba(34, 16, 4, .28);
+}
+#elif-view #elif-hub:not([hidden]) {
+  display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0; padding: 0;
+  height: 100vh;
+}
+@supports (height: 100dvh) {
+  #elif-view #elif-hub:not([hidden]) { height: 100dvh; }
+}
+@media (max-width: 639px), (max-width: 1023px) and (orientation: portrait) {
+  #elif-view #elif-hub:not([hidden]) {
+    height: calc(100dvh - var(--lg-tabbar-h) - var(--lg-safe-bot));
+  }
+}
+#elif-view #elif-hub :is(.elif-hero, #elif-next-step, #elif-aquarium-open, .elif-h, #elif-done, #elif-hub-note) { display: none !important; }
+#elif-view #elif-map.is-diorama {
+  width: 100% !important; max-width: none !important; height: 100% !important; aspect-ratio: auto !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+#elif-view #elif-map.is-diorama .gkh-root { border-radius: 0; height: 100%; min-height: 0; }
+#elif-view #elif-map.is-diorama .gkh-root[data-mode="koy"] .gkh-viewport {
+  background: url("../../assets/images/liman/zeminler/liman-deniz-dikey.webp") center / cover no-repeat, var(--lg-sea-mid);
+  background-attachment: scroll;
+}
+#elif-view #elif-map.is-diorama .gkh-root[data-mode="ada"] .gkh-viewport {
+  background: #84ae5d;
+  scrollbar-width: none;
+}
+#elif-view #elif-map.is-diorama .gkh-root[data-mode="ada"] .gkh-viewport::-webkit-scrollbar {
+  width: 0; height: 0;
+}
+#elif-view #elif-map.is-diorama .gkh-canvas {
+  width: 100%; max-width: 820px; margin: 0 auto; background: transparent !important; box-shadow: none !important;
+}
+#elif-view #elif-map.is-diorama .gkh-root[data-mode="ada"] .gkh-canvas {
+  max-width: 620px;
+}
+@media (min-width: 720px) {
+  #elif-view #elif-map.is-diorama .gkh-root[data-mode="koy"] .gkh-viewport,
+  #elif-view #elif-map.is-diorama .gkh-root[data-mode="ada"] .gkh-viewport {
+    background: url("../../assets/images/liman/zeminler/liman-deniz-yatay.webp") center / cover no-repeat, var(--lg-sea-mid);
+    background-attachment: scroll;
+  }
+  #elif-view #elif-map.is-diorama .gkh-root[data-mode="koy"] .gkh-canvas { max-width: 860px; }
+  #elif-view #elif-map.is-diorama .gkh-root[data-mode="ada"] .gkh-canvas {
+    box-shadow: 0 0 0 4px rgba(246, 224, 174, .48), 0 0 42px rgba(15, 52, 72, .45) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Phone and tablet tab bar (nav.ba-mobile-tabbar): in Keşif Limanı, all bays & Elif Ba hub under 1024px
+   -------------------------------------------------------------------------- */
+.ba-mobile-tabbar { display: none; }
+@media (max-width: 639px), (max-width: 1023px) and (orientation: portrait) {
+  body:has(#catalog:not([hidden])) .ba-mobile-tabbar,
+  body:has(#elif-view:not([hidden]) #elif-hub:not([hidden])) .ba-mobile-tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; gap: 6px;
+    height: calc(var(--lg-tabbar-h) + var(--lg-safe-bot)); padding: 6px max(12px, var(--lg-safe-r)) var(--lg-safe-bot) max(12px, var(--lg-safe-l));
+    background: linear-gradient(180deg, rgba(139, 79, 36, .97), rgba(76, 39, 16, .99)), url("../../assets/images/genel-kultur/harita-ortak/ust-bar-ahsap.webp") center / cover;
+    border-top: 3px solid #3c1e0c; box-shadow: 0 -3px 10px rgba(30, 14, 4, .3);
+  }
+  body:has(#catalog:not([hidden])) main { padding-bottom: calc(var(--lg-tabbar-h) + var(--lg-safe-bot) + 12px); }
+  /* the tab bar has the aquarium: the top bar keeps the player, sound, parent and settings */
+  body:has(#catalog:not([hidden])) header.ba-wood-header .head-right #aquarium-button { display: none; }
+}
+.ba-tab {
+  display: grid; justify-items: center; align-content: center; gap: 0; min-width: var(--lg-touch); min-height: var(--lg-touch); margin: 0; padding: 2px 4px;
+  border: 0; border-radius: 14px; background: transparent; color: var(--lg-parchment); font: 800 14px var(--lg-font); text-shadow: 0 1px 0 rgba(30, 14, 4, .8);
+  transition: transform .12s ease;
+}
+.ba-tab[hidden] { display: none; }
+.ba-tab img { width: 42px; height: 42px; object-fit: contain; pointer-events: none; }
+.ba-tab[aria-current="page"] { background: rgba(255, 212, 84, .18); box-shadow: inset 0 0 0 2px rgba(255, 212, 84, .55); }
+.ba-tab:active { transform: scale(.94); }
+
+/* --------------------------------------------------------------------------
+   7. Settings, statistics and Multiplication modal: complete wood, parchment, honey & tactile Game Feel
+   -------------------------------------------------------------------------- */
+dialog:is(#settings, #stats, #game) {
+  background: linear-gradient(180deg, #FDF4DE 0%, #F4E4C0 100%) var(--lg-parchment);
+  color: var(--lg-ink);
+  border: 5px solid var(--lg-wood-mid);
+  outline: 3px solid var(--lg-wood-dark);
+  box-shadow: 0 18px 46px rgba(34, 16, 4, .42);
+  overflow-x: hidden;
+  scrollbar-color: #B98A52 #F2DFB1;
+  scrollbar-width: thin;
+}
+@media (max-width: 650px) {
+  dialog:is(#settings, #stats, #game) { border-bottom: 0; outline: 0; }
+}
+dialog:is(#settings, #stats, #game) h2 { font-family: var(--lg-font); color: var(--lg-ink); }
+
+/* Unified coral-red circular close buttons using kapat.svg */
+:is(#close-settings, #close-stats, #game #close) {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 3px solid var(--lg-wood-dark);
+  background: linear-gradient(180deg, #FF8E84 0%, #E8584F 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), 0 3px 0 #9E302B;
+  font-size: 0; line-height: 0; color: transparent;
+  transition: transform .14s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease;
+}
+:is(#close-settings, #close-stats, #game #close)::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px;
+  background: url("../../assets/images/genel-kultur/ui/kapat.svg") center / contain no-repeat;
+  -webkit-mask: none; mask: none;
+}
+:is(#close-settings, #close-stats, #game #close):active {
+  transform: translateY(2px) scale(.94); box-shadow: 0 1px 0 #9E302B;
+}
+
+/* Settings sub-panels: zero default green/lavender boxes left */
+#settings .stats-heading {
+  background: linear-gradient(180deg, #FDF4DE, #F9ECCD);
+  border-bottom: 2px solid #E5CEAA;
+}
+#settings .set-tabs {
+  background: #EAD4A6; border: 2px solid #C99A5E; border-radius: 16px;
+}
+#settings .set-tabs button { color: var(--lg-ink-soft); font-family: var(--lg-font); font-weight: 800; }
+#settings .set-tabs [role="tab"][aria-selected="true"] {
+  background: linear-gradient(180deg, #9a5a28, var(--lg-wood-dark));
+  color: #fff5d8; border-color: var(--lg-wood-dark); box-shadow: 0 2px 0 #2c1406;
+}
+#settings #edit-face img { width: 100%; height: 100%; object-fit: contain; }
+#settings .set-who .player-face {
+  background: radial-gradient(circle at 35% 30%, #FFF9E4, #F7DA94);
+  border: 2px solid #C99A5E; box-shadow: inset 0 -3px #DFBA68;
+}
+#settings .set-who small, #settings .switch-row small, #settings .danger-zone small, #settings .set-hint { color: var(--lg-ink-soft); }
+#settings .set-note { color: var(--lg-ink-soft); }
+#settings .set-info { border-color: #C99A5E; background: #FFF8E6; color: var(--lg-ink-soft); }
+#settings .set-info summary { color: var(--lg-ink); }
+#settings .set-code {
+  border: 2px solid #D4A373; background: #FFF8E8; box-shadow: 0 3px 0 #E5CEAA;
+}
+#settings .set-code small { color: var(--lg-ink-soft); }
+#settings .set-code code { border: 2px dashed #B9753C; background: #FFFDF8; color: var(--lg-ink); }
+#settings .eb-ayar {
+  border-color: #C99A5E;
+  background: linear-gradient(180deg, #FFF6E0 0%, #F7E5BE 100%);
+}
+#settings :is(.secondary, #copy-code, .eb-ac) {
+  min-height: 44px; padding: 8px 16px; border: 2.5px solid #8B4F24; border-radius: 999px;
+  background: linear-gradient(180deg, #FFF5E2 0%, #E7CBA1 100%);
+  color: var(--lg-ink); font-weight: 850;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 3px 0 #8B4F24;
+  transition: transform .14s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease;
+}
+#settings :is(.secondary, #copy-code, .eb-ac):active { transform: translateY(2px) scale(.97); box-shadow: 0 1px 0 #8B4F24; }
+#settings .switch-row {
+  border: 2px solid #D4A373; background: #FFFDF7; box-shadow: 0 3px 0 #E5CEAA;
+}
+#settings .switch-row i { background: #D8C39E; }
+#settings .switch-row input:checked + i { background: #41A96E; }
+#settings .sound-tests button {
+  min-height: 44px; border: 2px solid #C99A5E; border-radius: 999px;
+  background: linear-gradient(180deg, #FFF8EA 0%, #EED7B3 100%);
+  color: var(--lg-ink); font-weight: 850;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), 0 3px 0 #B98A52;
+  transition: transform .12s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease;
+}
+#settings .sound-tests button:active { transform: translateY(2px) scale(.96); box-shadow: 0 1px 0 #B98A52; }
+#settings .danger-zone {
+  border: 2px solid #E2A39B; background: #FFF2EF; box-shadow: 0 3px 0 #E8C0B9;
+}
+#settings .danger {
+  min-height: 46px; border: 2.5px solid #9E302B; border-radius: 999px;
+  background: linear-gradient(180deg, #FFE4E0 0%, #FBC9C2 100%);
+  color: #8E2525; font-weight: 900;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), 0 3px 0 #C44242;
+  transition: transform .14s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease, background .15s;
+}
+#settings .danger:active:not(:disabled) { transform: translateY(2px) scale(.97); box-shadow: 0 1px 0 #C44242; }
+#settings .danger[data-armed] {
+  background: linear-gradient(180deg, #E8584F 0%, #C43A32 100%);
+  border-color: #6B1C18; color: #FFFDF7;
+}
+#settings .primary {
+  border: 10px solid transparent;
+  border-image: url("../../assets/images/liman/ui/buton-bal-birincil.webp") 38 84 38 84 fill / 16px 36px / 2px stretch;
+  background: transparent; color: #fffdf7; text-shadow: 0 2px 0 rgba(76, 39, 16, .65); box-shadow: none;
+  transition: transform .12s cubic-bezier(.34, 1.56, .64, 1);
+}
+#settings .primary:hover { filter: brightness(1.05); }
+#settings .primary:active { transform: translateY(3px) scale(.98); }
+#settings .soru-units small { color: var(--lg-ink-soft); }
+#settings .soru-units em { color: var(--lg-wood-mid); }
+#settings .soru-meter { background: #E6D4B0; }
+#settings .soru-meter i { background: linear-gradient(90deg, #52B788, #2D7A56); }
+
+/* Stats modal (#stats): warm parchment ledger */
+#stats .stat-total { background: #FFF6DD; border: 2px solid #D4A373; color: var(--lg-ink); font-weight: 800; }
+#stats .stat-round { border: 2px solid #D4A373; background: #FFFDF7; }
+#stats .stat-round > summary { background: #F4E2BC; color: var(--lg-ink); font-weight: 850; }
+#stats .stat-round small { color: var(--lg-ink-soft); }
+#stats .stat-stage { border-top-color: #E8D5B2; }
+
+/* Multiplication game modal (#game): unified wood, parchment & 3D tactile keypad */
+#game #switch-game {
+  border: 2.5px solid #8B4F24; border-radius: 999px;
+  background: linear-gradient(180deg, #FFF5E2 0%, #E7CBA1 100%);
+  color: var(--lg-ink); font-weight: 850;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 3px 0 #8B4F24;
+  transition: transform .14s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease;
+}
+#game #switch-game:active { transform: translateY(2px) scale(.97); box-shadow: 0 1px 0 #8B4F24; }
+#game .eyebrow { color: var(--lg-wood-mid); }
+#game .brief-scene { border: 3px solid var(--lg-wood-mid); outline: 2px solid var(--lg-wood-dark); }
+#game .brief-scene span { background: #4C2710EE; color: #FFF8E6; border: 1.5px solid #FFD454; }
+#game .facts li { border: 2px solid #DFC49C; background: #FFFDF7; box-shadow: 0 3px 0 #E5CEAA; }
+#game .facts b { color: var(--lg-wood-mid); }
+#game .facts li > span { color: var(--lg-ink-soft); }
+#game .brief-rule {
+  margin: 10px 0 14px; padding: 10px 12px; border-radius: 14px;
+  background: #FFF8E6; border: 2px dashed #D4A373;
+  color: var(--lg-ink-soft); font-size: 14.5px; font-weight: 750; line-height: 1.4;
+}
+#game .quiz { border: 2.5px solid #D4A373; background: #FFFDF8; box-shadow: 0 4px 0 #DFC49C; }
+#game .equation { color: var(--lg-ink); }
+#game .slot { color: var(--lg-wood-mid); background: #FFF2CC; box-shadow: inset 0 -3px #E5BA64; }
+#game .pad button {
+  --edge: #C49B66; border: 2px solid #D4A373;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F7E8CC 100%);
+  color: var(--lg-ink); box-shadow: 0 4px 0 var(--edge);
+}
+#game .pad .erase { --edge: #C77E65; border-color: #DDA08B; background: linear-gradient(180deg, #FFF0EC 0%, #FAD9CE 100%); color: #9C3A28; }
+#game .pad .ok {
+  --edge: #2D7A56; border: 2.5px solid var(--lg-wood-dark);
+  background: linear-gradient(180deg, #74D39B 0%, #41A96E 100%);
+  color: #FFFDF7; text-shadow: 0 1px 0 rgba(34, 87, 58, .45);
+}
+#game .primary {
+  min-height: 52px; border: 2.8px solid var(--lg-wood-dark); border-radius: 999px;
+  background: linear-gradient(180deg, #FFD45A 0%, #F4A91F 100%);
+  color: #4C2710; font-weight: 900; text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), 0 4px 0 #A8640B;
+  transition: transform .14s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease;
+}
+#game .primary:hover { background: linear-gradient(180deg, #FFDC72 0%, #F7B32B 100%); }
+#game .primary:active { transform: translateY(3px) scale(.98); box-shadow: 0 1px 0 #A8640B; }
+#game[data-mood=bad] .primary {
+  background: linear-gradient(180deg, #E8584F 0%, #C43A32 100%);
+  border-color: #6B1C18; box-shadow: 0 4px 0 #8E2A2A; color: #FFFDF7; text-shadow: 0 1.5px 0 rgba(76, 39, 16, .55);
+}
+
+/* --------------------------------------------------------------------------
+   8. Performance: islands out of sight and .perf-lite (webOS TVs only: animations always play elsewhere) stop their loops
+   -------------------------------------------------------------------------- */
+[data-offscreen="true"], [data-offscreen="true"] * { animation-play-state: paused !important; }
+.perf-lite :is(.ba-koy-hale, .ba-koy-art, .lg-tekne, .lg-rota path, .ba-sea-prop img, .ba-prop-wake, .ba-whale-spray i, .ba-sea-gull, .ba-sea-gull svg, .ba-sea-glint,
+  .kh-me span, .map-waves, .map-twinkle, .map-fronds, .map-boat, .map-gulls, .map-sun-rays, .map-dolphin,
+  .map-whale, .map-spout, .map-flag, .map-needle, .map-clock-min, .ak-card-fish, .ak-card-tank::before, .ak-dot, .kh-dot, .kh-halo, .kh-panes) {
+  animation: none !important;
+}
+.perf-lite dialog[open]::backdrop { backdrop-filter: none; }
+.perf-lite .kh-scene.arriving .ba-koy-node { animation-duration: .01s; }

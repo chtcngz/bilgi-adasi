@@ -1,0 +1,6 @@
+<svg viewBox="0 0 80 80" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pazar Alışverişi Final">
+  <circle cx="40" cy="43" r="34" fill="#4A3728" opacity="0.14"/>
+  <circle cx="40" cy="40" r="34" fill="#52B788" stroke="#4A3728" stroke-width="3.2"/>
+  <circle cx="40" cy="40" r="27" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.4"/>
+  <path d="M40 19 L44.5 30.5 L57 31.2 L47.2 39 L50.5 51 L40 44.2 L29.5 51 L32.8 39 L23 31.2 L35.5 30.5 Z" fill="#FFB703" stroke="#4A3728" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

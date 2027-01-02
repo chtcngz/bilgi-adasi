@@ -1,0 +1,67 @@
+/* Babaannenin Oyuncak Atölyesi (app/english/bebek.js). The window, the room's box and Next Stage are renkler.css's (.rk,
+   .rk-alan, .rk-ileri). */
+.bb .rk-alan { background: #e9d8bd; }
+.bb .rk-yansimalar i { filter: brightness(.85) saturate(.85); }
+/* babaanne's three poses, one frame */
+.bb-nine { position: absolute; z-index: 1; pointer-events: none; }
+.bb-nine img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; filter: drop-shadow(0 6px 5px #0003); }
+.bb-nine img.on { opacity: 1; }
+
+/* the doll (drawn in bebek.js): its parts show by the classes giydir() sets */
+.bb-bebek { position: absolute; z-index: 2; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 5px 3px #0004); }
+.bb-bebek g { transform-box: fill-box; transform-origin: 50% 50%; }
+.bb-bebek .bb-bez { fill: #fbe6cf; stroke: #c98e62; stroke-width: 2.5; }
+.bb-bebek .bb-corap { fill: none; stroke: #f08ca8; stroke-width: 4; }
+.bb-bebek .bb-kol { fill: #fbe6cf; stroke: #c98e62; stroke-width: 2.5; }
+.bb-bebek .bb-elbise { fill: #c9a7e8; stroke: #8d68b8; stroke-width: 2.5; stroke-linejoin: round; }
+.bb-bebek .bb-yama { fill: #ffc9d6; stroke: #e0889f; stroke-width: 1.5; }
+.bb-bebek .bb-dikis { fill: none; stroke: #9a6b48; stroke-width: 1.6; stroke-dasharray: 4 3; stroke-linecap: round; }
+.bb-bebek .bb-dugmecik { fill: #fff3bf; stroke: #c9a227; stroke-width: 1.2; }
+.bb-bebek .bb-yanak { fill: #ffb3c1; opacity: .75; }
+.bb-bebek .bb-agiz { fill: none; stroke: #b5524f; stroke-width: 3; stroke-linecap: round; }
+.bb-bebek .bb-ak { fill: #fff; stroke: #7a5a44; stroke-width: 1.6; }
+.bb-bebek .bb-iris { fill: var(--goz, #4dabf7); stroke: var(--goz-k, #1c6fb8); stroke-width: 1.4; }
+.bb-bebek .bb-nokta { fill: #1d1d1d; }
+.bb-bebek .bb-isik { fill: #fff; }
+/* hair: one soft dark-brown outline for every colour (the owner), its yarn stitches in a deeper tone of its own colour */
+.bb-bebek .bb-sac path, .bb-bebek .bb-sac circle { fill: var(--sac, #9a5b2c); stroke: #4a3525; stroke-width: 2.2; stroke-linejoin: round; }
+.bb-bebek .bb-sac .bb-tel { fill: none; stroke: var(--sac-k, #6b3e1e); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 5 3; opacity: .8; }
+.bb-bebek .bb-gozluk { fill: #ffffff26; stroke: #8a3b22; stroke-width: 4; stroke-linecap: round; }
+.bb-bebek .bb-gozluk path { fill: none; }
+.bb-bebek .bb-goz, .bb-bebek .bb-sac, .bb-bebek .bb-gozluk { display: none; }
+.bb-bebek.goz-var .bb-goz, .bb-bebek.gozluk-var .bb-gozluk, .bb-bebek.sac-duz .bb-duz, .bb-bebek.sac-kivir .bb-kivir { display: inline; }
+/* the glows of eyes and hair (tanıtım: eyes, hair) */
+.bb-bebek .bb-hale { opacity: 0; fill: #ffe06640; stroke: #ffd43b; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 6px #ffe066); pointer-events: none; }
+.bb-bebek .bb-hale-sac { fill: none; stroke-width: 7; stroke-dasharray: 2 11; }
+
+/* the needle flying from babaanne's hand to the doll */
+.bb-igne { position: absolute; left: 0; top: 0; z-index: 5; width: 34px; height: 34px; pointer-events: none; font-style: normal; filter: drop-shadow(0 2px 2px #0005); }
+.bb-igne svg { width: 100%; height: 100%; display: block; }
+
+/* the fabric tag at the top: the pattern and its Turkish */
+.bb-etiket { position: absolute; left: 50%; top: 0; z-index: 4; cursor: pointer; padding: 8px 14px 9px; border-radius: 14px; text-align: center;
+  background: #fff8ec; box-shadow: 0 0 0 3px #e8b4bc, 0 6px 14px #0003; -webkit-tap-highlight-color: transparent; }
+/* 2: it glows when a question is asked (tapping it says the pattern again) */
+.bb-etiket.parla { animation: bb-etiket-parla 1.6s ease-in-out 2; }
+@keyframes bb-etiket-parla { 0%, 100% { box-shadow: 0 0 0 3px #e8b4bc, 0 6px 14px #0003; }
+  50% { box-shadow: 0 0 0 3px #ffd43b, 0 0 18px 6px #ffe066cc, 0 6px 14px #0003; } }
+.bb-etiket::before { content: ''; position: absolute; inset: 5px; border: 2px dashed #e8a0ab; border-radius: 10px; pointer-events: none; }
+.bb-etiket-yazi { display: flex; flex-direction: column; align-items: center; min-height: 2.6em; justify-content: center; }
+.bb-etiket b { font-size: clamp(20px, min(6vw, 4.2vh), 30px); font-weight: 950; color: #6b3d2e; line-height: 1.1; }
+.bb-etiket small { font-size: clamp(13px, min(3.6vw, 2.6vh), 16px); font-weight: 800; color: #7a4637; }
+.bb-davet { font-size: clamp(15px, min(4.4vw, 3vh), 19px); font-weight: 850; color: #8a5a48; }
+
+/* the written buttons are dugme.css's (.tema-dug); here only their places */
+.bb-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px 9px; width: min(100%, 470px); }
+.bb-dugmeler.genis { width: min(100%, 900px); }
+.bb .bb-dugme { --ev-bh: clamp(36px, 4.9vh, 52px); --ev-yazi: clamp(14px, min(4vw, 2.7vh), 20px); padding: 0 12px; }
+/* 2: the dots of the questions, over the buttons */
+
+/* the etap's picture on the path */
+.en-renk.bb-rozet { background: radial-gradient(circle at 50% 70%, #fbeedd, #e9cfae); }
+.en-renk.bb-rozet .bb-bebek { position: static; width: 64%; height: 84%; margin-top: 8%; filter: none; cursor: inherit; }
+.en-etap.locked .bb-rozet .bb-bebek { filter: grayscale(1) opacity(.5); }
+
+/* İleri / Next Stage floats over the floor above the buttons, so the room keeps its size when it shows */
+.bb .rk-alt .rk-ileri { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; }

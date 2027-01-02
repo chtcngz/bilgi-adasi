@@ -1,0 +1,80 @@
+/* Işıkları Yak (app/english/odalar.js; Ada 7 · Odalar, 1. etap). The buttons, the names and the heading are evde.css's (.ev); here the night house and its layers:
+   .od-uzak the sky, trees and fence (its blurred twin while the camera is near) · .od-yakin the house, the lawn, the lit rooms and Pamuk · .ev-on the plants before all.
+   A lit room is a window onto the lit picture: only its opacity changes. Animations always play. */
+.soru-game:has(.od), .od { background: #14231f; }
+.od .ev-sahne { background: linear-gradient(#0f1d3a 0, #0f1d3a 8%, #1d3c60 calc(var(--od-ufuk) - 60px), #17332c var(--od-ufuk), #101e1c); }
+.od-uzak, .od-yakin { position: absolute; inset: 0; transform-origin: 0 0; transition: transform .75s cubic-bezier(.35,.05,.25,1); }
+.od-uzak { z-index: 1; } .od-yakin { z-index: 2; }
+.od-uzak .ev-bulut { -webkit-mask: none; mask: none; }
+.od .ev-bulut b { top: 26%; width: 46%; height: 30%; background: radial-gradient(ellipse closest-side, rgba(158, 182, 226, .17) 0 30%, rgba(158, 182, 226, 0)); animation-duration: 70s; }
+.od .ev-bulut b:nth-child(2) { top: 56%; width: 60%; height: 34%; animation-duration: 95s; animation-delay: -50s; }
+/* a few stars that come and go, over the picture's own */
+.od-yildizlar { position: absolute; z-index: 1; }
+.od-yildizlar b { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px #cfe0ffaa; animation: od-kirp 3.4s ease-in-out infinite; }
+.od-yildizlar b:nth-child(1) { left: 37.6%; top: 12.2%; } .od-yildizlar b:nth-child(2) { left: 62.5%; top: 8.5%; animation-delay: -1.1s; } .od-yildizlar b:nth-child(3) { left: 88.5%; top: 14.9%; animation-delay: -2.3s; }
+.od-yildizlar b:nth-child(4) { left: 10.3%; top: 19.7%; animation-delay: -.6s; } .od-yildizlar b:nth-child(5) { left: 73.9%; top: 4.4%; animation-delay: -1.8s; } .od-yildizlar b:nth-child(6) { left: 94.8%; top: 27.8%; animation-delay: -2.8s; }
+@keyframes od-kirp { 0%, 100% { opacity: .1; scale: .6; } 50% { opacity: .95; scale: 1; } }
+.od-bulanik { opacity: 0; transition: opacity .5s; z-index: 2; }
+.yakinda .od-bulanik { opacity: 1; }
+.od .ev-sahne:not(.dar) .ev-oda.ev-oda { -webkit-mask: linear-gradient(transparent, #000 7%); mask: linear-gradient(transparent, #000 7%); }
+
+.od-ev, .od-isik, .od-cerceve, .od-hale { position: absolute; background: 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.od .ev-sahne .ev-zemin { background: 0 0 / 100% 100% no-repeat !important; }
+.od-bahce-yer { scale: 1 -1; }
+.od .dar :is(.od-ev, .od-bahce-yer) { -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.od-isik { opacity: 0; transition: opacity .3s; }
+.od-isik.acik { opacity: 1; }
+.od-oda.acik { animation: od-yan .42s ease-out; }
+/* a bulb coming on: a blink, then full */
+@keyframes od-yan { 0% { opacity: 0; } 18% { opacity: .75; } 32% { opacity: .3; } 55%, 100% { opacity: 1; } }
+/* the light comes out over the walls; the room's own edges stay darker, so it is seen to be deep */
+.od-oda { box-shadow: 0 0 26px 7px #ffd98a99; }
+.od-oda::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 18px 2px rgba(66, 34, 8, .42); }
+.od-bahce { -webkit-mask: linear-gradient(transparent var(--ust), #000 var(--alt)); mask: linear-gradient(transparent var(--ust), #000 var(--alt)); }
+.od .dar .od-bahce { -webkit-mask: linear-gradient(transparent var(--ust), #000 var(--alt)), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(transparent var(--ust), #000 var(--alt)), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* house: a soft light round the whole of it */
+.od-hale { opacity: 0; filter: blur(16px); transition: opacity .5s; scale: 1.05; }
+.od-hale b { position: absolute; inset: 0; background: #ffdf94; }
+.hepsi .od-hale { opacity: 1; animation: od-hale 2.4s ease-in-out .5s infinite alternate; }
+@keyframes od-hale { to { opacity: .6; } }
+/* the hint after two wrong tries */
+.od-cerceve { opacity: 0; border-radius: 6px; box-shadow: 0 0 0 4px #ffe066, 0 0 22px 8px #ffd43bcc, inset 0 0 20px 3px #ffe06699; }
+.od-cerceve[data-k="garden"] { border-radius: 50%; box-shadow: none; background: radial-gradient(closest-side, #ffe066dd, #ffe06688 55%, #ffe06600); }
+.od-cerceve.ipucu { animation: od-ipucu 1.1s ease-in-out infinite; }
+@keyframes od-ipucu { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* Pamuk: a thin shadow round its feet, none under them; outside it takes a little of the night */
+.od-pamuk { position: absolute; z-index: 3; visibility: hidden; pointer-events: none; }
+.od-pamuk.var { visibility: visible; }
+.od-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.od-pamuk img { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.od-pamuk[data-poz="otur"] .otur, .od-pamuk[data-poz="salla"] :is(.salla, .kol), .od-pamuk[data-poz="zipla"] .zipla { display: block; }
+.od-golge { position: absolute; left: -7.018%; width: 114.036%; top: 78.86%; height: 27.64%; }
+.od-pamuk[data-yer="house"] .od-golge { opacity: .5; }
+.od-pamuk .otur { transform-origin: 50% 100%; animation: ev-nefes 3s ease-in-out infinite; }
+.od-golge .otur { animation: none; }
+.od-pamuk .kol { transform-origin: 28.7% 56.2%; animation: od-salla .52s ease-in-out infinite alternate; }
+@keyframes od-salla { from { rotate: -10deg; } to { rotate: 8deg; } }
+.od-pamuk:is([data-yer="house"], [data-yer="garden"], [data-yer="son"]) .od-ic { filter: brightness(.93) saturate(.95); }
+
+/* the plants before the scene: a small move with a word, a big one when the camera is near */
+.od .ev-on { transition-duration: .75s; }
+.od.cekildi .ev-on { scale: 1.1; translate: -5% 2%; } .od.cekildi .ev-on.sag { translate: 5% 2%; }
+.od.yakinda .ev-on { scale: 1.5; translate: -26% 16%; } .od.yakinda .ev-on.sag { translate: 26% 16%; }
+
+.od .ev-ad { right: auto; width: max-content; -webkit-text-stroke: calc(var(--ev-ad) * .13) #1a1638; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 6px rgba(8, 10, 34, .7); }
+.od .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+.od .ev-ad.iki { flex-direction: column; height: auto; gap: .12em; } .od .ev-ad.iki i { display: none; }
+.od .ev-baslik { color: #fff6dc; text-shadow: 0 0 3px #0f1a38, 0 0 7px #0f1a38, 0 0 12px #0f1a38; }
+.od .ev-baslik p { color: #ffe9b8; }
+.od.yakinda .ev-baslik, .od.bitti .ev-baslik { opacity: 0; }
+/* wide: Pamuk on the roof is where the second line is */
+@media (min-aspect-ratio: 115/100) { .od.hepsi .ev-baslik p { visibility: hidden; } }
+.od.asama-2 .ev-dugmeler { visibility: hidden; }
+.od.asama-2 .ev-sahne { cursor: pointer; }
+/* a low window: the heading on the left, off the roof */
+@media (max-height: 480px) { .od .ev-baslik { right: auto; text-align: left; } }
+
+.en-renk.od-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 45%, #3b5b97, #14244b); }
+.od-rozet img { position: absolute; left: 14%; top: 15%; width: 72%; height: 74%; object-fit: contain; }
+.od.sikisik.adli.asama-1 .ev-baslik p { visibility: hidden; }      /* little sky: the word's name takes its place */

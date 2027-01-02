@@ -1,0 +1,86 @@
+/* Aylar (app/english/aylar.js; Ada 9 · Aylar). The heading and the buttons are evde.css's and dugme.css's (.ev, .tema-dug). Layers: Saat's room, the light on its wall
+   (.mvs-los, multiplied), the view behind the panes, the sunbeams, what is in the air, then the name, the picture and the film. Places and sizes come from yerlestir().
+   --c, --k: the month's colour and its dark tone; they go over with the season (--mvs-ms). Animations always play. */
+.soru-game:has(.mvs), .mvs { background: #efe0c0; }
+.mvs .ev-sahne { isolation: isolate; background: #efe0c0; }
+.mvs-oda, .mvs-pencere { position: absolute; background: 0 0 / 100% 100% no-repeat; }
+.mvs-pencere svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mvs-cam { opacity: 0; transition: opacity var(--mvs-ms, 1s) ease-in-out; }
+.mvs-cam.var { opacity: 1; }
+.mvs canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mvs-los { mix-blend-mode: multiply; }
+
+/* the name: on its own over the picture */
+.mvs-ad { position: absolute; margin: 0; display: grid; place-items: center; opacity: 0; font: 900 var(--mvs-ad, 32px)/1.12 Nunito, sans-serif; white-space: nowrap; color: #fff; pointer-events: none; }
+.mvs-ad.var { opacity: 1; animation: ev-suzul .7s cubic-bezier(.3,.7,.4,1); }
+.mvs-ad > span { box-sizing: border-box; min-width: 2.2em; padding: 1px 10px 4px; border: 2.5px solid #fffdf4; border-radius: 14px; background: var(--k); text-align: center; box-shadow: 0 4px 8px #50301444; transition: background-color var(--mvs-ms, 1s); }
+.mvs-ad i { font-style: normal; font-size: .64em; color: #fff3cf; }
+
+/* the picture: the month's colour round it; at year the twelve months in it */
+.mvs-resim { position: absolute; box-sizing: border-box; border: 7px solid var(--c); border-radius: 14px; box-shadow: 0 0 0 2px #4a3222aa, 3px 8px 16px #50301455; transition: border-color var(--mvs-ms, 1s); }
+.mvs-resim { overflow: hidden; background: #fffaf0; }
+.mvs-resim > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; }   /* with the name, not with the slow light (the owner) */
+.mvs-resim > img.var { opacity: 1; }
+.mvs-dort { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(4, 1fr); gap: 5px; padding: 5px; background: #fffaf0; opacity: 0; transition: opacity .25s; }
+.dortlu > .mvs-dort { opacity: 1; }
+.mvs-dort img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
+/* a tile's own frame is plain: July, August and September in their gold and orange looked lit too (the owner). Gold is only the month that is spoken of, all twelve at year */
+.mvs-kutu { position: absolute; left: 0; top: 50%; width: var(--ka); height: var(--kb); box-sizing: border-box; border: 2px solid #cdc3b4; border-radius: 9px; background: #cdc3b4; overflow: hidden; transition: opacity .4s, filter .4s, box-shadow .25s; }
+.yan .mvs-kutu { left: 50%; top: 0; }
+.asama-1 .mvs-kutu:not(.uzak) { cursor: pointer; }
+.mvs-kutu img { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - var(--mvs-sr)); object-fit: cover; }
+.mvs-kutu b { position: absolute; left: 2px; top: 2px; min-width: 27px; height: 27px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #a89a88; border-radius: 99px; background: #fffdf4; color: #4a3222; font: 900 17px/1 Nunito, sans-serif; }
+.mvs-kutu u { position: absolute; left: 0; right: 0; bottom: 0; height: var(--mvs-sr); text-align: center; text-decoration: none; color: #4a3222; font: 900 calc(var(--mvs-sr) - 1px)/var(--mvs-sr) Nunito, sans-serif; background: color-mix(in srgb, var(--c) 30%, #fffdf4); }
+/* the other half of the year: there, but not this etap's (for year it wakes up too) */
+.mvs-kutu.uzak { filter: saturate(.35); opacity: .45; }
+.mvs-kutu.uzak.yanan { filter: none; opacity: 1; }
+/* the month that is spoken of: a white ring first, so the gold is seen on July's gold frame too */
+.mvs-kutu.yanan { z-index: 2; box-shadow: 0 0 0 2.5px #fff, 0 0 0 6.5px #f5b01e, 0 0 10px 7px #ffd86699; }
+.hepsi .mvs-kutu.yanan { box-shadow: 0 0 0 3px #f5b01e, 0 0 10px 4px #ffd866; animation: mvs-nefes 1s ease-in-out infinite alternate; }
+@keyframes mvs-nefes { to { box-shadow: 0 0 0 3px #ffc53a, 0 0 16px 7px #ffe08a; } }
+.mvs-kutu.sorulan { animation: mvs-soru 1.1s ease-in-out infinite alternate; }
+@keyframes mvs-soru { to { box-shadow: 0 0 0 2.5px #fff, 0 0 0 7px #f5b01e, 0 0 18px 9px #ffd866; } }
+.mvs-kutu.sorulan u { background: #ffe27a; }
+.mvs-kutu.bulundu { animation: mvs-bul .6s cubic-bezier(.3,.7,.4,1.3); }
+@keyframes mvs-bul { 40% { scale: 1.2; } }
+
+/* the buttons: 4 + 4, each as wide as its word */
+.mvs .ev-dugmeler { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: center; gap: calc(var(--ev-gap) + 3px); width: auto; }
+.mvs-sira { display: flex; gap: var(--ev-gap); }
+.mvs.tek .ev-dugmeler { flex-direction: row; }
+.mvs.tek .ev-alt { padding: 4px 4px max(6px, env(safe-area-inset-bottom)); }
+.mvs .ev-dugme { width: auto; min-width: 44px; padding: 0 var(--mvs-dolgu, 5px); font-size: var(--mvs-by, 20px); }
+.mvs .tema-dug::before { left: -7px; bottom: -8px; width: 17px; height: 17px; }
+.mvs.asama-1 .ev-dugme.secili { background: var(--k); color: #fff; }
+.mvs.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.mvs-rozet { overflow: hidden; background: #fffaf0; }
+.mvs-rozet img { width: 100%; height: 100%; object-fit: cover; }
+
+/* the film: a dark strip in the month's own tone, its holes run with it; the months at its ends fade into the wall */
+.mvs-pano { position: absolute; background: color-mix(in srgb, var(--k) var(--koyu, 58%), var(--c)); transition: background-color var(--mvs-ms, 1s); overflow: hidden; box-shadow: 0 4px 10px #50301440; -webkit-mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); }
+.yan .mvs-pano { -webkit-mask-image: linear-gradient(#0000, #000 9%, #000 91%, #0000); mask-image: linear-gradient(#0000, #000 9%, #000 91%, #0000); }
+.mvs-delik { position: absolute; left: 0; right: 0; top: 4px; height: calc(var(--kenar) - 7px); background: radial-gradient(#0000,#0000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Crect x='4' width='12' height='10' rx='2.500' fill='%23fffaf0' fill-opacity='.85'/%3E%3C/svg%3E") var(--kay, 0) 0 / 20px 100% repeat-x; }
+.mvs-delik.son { top: auto; bottom: 4px; }
+.yan .mvs-delik { left: 4px; right: auto; top: 0; bottom: 0; height: auto; width: calc(var(--kenar) - 7px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='20' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Crect y='4' width='10' height='12' rx='2.500' fill='%23fffaf0' fill-opacity='.85'/%3E%3C/svg%3E") 0 var(--kay, 0) / 100% 20px repeat-y; }
+.yan .mvs-delik.son { left: auto; right: 4px; }
+.mvs-dort img { border-radius: 5px; box-shadow: 0 0 0 2px #f5b01e; }
+
+/* year over the whole film, month under its middle frame: a line as wide as what the word means */
+.mvs-soz { position: absolute; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 calc(var(--soz) * .72)/1 Nunito, sans-serif; color: #fff3cf; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mvs-soz b { font: 900 var(--soz)/1 Nunito, sans-serif; color: #fff; }
+.mvs-soz > span { padding: 2px 12px 4px; border-radius: 99px; background: var(--k); box-shadow: 0 0 0 2px #fffdf4, 0 2px 5px #50301455; transition: background-color var(--mvs-ms, 1s), box-shadow .3s; }
+.mvs-soz::before, .mvs-soz::after { content: ''; flex: 1; height: 45%; box-sizing: border-box; border: 0 solid var(--k); opacity: .75; transition: border-color var(--mvs-ms, 1s); }
+.mvs-soz.yil::before { border-width: 2.5px 0 0 2.5px; border-top-left-radius: 9px; align-self: flex-end; }
+.mvs-soz.yil::after { border-width: 2.5px 2.5px 0 0; border-top-right-radius: 9px; align-self: flex-end; }
+.mvs-soz.ay::before { border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 9px; align-self: flex-start; }
+.mvs-soz.ay::after { border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 9px; align-self: flex-start; }
+/* the name and the two words in one look: the month's dark tone, white letters, as the pressed button (the owner); gold round the word that is spoken of */
+.mvs-soz.acik > span { box-shadow: 0 0 0 3.5px #f5b01e, 0 0 14px #f5b01e; }
+.asama-2 .mvs-soz { pointer-events: none; }
+
+/* the new look, Ocak – Haziran alone (its shared part: dugme.css › .yeni-gorunus). The Turkish is smaller, thinner and a step softer than the English */
+.mvs.yeni-gorunus :is(.mvs-ad, .mvs-ad b, .mvs-soz b) { font-family: var(--font-oyun); font-weight: 800; }
+.mvs.yeni-gorunus :is(.mvs-ad i, .mvs-soz) { font-family: var(--font-alt); font-weight: 600; color: color-mix(in srgb, #fff3cf 92%, var(--k)); }
+.mvs.yeni-gorunus .mvs-ad i { font-size: .68em; }
+.mvs.yeni-gorunus :is(.mvs-kutu b, .mvs-kutu u) { font-family: var(--font-oyun); font-weight: 700; }

@@ -1,0 +1,222 @@
+/* ==========================================================================
+   BİLGİ ADASI · BÖLÜM 6: MEVSİMLER (BÜYÜK ÇINAR'IN YILI)
+   (core/css/bilgi-adasi-ortak-ui.css ile birlikte kullanılır — SIFIR SCROLL!)
+   ========================================================================== */
+
+/* 1. CANLI 4 MEVSİM ÇARKI & YAYLI DÖNEN İBRE (60fps GPU) */
+.ba-season-wheel-wrap {
+  position: relative;
+  width: min(260px, 64vw, 38dvh);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  user-select: none;
+  contain: layout paint;
+}
+
+.ba-season-wheel-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(74, 55, 40, 0.18));
+}
+
+/* İbre açıları: ilkbahar=-45deg, yaz=45deg, sonbahar=135deg, kis=-135deg */
+.ba-season-wheel-pointer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24%;
+  height: 55%;
+  transform: translate(-50%, -75%) rotate(var(--season-deg, -45deg));
+  transform-origin: 50% 75%;
+  transition: transform 0.7s var(--ba-spring);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.ba-season-wheel-wrap[data-mevsim="ilkbahar"] { --season-deg: -45deg; }
+.ba-season-wheel-wrap[data-mevsim="yaz"]      { --season-deg: 45deg; }
+.ba-season-wheel-wrap[data-mevsim="sonbahar"] { --season-deg: 135deg; }
+.ba-season-wheel-wrap[data-mevsim="kis"]      { --season-deg: 225deg; }
+
+/* 2. BÜYÜK ÇINAR AĞACI (MEVSİM GEÇİŞLİ) */
+@keyframes ba-tree-swap {
+  0% { opacity: 0.35; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.ba-cinar-sprite {
+  display: block;
+  width: min(240px, 56vw, 36dvh);
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 14px rgba(74, 55, 40, 0.16));
+  animation: ba-tree-swap 0.45s var(--ba-spring);
+}
+
+/* 3. YAPRAK FIRTINASI & MEVSİM SİMGELERİ (HAFİF SÜZÜLME ANİMASYONU) */
+@keyframes ba-leaf-drift {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+.ba-yaprak-sprite {
+  width: clamp(48px, 12vw, 84px);
+  height: auto;
+  animation: ba-leaf-drift 3.4s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 4px 8px rgba(74, 55, 40, 0.16));
+  cursor: pointer;
+}
+.ba-yaprak-sprite:hover {
+  transform: scale(1.1);
+}
+
+/* 4. KAŞİFİN ÇANTASI & 8 MEVSİM GİYSİSİ */
+.ba-canta-sprite {
+  width: clamp(92px, 22vw, 152px);
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(74, 55, 40, 0.2));
+  transition: transform 0.28s var(--ba-spring);
+}
+.ba-canta-sprite.is-drop-target {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(255, 183, 3, 0.65));
+}
+
+.ba-giysi-sprite {
+  width: clamp(54px, 14vw, 96px);
+  height: auto;
+  filter: drop-shadow(0 5px 8px rgba(74, 55, 40, 0.18));
+  transition: transform 0.22s var(--ba-spring);
+  cursor: grab;
+}
+.ba-giysi-sprite:hover {
+  transform: translateY(-5px) scale(1.08);
+}
+.ba-giysi-sprite:active {
+  transform: scale(0.94);
+}
+
+/* Seçenek kutusu içi mini giysi ikonu */
+.gk-secenek .ba-giysi-mini {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   Bölüm 6 · #kesif-game[data-ada="agac"] Sahne, Ders ve Oyun Entegrasyonu
+   ========================================================================== */
+#kesif-game[data-ada="agac"] {
+  --ba-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#kesif-game[data-ada="agac"] #kz-sahne.kz-world {
+  border: 3px solid var(--ba-wood-mid, #D4A373);
+  outline: 0;
+  background: #F6E7CF;
+  box-shadow: 0 8px 20px rgba(74, 55, 40, .14);
+  contain: layout paint;
+}
+@keyframes ba-season-bg-fade {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+#kesif-game[data-ada="agac"] #kz-arka > .ba-sahne-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: ba-season-bg-fade 0.35s ease;
+}
+
+/* Çınar & Çark kutuları: painted görseller temiz ve taşmasız oturur */
+#kesif-game[data-ada="agac"] :is(.mv-agac-kutu, .mv-oyun-agac) .ba-cinar-sprite {
+  width: 100%;
+  height: auto;
+}
+#kesif-game[data-ada="agac"] .mv-oyun-dal-svg .ba-cinar-sprite {
+  width: clamp(46px, 8vw, 72px);
+  height: auto;
+  animation: none;
+}
+#kesif-game[data-ada="agac"] :is(.mv-cark-kutu, .mv-oyun-cark) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#kesif-game[data-ada="agac"] :is(.mv-cark-kutu, .mv-oyun-cark) .ba-season-wheel-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Ay yaprakları: görsel + altında net ay adı */
+#kesif-game[data-ada="agac"] .ba-yaprak-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+#kesif-game[data-ada="agac"] .ba-yaprak-wrap .ba-yaprak-sprite {
+  width: clamp(40px, 7.5vw, 62px);
+  height: auto;
+}
+#kesif-game[data-ada="agac"] .ba-yaprak-yazi {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.94);
+  border: 1.5px solid #D4A373;
+  color: #4A3728;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: clamp(11px, 1.5vmin, 13.5px);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+#kesif-game[data-ada="agac"] .mv-btn-svg .ba-yaprak-sprite,
+#kesif-game[data-ada="agac"] .gk-ornek-kart .ba-yaprak-sprite {
+  width: 100%;
+  max-width: 44px;
+  height: auto;
+  animation: none;
+}
+
+/* Çanta ve giysi ikonları: tüm buton/kart boyutlarına tam uyar */
+#kesif-game[data-ada="agac"] :is(.mv-canta-svg, .mv-oyun-canta-svg) .ba-canta-sprite {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#kesif-game[data-ada="agac"] .mv-giysi-kart .ba-giysi-sprite {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+#kesif-game[data-ada="agac"] .mv-giysi-kart.kucuk .ba-giysi-sprite {
+  width: 42px;
+  height: 42px;
+}
+#kesif-game[data-ada="agac"] .mv-giysi-btn-svg .ba-giysi-sprite,
+#kesif-game[data-ada="agac"] .mv-canta-parca .ba-giysi-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+  cursor: inherit;
+}
+#kesif-game[data-ada="agac"] .mv-oyun-giysi-tek .ba-giysi-sprite {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+

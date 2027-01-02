@@ -1,0 +1,81 @@
+/* Teneffüste (app/english/teneffus.js): Ada 8 · Teneffüste, 1. etap. Efe in the school yard, five buttons at the bottom (upright 3 + 2, wide in one row): nearly
+   white with the tracksuit's navy as edge, the figures' moving part and the ball turquoise. The window is renkler.css's (.rk, .rk-alan). Animations always play. */
+.tf .rk-alan { container-type: size; background: #cfe8f1; --tf-ink: #22395a; --tf-kenar: #4d6d94; --tf-krem: #fbfeff; --tf-turkuaz: #12a5bd; --tf-yesil: #3dbb5c;
+  font-family: Nunito, ui-rounded, system-ui, sans-serif; touch-action: manipulation; }
+.tf-bg { position: absolute; inset: 0; background: no-repeat 0 0 / 100% 100%; pointer-events: none; }
+.tf-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* the top bar is the shared one (ust-bar.css); its dots and Dinle in the character's yellow */
+
+/* Efe, his shadow on the stones; the effects' canvas over the whole stage */
+.tf-efe { position: absolute; z-index: 3; opacity: 0; transition: opacity .4s; }
+.tf.canli .tf-efe { opacity: 1; }
+.tf-nefes { position: absolute; inset: 0; transform-origin: 50% 96%; }
+
+.tf-golge { position: absolute; left: 50%; top: 97%; width: 46%; height: 4.4%; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #5a52485c, #5a524826 60%, #5a524800); }
+.tf-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+/* the word and its Turkish (.tema-soz, dugme.css), in the sky over him; teneffus.js places it */
+.tf-kelime { position: absolute; z-index: 8; left: 50%; top: 20%; translate: -50% -50%; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.tf-kelime.gir { opacity: 1; animation: tf-kelime .4s cubic-bezier(.3, 1.5, .5, 1); }
+@container (min-aspect-ratio: 11/10) and (max-height: 480px) { .tf-kelime { font-size: 30px; } }
+
+/* the buttons; upright 3 + 2, wide one row */
+.tf-dugmeler { position: absolute; z-index: 10; left: 50%; bottom: 16px; translate: -50% 0; width: calc(100% - 20px); max-width: 400px;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px 10px; transition: opacity .35s; }
+.tf-dug { grid-column: span 2; } .tf-dug:nth-child(4) { grid-column: 2 / span 2; }
+.tf-dug { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 72px; padding: 0 2px;
+  border: 2px solid var(--tf-kenar); border-radius: 18px; background: var(--tf-krem); color: var(--tf-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font: 800 clamp(14px, 4cqw, 17px)/1 Nunito, ui-rounded, system-ui, sans-serif; box-shadow: 0 4px 0 var(--tf-kenar), 0 8px 14px #1c2f4a24; transition: transform .08s, box-shadow .08s, background .2s; }
+.tf-dug svg { width: 40px; height: 40px; flex: none; overflow: visible; }
+.tf-dug svg .tf-g { fill: #a9bad0; }
+.tf-dug svg .tf-c { fill: none; stroke: #a9bad0; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.tf-dug svg .tf-c.tf-on { stroke: var(--tf-turkuaz); }
+.tf-dug svg .tf-top { fill: var(--tf-turkuaz); }
+.tf-dug svg .tf-iz { fill: none; stroke: var(--tf-turkuaz); stroke-width: 1.2; stroke-linecap: round; }
+.tf-dug:active, .tf-dug.bas { transform: translateY(3px); box-shadow: 0 1px 0 var(--tf-kenar), 0 3px 6px #1c2f4a24; }
+.tf-dug.bas { animation: tf-bas .45s ease-out; }
+.tf-dug[disabled] { opacity: .55; pointer-events: none; }
+.tf-dug.titre { animation: tf-titre .45s; }
+.tf-dug.yanlis { background: #fff1ee; }
+.tf-dug.ipucu { animation: tf-ipucu 1.2s ease-in-out 2; }
+.tf-tik { position: absolute; right: -6px; top: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--tf-yesil); display: grid; place-items: center; transform: scale(0); box-shadow: 0 2px 0 #29913f; }
+.tf-dug .tf-tik svg { width: 14px; height: 14px; } .tf-dug .tf-tik svg path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.tf-dug.tamam .tf-tik { transform: scale(1); animation: tf-pop .5s cubic-bezier(.3, 1.7, .5, 1); }
+@container (min-aspect-ratio: 11/10) {
+  .tf-dugmeler { max-width: 1000px; display: flex; justify-content: center; gap: 10px; bottom: 14px; }
+  .tf-dug { flex: 1 1 0; max-width: 160px; flex-direction: row; gap: 7px; height: 54px; padding: 0 10px; font-size: clamp(14px, 1.7cqw, 18px); }
+  .tf-dug svg { width: 36px; height: 36px; }
+}
+
+/* the congratulation card */
+.tf-kapla { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: #1c2f4a61; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); animation: tf-fade .35s both; }
+.tf-kart { position: relative; width: min(88cqw, 360px); padding: 64px 22px 22px; text-align: center; border-radius: 30px; background: linear-gradient(#ffffff, #eaf7fb); border: 4px solid var(--tf-kenar);
+  box-shadow: 0 8px 0 #36527a, 0 30px 50px #0f1f3866; animation: tf-kart .7s cubic-bezier(.2, 1.4, .4, 1) both; color: var(--tf-ink); }
+.tf-kart h2 { margin: 0 0 6px; font-size: 32px; font-weight: 800; }
+.tf-kart p { margin: 0 0 12px; font-size: 16px; color: #4d6d94; }
+.tf-ist { display: inline-block; margin-bottom: 16px; padding: 7px 15px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #c3dbe8; font-size: 15px; }
+.tf-ist b { margin-left: 6px; color: #0d8296; font-size: 18px; }
+.tf-eylem { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.tf-dug.tf-k { flex-direction: row; height: 48px; padding: 0 16px; font-size: 16px; }
+.tf-dug.tf-k.birinci { background: linear-gradient(#ffbd4a, #ff9a1f); border-color: #d97a0b; box-shadow: 0 4px 0 #d97a0b, 0 9px 14px #d97a0b40; color: #4a2a08; }
+.tf-madalya { position: absolute; left: 50%; top: -44px; width: 98px; height: 98px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a3, #ffc43a 55%, #f29a12); border: 5px solid #fff3cf; box-shadow: 0 6px 0 #d9830e, 0 14px 22px #78460059; display: grid; place-items: center; animation: tf-madalya 2.4s ease-in-out .8s infinite; }
+.tf-madalya svg { width: 54px; height: 54px; fill: #fff; stroke: #d9830e; stroke-width: 1.2; stroke-linejoin: round; }
+.tf-konfeti { position: absolute; top: -20px; z-index: 41; width: var(--w); height: calc(var(--w) * 1.6); background: var(--c); border-radius: 2px; pointer-events: none; animation: tf-konfeti var(--d) linear var(--dl) both; }
+
+/* the etap's picture on the path */
+.en-renk.tf-rozet { display: block; overflow: hidden; }
+.en-daire .tf-rozet img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; background: none; filter: none; }
+.en-etap.locked .tf-rozet img { filter: grayscale(1) opacity(.5); }
+
+@keyframes tf-kelime { 0% { opacity: 0; transform: translateY(12px) scale(.85); } }
+@keyframes tf-bas { 0% { background: #d9f4f8; box-shadow: 0 1px 0 var(--tf-kenar), 0 0 0 5px #8fe0ec, 0 0 16px #12a5bd66; } 100% { background: var(--tf-krem); } }
+@keyframes tf-ipucu { 0%, 100% { box-shadow: 0 4px 0 var(--tf-kenar), 0 0 0 0 #ffc21f00; } 50% { box-shadow: 0 4px 0 var(--tf-kenar), 0 0 0 6px #ffc21fcc, 0 0 12px #12a5bd66; } }
+@keyframes tf-titre { 0%, 100% { translate: 0; } 18% { translate: -7px; } 36% { translate: 6px; } 54% { translate: -4px; } 72% { translate: 3px; } }
+@keyframes tf-pop { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes tf-fade { from { opacity: 0; } }
+@keyframes tf-kart { 0% { opacity: 0; transform: translateY(40px) scale(.8); } 100% { opacity: 1; transform: none; } }
+@keyframes tf-madalya { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) scale(1.04); } }
+@keyframes tf-konfeti { 0% { transform: translate3d(0, 0, 0) rotate(0); } 100% { transform: translate3d(var(--x), 105cqh, 0) rotate(var(--r)); } }

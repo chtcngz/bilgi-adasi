@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 164" fill="none">
+  <defs>
+    <linearGradient id="woodMain" x1="320" y1="16" x2="320" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d48c44"/>
+      <stop offset="48%" stop-color="#b46a2c"/>
+      <stop offset="100%" stop-color="#8c4c1b"/>
+    </linearGradient>
+    <linearGradient id="woodTail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c37a36"/>
+      <stop offset="55%" stop-color="#9e5921"/>
+      <stop offset="100%" stop-color="#7c4014"/>
+    </linearGradient>
+    <linearGradient id="woodFold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d2d0d"/>
+      <stop offset="100%" stop-color="#824418"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="320" y1="18" x2="320" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6c968"/>
+      <stop offset="50%" stop-color="#e3a23c"/>
+      <stop offset="100%" stop-color="#c88126"/>
+    </linearGradient>
+    <filter id="ribbonShadow" x="-4%" y="-6%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#220f03" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#ribbonShadow)">
+    <!-- Left swallowtail ribbon end -->
+    <path d="M 118 68 L 28 84 L 58 114 L 38 148 Q 92 132 132 132 L 136 106 Z"
+          fill="url(#woodTail)" stroke="#4a230c" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Left swallowtail golden lower edge trim -->
+    <path d="M 52 136 Q 94 123 128 122" stroke="url(#goldTrim)" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Left curled under-fold -->
+    <path d="M 96 112 Q 92 136 124 134 Q 144 132 142 114 Z"
+          fill="url(#woodFold)" stroke="#4a230c" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Right swallowtail ribbon end -->
+    <path d="M 522 68 L 612 84 L 582 114 L 602 148 Q 548 132 508 132 L 504 106 Z"
+          fill="url(#woodTail)" stroke="#4a230c" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Right swallowtail golden lower edge trim -->
+    <path d="M 588 136 Q 546 123 512 122" stroke="url(#goldTrim)" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Right curled under-fold -->
+    <path d="M 544 112 Q 548 136 516 134 Q 496 132 498 114 Z"
+          fill="url(#woodFold)" stroke="#4a230c" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Main arched wooden scroll plank (with subtle rustic notches) -->
+    <path d="M 88 52
+             Q 82 40 98 35
+             Q 162 20 206 16 L 212 22 L 218 15
+             Q 320 7 438 17 L 444 24 L 451 18
+             Q 498 24 542 35
+             Q 558 40 552 52
+             L 542 110
+             Q 539 122 526 119
+             Q 462 104 422 100 L 417 94 L 411 99
+             Q 320 91 114 119
+             Q 101 122 98 110 Z"
+          fill="url(#woodMain)" stroke="#4a230c" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Subtle arched wood grain lines -->
+    <path d="M 112 52 Q 320 22 528 52" stroke="#e4a45a" stroke-width="2.5" stroke-linecap="round" opacity="0.38"/>
+    <path d="M 108 72 Q 320 44 532 72" stroke="#7d4115" stroke-width="2.2" stroke-linecap="round" opacity="0.34"/>
+    <path d="M 110 92 Q 320 65 530 92" stroke="#7d4115" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+
+    <!-- Golden-honey inner arch trim (top & bottom) -->
+    <path d="M 102 45 Q 320 12 538 45" stroke="url(#goldTrim)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 112 109 Q 320 82 528 109" stroke="url(#goldTrim)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Decorative golden corner swirls -->
+    <path d="M 104 49 Q 94 56 102 64 Q 108 68 112 62" stroke="url(#goldTrim)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M 112 106 Q 102 102 108 93 Q 114 88 120 94" stroke="url(#goldTrim)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M 536 49 Q 546 56 538 64 Q 532 68 528 62" stroke="url(#goldTrim)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M 528 106 Q 538 102 532 93 Q 526 88 520 94" stroke="url(#goldTrim)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+/* Zaman Odası (app/english/saat.js; Ada 9 · Saat, 1. etap). The heading and the buttons are evde.css's and dugme.css's (.ev, .tema-dug). Layers: the room with its sky, the
+   night's tint, the dimming, the wall clock, the desk, the watch and the alarm clock, the word (.ev-ad). Places and sizes come from yerlestir(); --b: a clock's height.
+   The short hand is orange, the long one blue, on every dial and on the +1 that goes with it. Animations always play. */
+.soru-game:has(.zo), .zo { background: #f5efe6; }
+.zo-oda { position: absolute; background: 0 0 / 100% 100% no-repeat; }
+.zo-gok { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zo-gece, .zo-los { position: absolute; inset: 0; pointer-events: none; }
+.zo-gece { background: linear-gradient(90deg, #26345e00, #26345e 22%); opacity: calc(var(--zo-gece, 0) * .17); }
+.zo-los { background: #3a2410; opacity: 0; transition: opacity .35s; }
+.zo-masa { position: absolute; pointer-events: none; transition: filter .35s; }
+.zo-esya { position: absolute; transition: filter .35s; }
+.asama-1 .zo-esya { cursor: pointer; }
+.zo-ic { position: absolute; inset: 0; }
+.zo-ic > :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.zo-esya[data-k="clock"] .zo-ic > img { filter: drop-shadow(6px 8px 4px #7a502855); }
+.zo-golge { position: absolute; left: 0; right: 0; bottom: -5%; height: 14%; background: radial-gradient(closest-side, #5a34208a, #5a342000); }
+/* the watch stands in a little wooden foot */
+.zo-ayak { position: absolute; left: 11%; right: 17%; bottom: -3%; height: 15%; box-sizing: border-box; border: 2px solid #6b3d22; border-radius: calc(var(--b) * .045); background: linear-gradient(#e3ad6e, #bf8048); box-shadow: inset 0 2px 0 #f3cb95; }
+
+/* the dials */
+.zo-sayi { font: 900 var(--zo-sayi, 27px)/1 Nunito, sans-serif; text-anchor: middle; fill: #3d2e24; }
+.zo-sayi text { transform: translateY(.35em); }
+.zo-cizgi { stroke: #8a6148; stroke-linecap: round; }
+.zo-kol path { fill: none; stroke-linecap: round; }
+.zo-kenar { stroke: #3d2e24; }
+.zo-akrep .zo-dolgu { stroke: #d9633f; }
+.zo-yelkovan .zo-dolgu { stroke: #2e6f9e; }
+.zo-saniye { stroke: #8a6148; stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .3s; }
+.zo-gobek { fill: #e9b95b; stroke: #3d2e24; stroke-width: 2.5; }
+.zo-dilim { fill: #f4c465; opacity: .8; }
+.zo-on2, .zo-alti { fill: #f4c465; stroke: #c98a1e; stroke-width: 2.5; opacity: 0; transition: opacity .3s; }
+.zo-sarkac { transform-origin: 181.500px 350px; }
+/* the digits */
+.zo-rakam { fill: none; stroke-width: 13; stroke-linecap: round; }
+.zo-hane path { stroke: #ffe3a6; opacity: .07; }
+.zo-hane path.yan { opacity: 1; }
+.zo-nokta { stroke: #ffe3a6; stroke-width: 15; }
+.zo-zil { fill: #f4c465; opacity: 0; }
+
+/* one emphasis at a time: the clock that is spoken of shines, the room and the others are a little darker */
+.zo-hale { position: absolute; inset: -14% -22%; border-radius: 50%; background: radial-gradient(closest-side, #ffe08ae6 0 45%, #ffd87300); opacity: 0; transition: opacity .35s; }
+.zo:is([data-canli="clock"], [data-canli="watch"], [data-canli="alarm"]) .zo-los { opacity: .2; }
+.zo:is([data-canli="clock"], [data-canli="watch"]) .zo-masa { filter: brightness(.86); }
+.zo[data-canli="clock"] .zo-esya:not([data-k="clock"]), .zo[data-canli="watch"] .zo-esya:not([data-k="watch"]) { filter: brightness(.78) saturate(.8); }
+.zo[data-canli="clock"] [data-k="clock"] > .zo-hale, .zo[data-canli="watch"] [data-k="watch"] > .zo-hale, .calar > .zo-hale { opacity: 1; }
+.zo[data-canli="clock"] .zo-sarkac { animation: zo-sarkac 1s ease-in-out infinite alternate; animation-duration: .5s; }
+@keyframes zo-sarkac { from { transform: rotate(15deg); } to { transform: rotate(-15deg); } }
+.zo[data-canli="watch"] .zo-saniye { opacity: 1; animation: zo-saniye 3s linear infinite; }
+@keyframes zo-saniye { to { transform: rotate(360deg); } }
+.zo[data-canli="watch"] [data-k="watch"] .zo-ic { animation: zo-nabiz .75s ease-in-out infinite alternate; }
+@keyframes zo-nabiz { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+
+/* the alarm: each of the three rings in its turn, in its place */
+.zo-ic { transform-origin: 50% 96%; }
+.calar[data-k="alarm"] .zo-ic { animation: zo-titre .09s linear 10 alternate; }
+.calar[data-k="watch"] .zo-ic { animation: zo-titre .09s linear 5 alternate; }
+.calar[data-k="clock"] .zo-ic { transform-origin: 50% 0; animation: zo-gong .9s ease-out; }
+@keyframes zo-titre { from { transform: translateX(-1.5%) rotate(-1.4deg); } to { transform: translateX(1.5%) rotate(1.4deg); } }
+@keyframes zo-gong { 20% { transform: rotate(1.4deg); } 50% { transform: rotate(-1deg); } 78% { transform: rotate(.5deg); } }
+.zo[data-canli="alarm"] .zo-zil { opacity: 1; animation: zo-zil .5s steps(2, jump-none) infinite; }
+@keyframes zo-zil { from { opacity: 1; } to { opacity: .25; } }
+.zo-dalga b { position: absolute; top: 50%; width: calc(var(--b) * .34); height: calc(var(--b) * .5); translate: 0 -50%; box-sizing: border-box; border: 0 solid #e39a1f; border-radius: 50%; opacity: 0; }
+.zo-dalga b:nth-child(1) { right: calc(100% - var(--b) * .24); border-left-width: 5px; }
+.zo-dalga b:nth-child(2) { left: calc(100% - var(--b) * .24); border-right-width: 5px; }
+[data-k="clock"] .zo-dalga b { top: 32%; height: calc(var(--b) * .34); }
+.calar .zo-dalga b { animation: zo-dalga .5s ease-out 2; }
+@keyframes zo-dalga { 0% { opacity: 0; scale: .8; } 35% { opacity: 1; } 100% { opacity: 0; scale: 1.18; } }
+
+/* hour, minute: its hand and its digits light up, +1 rises on the wall clock and over the digits (not on the watch: too small to read) */
+.zo[data-canli="hour"] .zo-akrep .zo-kenar, .zo[data-canli="minute"] .zo-yelkovan .zo-kenar { stroke: #f4b93a; stroke-width: 24px; }
+.zo[data-canli="minute"] .zo-yelkovan .zo-kenar { stroke-width: 19px; }
+.zo[data-canli="hour"] :is([data-h="0"], [data-h="1"]) path { stroke: #ff9b73; }
+.zo[data-canli="minute"] :is([data-h="2"], [data-h="3"]) path { stroke: #7cc6f5; }
+.zo-arti { position: absolute; z-index: 3; display: grid; place-items: center; min-width: 2em; height: 1.55em; padding: 0 .3em; box-sizing: border-box; border: 2px solid #fff; border-radius: 1em; background: #b9472a; color: #fff; font: 900 clamp(20px, calc(var(--zo-ad) * .66), 32px)/1 Nunito, sans-serif;
+  box-shadow: 0 3px 8px #3d2e2455; visibility: hidden; pointer-events: none; }
+.zo[data-canli="minute"] .zo-arti { background: #2e6f9e; }
+[data-k="clock"] .zo-arti { left: 80%; top: 3%; }
+[data-k="alarm"] .zo-arti { left: 24%; bottom: 84%; translate: -50% 0; }
+.zo[data-canli="minute"] [data-k="alarm"] .zo-arti { left: 68%; }
+.ev-ad .zo-bosluk { display: inline-block; width: 3.3em; height: 1.1em; box-sizing: border-box; vertical-align: -.22em; border: .075em dashed #1f4e79; border-radius: .28em; background: #fffdf6; }   /* the gap in a question */
+.arti .zo-arti { visibility: visible; animation: zo-arti .45s cubic-bezier(.3,.7,.4,1); }   /* it stays as long as its word does */
+@keyframes zo-arti { 0% { transform: translateY(12px) scale(.8); } 60% { transform: scale(1.12); } 100% { transform: none; } }
+
+/* o'clock: 12 and :00; half past: 6, the painted half and :30 */
+.zo.vurgu[data-canli="o'clock"] .zo-on2, .zo.vurgu[data-canli="half past"] .zo-alti { opacity: 1; }
+.zo.vurgu:is([data-canli="o'clock"], [data-canli="half past"]) :is([data-h="2"], [data-h="3"]) path, .zo.vurgu:is([data-canli="o'clock"], [data-canli="half past"]) .zo-nokta { stroke: #ffc93f; stroke-width: 17; }
+
+/* the word, the sentence, the question: in a cream box, as wide as its words, its middle at one place (the owner, 28.12.2026; bugun.js's too) */
+.zo .ev-ad { right: auto; flex-direction: column; justify-content: center; gap: .1em; width: max-content; height: auto; translate: -50% -50%; padding: .22em var(--ad-pay, .6em) .26em; border: 2.5px solid #b98a5a; border-radius: 16px; background: #fffaf0;
+  box-shadow: 0 3px 0 #d9bc93, 0 6px 12px #5a34203d; font: 900 var(--zo-ad)/1 Nunito, sans-serif; color: #1f4f73; text-shadow: none; }
+.zo .ev-ad span:empty { display: none; }
+.zo .ev-ad.var { opacity: 1; animation: ev-suzul .4s cubic-bezier(.3,.7,.4,1); }
+.zo .ev-ad span { font-size: .72em; color: #3d2e24; }
+.zo .ev-dugme { padding: 0 2px; letter-spacing: -.01em; }
+.zo .tema-dug::before { left: -8px; bottom: -9px; width: 18px; height: 18px; }   /* off the first letter of half past */
+.zo.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.zo-rozet { display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fffaf0, #f3dcae); }
+.zo-rozet img { height: 82%; width: auto; }

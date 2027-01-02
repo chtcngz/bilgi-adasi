@@ -1,0 +1,161 @@
+/* Evdeki Dostlar, Çiftlikteki Dostlar, Ada ve Deniz (app/english/evde.js; Ada 6). The living room (the farm, the island) fills the window; layers: 1 the room, 2 the
+   contact shadows, 3 the animals at home, 4 the bowl's water and the basket's front rim, 20 the dimming, 21 the light, 30 the animal in
+   the middle, 31 its sparkles and names, 9 (over the room, under the dimming) the heading. Animations always play. */
+dialog.soru-game[open]:has(.ev) { display: flex; flex-direction: column; width: 100%; max-width: 100%; height: var(--vvh, 100dvh); max-height: var(--vvh, 100dvh);
+  margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; overflow: hidden; overscroll-behavior: none; background: #f3e6cf; }
+.soru-game:has(.ev) .soru-stage { position: relative; flex: 1 1 auto; min-height: 0; }
+.ev { position: absolute; inset: 0; overflow: hidden; font-family: Nunito, "Trebuchet MS", system-ui, sans-serif; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.ev [hidden] { display: none !important; }
+.ev-sahne { position: absolute; inset: 0; overflow: hidden; background-color: var(--ev-tavan); }
+.ev-oda, .ev-zemin, .ev-sepet, .ev-cali, .ev-ortu { position: absolute; z-index: 1; background: 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.ev-oda { -webkit-mask: linear-gradient(transparent, #000 5%); mask: linear-gradient(transparent, #000 5%); }
+.ev-zemin { transform: scaleY(-1); }
+/* a low window (a phone on its side): the room is narrower than the window, its sides fade */
+.ev-sahne.dar .ev-oda, .ev-sahne.dar .ev-zemin { -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.ev-sepet, .ev-ortu { z-index: 4; }
+/* the leaves, the bush, the rock: over the animal only while it looks out from behind them (sınama) */
+.ev-ortu { visibility: hidden; }
+.ev-ortu.var { visibility: visible; }
+/* wide: the stone would be seen twice in the turned picture, so the room's last lines fade into plain wood */
+.ev-sahne.yatay .ev-zemin { background: none !important; }
+.ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: linear-gradient(transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(transparent, #000 5%, #000 95%, transparent); }
+.ev-sahne.yatay { background-image: linear-gradient(transparent 55%, var(--ev-yer) 72%, var(--ev-yer2)); }
+
+.ev-hayvan { position: absolute; z-index: 3; transform-origin: 50% 100%; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ev-hayvan.var { opacity: 1; }
+/* the turtle's head is in front of the basket */
+.ev-hayvan[data-k="turtle"] { z-index: 5; }
+/* the savanna's depth (the owner, 23.12.2026): the giraffe behind the bush, then the elephant, the others in front; their haze: derin;
+   a dark contact shadow under the feet, darkest under the wolf and the lion */
+.ev-cali, .ev-hayvan[data-k="giraffe"], .ev-hayvan[data-k="elephant"] { z-index: 2; }
+.ev-golge:is([data-k="bear"], [data-k="elephant"], [data-k="giraffe"], [data-k="wolf"], [data-k="lion"])::before { content: ''; position: absolute; left: 13%; width: 74%; top: 54%; height: 38%;
+  background: radial-gradient(ellipse closest-side, rgba(45, 38, 12, .3) 0 45%, rgba(45, 38, 12, 0)); }
+.ev-golge:is([data-k="wolf"], [data-k="lion"])::before { background: radial-gradient(ellipse closest-side, rgba(45, 38, 12, .62) 0 50%, rgba(45, 38, 12, 0)); }
+.asama-1 .ev-hayvan { cursor: pointer; pointer-events: auto; }
+.ev .ev-hayvan.yolda { z-index: 25; }
+.ev .ev-hayvan.odak { z-index: 30; }
+.ev-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.ev-hayvan img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.ev-hayvan .mutlu, .ev-hayvan.sevinc .duz { visibility: hidden; }
+.ev-hayvan.sevinc .mutlu { visibility: visible; }
+.ev-golge { position: absolute; z-index: 2; border-radius: 50%; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(60, 34, 12, .62) 0 35%, rgba(60, 34, 12, .3) 60%, rgba(70, 42, 18, 0) 75%); }
+.ev-golge.var { opacity: 1; }
+.ev-golge.ince { background: none; border-radius: 0; }
+.ev-golge img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ev-golge .mutlu, .bitti .ev-golge .duz { visibility: hidden; }
+.bitti .ev-golge .mutlu { visibility: visible; }
+/* the monkey hangs by its hand, behind the branch, and swings a little */
+.ev-hayvan.asili .ev-ic { transform-origin: var(--el); }
+.ev-hayvan.asili:not(.odak):not(.yolda):not(.arkada) img { transform-origin: var(--el); animation: ev-salla 3.4s ease-in-out infinite alternate; }
+@keyframes ev-salla { from { rotate: -4deg; } to { rotate: 5deg; } }
+/* at home nobody stands like a stone (the owner, 23.12.2026): each breathes, in its own time; those in the water rise and sink a little */
+:is(.asama-1, .asama-2) .ev-hayvan:not(.asili):not(.odak):not(.yolda):not(.arkada) img { transform-origin: 50% 100%; animation: ev-nefes calc(2.6s + var(--n, 0) * .23s) ease-in-out calc(var(--n, 0) * -.9s) infinite; }
+:is(.asama-1, .asama-2) .ev-hayvan:is(.suda, [data-k="fish"]):not(.odak):not(.yolda):not(.arkada) img { animation-name: ev-yuz; }
+@keyframes ev-nefes { 0%, 100% { scale: 1 1; } 50% { scale: .992 1.022; } }
+@keyframes ev-yuz { 0%, 100% { translate: 0 -.8%; } 50% { translate: 0 1.6%; } }
+/* the duck: its feet are under the water at home; two rings go out on the pond */
+.ev-hayvan.suda:not(.odak):not(.yolda) .ev-ic { clip-path: inset(-10% -20% var(--suda) -20% round 0 0 50% 50% / 0 0 9% 9%); }
+/* the shark and the dolphin: big in the sea, so their lower edge melts into the water */
+.ev-hayvan.suda.deniz:not(.odak):not(.yolda) .ev-ic { clip-path: none; -webkit-mask: linear-gradient(#000 calc(92% - var(--suda)), rgba(0, 0, 0, .45) calc(97% - var(--suda)), transparent calc(102% - var(--suda)));
+  mask: linear-gradient(#000 calc(92% - var(--suda)), rgba(0, 0, 0, .45) calc(97% - var(--suda)), transparent calc(102% - var(--suda))); }
+.ev-golge.halka { background: radial-gradient(ellipse, rgba(30, 90, 130, .4) 0 30%, rgba(30, 90, 130, 0) 62%); }
+.ev-golge.halka::before, .ev-golge.halka::after { content: ''; position: absolute; inset: 0; border: 2px solid rgba(255, 255, 255, .9); border-radius: 50%; animation: ev-halka 2.8s ease-out infinite; }
+.ev-golge.halka::after { animation-delay: -1.4s; }
+@keyframes ev-halka { 0% { scale: .45; opacity: 0; } 25% { opacity: 1; } 100% { scale: 1.1; opacity: 0; } }
+
+/* a place in depth (derin in evde.js; the owner, 23.12.2026): plants before everything, haze far away, the clouds' shadows over the grass; to an
+   animal in the middle the camera goes in: the picture and those at home grow a little and go out of focus (a second, blurred picture fades
+   in: no blur is drawn anew at each frame), the plants pass by faster */
+.derin > :is(.ev-oda, .ev-zemin, .ev-golge, .ev-sepet, .ev-cali, .ev-ortu, .ev-su, .ev-gunes) { transition: scale .6s cubic-bezier(.3,.7,.3,1), opacity .3s; }
+.derin > .ev-hayvan { transition: opacity .3s, scale .6s cubic-bezier(.3,.7,.3,1), translate .6s cubic-bezier(.3,.7,.3,1); }
+.derin > .ev-bulanik { filter: blur(5px); opacity: 0; }
+.odakta .derin > :is(.ev-oda, .ev-zemin, .ev-golge, .ev-sepet, .ev-cali, .ev-ortu, .ev-su, .ev-gunes) { scale: var(--zum); }
+.odakta .derin > :is(.ev-sepet, .ev-cali) { filter: blur(2.5px); }
+.odakta .derin > .ev-bulanik { opacity: 1; }
+/* an animal's own zero is the stage's corner: moved so that it grows from the camera's point, as the picture does */
+.odakta .derin > .ev-hayvan:not(.odak) { scale: var(--zum); translate: calc(var(--cx) * (1 - var(--zum))) calc(var(--cy) * (1 - var(--zum))); }
+.derin > .ev-hayvan:not(.odak, .yolda) img { filter: var(--pus, none); }
+.odakta .derin > .ev-hayvan:not(.odak, .yolda) img { filter: blur(2.5px); }
+.ev-bulut { position: absolute; z-index: 1; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
+.ev-bulut b { position: absolute; left: 0; top: 4%; width: 62%; height: 46%; background: radial-gradient(ellipse closest-side, rgba(38, 70, 34, .3) 0 40%, rgba(38, 70, 34, 0)); animation: ev-gec 34s linear infinite; }
+.ev-bulut b:nth-child(2) { top: 40%; width: 78%; height: 54%; animation-duration: 25s; animation-delay: -12s; }
+@keyframes ev-gec { from { translate: -110% 0; } to { translate: 190% 0; } }
+/* in the room: the window's light on the floor, a little stronger and weaker as clouds pass outside */
+.ev-gunes { position: absolute; z-index: 1; pointer-events: none; filter: blur(5px); animation: ev-gunes 7s ease-in-out infinite alternate; }
+.ev-gunes b { position: absolute; inset: 0; background: rgba(255, 247, 200, .72); }
+@keyframes ev-gunes { from { opacity: .55; } to { opacity: 1; } }
+/* on the sea: glints that come and go on the waves */
+.ev-bulut.su b { left: 12%; top: 22%; width: 7%; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .85); opacity: 0; animation: ev-piril 3.6s ease-in-out infinite; }
+.ev-bulut.su b:nth-child(2) { left: 74%; top: 30%; animation-delay: -.9s; } .ev-bulut.su b:nth-child(3) { left: 88%; top: 16%; width: 5%; animation-delay: -2.1s; } .ev-bulut.su b:nth-child(4) { left: 60%; top: 52%; width: 9%; animation-delay: -1.5s; }
+.ev-bulut.su b:nth-child(5) { left: 4%; top: 48%; width: 8%; animation-delay: -2.7s; } .ev-bulut.su b:nth-child(6) { left: 80%; top: 62%; width: 10%; animation-delay: -3.2s; } .ev-bulut.su b:nth-child(7) { left: 34%; top: 70%; width: 9%; animation-delay: -.4s; }
+.ev-bulut.su b:nth-child(8) { left: 48%; top: 14%; width: 5%; animation-delay: -1.9s; } .ev-bulut.su b:nth-child(9) { left: 66%; top: 80%; width: 11%; animation-delay: -2.4s; }
+@keyframes ev-piril { 0%, 100% { opacity: 0; transform: translateX(-30%) scaleX(.4); } 50% { opacity: .8; transform: none; } }
+.ev-on { position: absolute; z-index: 7; -webkit-mask: linear-gradient(#000 62%, transparent 92%); mask: linear-gradient(#000 62%, transparent 92%); background: 0 0 / 100% 100% no-repeat; pointer-events: none; transform-origin: 50% 100%; transition: scale .6s cubic-bezier(.3,.7,.3,1), translate .6s cubic-bezier(.3,.7,.3,1);
+  animation: ev-ruzgar 4.6s ease-in-out infinite alternate; }
+.ev-on.sag { animation-duration: 5.4s; animation-delay: -2s; }
+@keyframes ev-ruzgar { from { transform: skewX(-1.6deg); } to { transform: skewX(2.4deg); } }
+.odakta .ev-on { scale: 1.4; translate: -14% 8%; }
+.odakta .ev-on.sag { translate: 14% 8%; }
+
+/* the bowl: a veil of water over the fish, small bubbles going up */
+.ev-su { position: absolute; z-index: 4; border-radius: 44% 44% 50% 50%; overflow: hidden; pointer-events: none; background: linear-gradient(rgba(150, 210, 240, .1), rgba(120, 190, 230, .26)); }
+.ev-su b, .ev-baloncuk { border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 9%, rgba(255, 255, 255, .12) 22%, rgba(150, 215, 245, .12) 60%, rgba(120, 195, 235, .5) 96%); }
+.ev-su b { position: absolute; bottom: -8%; width: 5%; aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, .75); animation: ev-kabar 3.2s linear infinite; }
+.ev-su b:nth-child(1) { left: 24%; } .ev-su b:nth-child(2) { left: 70%; animation-delay: -1.1s; width: 6.5%; } .ev-su b:nth-child(3) { left: 82%; animation-delay: -2.3s; }
+.ev-su b:nth-child(4) { left: 40%; animation-delay: -1.8s; width: 4%; } .ev-su b:nth-child(5) { left: 60%; animation-delay: -.5s; width: 4%; }
+@keyframes ev-kabar { 0% { translate: 0 0; opacity: 0; } 12% { opacity: 1; } 50% { translate: 60% -900%; } 90% { opacity: 1; } 100% { translate: -20% -1700%; opacity: 0; } }
+/* in the middle the fish is in a big bubble of water */
+.ev-baloncuk { position: absolute; left: 50%; top: 50%; width: 124%; aspect-ratio: 1; translate: -50% -50%; opacity: 0; transition: opacity .25s; border: 2px solid rgba(255, 255, 255, .8);
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .7) 0 3%, rgba(255, 255, 255, .28) 9%, rgba(150, 215, 245, .36) 40%, rgba(110, 190, 235, .75) 98%); }
+.odak .ev-baloncuk { opacity: 1; }
+
+/* the animal in the middle: the room dims, a soft light behind it, sparkles, its names (no box) */
+.ev-karart { position: absolute; inset: 0; z-index: 20; background: rgba(46, 28, 12, .56); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ev-isik { position: absolute; z-index: 21; border-radius: 50%; opacity: 0; scale: .7; transition: opacity .35s, scale .45s; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 240, 190, .85), rgba(255, 226, 150, .38) 42%, rgba(255, 220, 140, 0) 70%); }
+.odakta .ev-karart, .odakta .ev-isik { opacity: 1; scale: 1; }
+.ev-pirilti { position: absolute; z-index: 31; pointer-events: none; opacity: 0; }
+.odakta .ev-pirilti { opacity: 1; }
+.ev-pirilti b { position: absolute; translate: -50% -50%; color: #ffe27a; font: 900 clamp(18px, 4vmin, 34px)/1 system-ui, sans-serif; text-shadow: 0 0 8px #fff3c0; opacity: 0; }
+.odakta .ev-pirilti b { animation: ev-isilti 1.3s ease-out .4s both; }
+.ev-pirilti b:nth-child(1) { left: 6%; top: 24%; } .ev-pirilti b:nth-child(2) { left: 96%; top: 32%; animation-delay: .55s !important; } .ev-pirilti b:nth-child(3) { left: 2%; top: 62%; animation-delay: .7s !important; }
+.ev-pirilti b:nth-child(4) { left: 98%; top: 56%; animation-delay: .5s !important; } .ev-pirilti b:nth-child(5) { left: 18%; top: 13%; animation-delay: .65s !important; } .ev-pirilti b:nth-child(6) { left: 84%; top: 10%; animation-delay: .8s !important; }
+@keyframes ev-isilti { 0% { scale: 0; opacity: 0; rotate: -30deg; } 35% { scale: 1.2; opacity: 1; } 100% { scale: .8; opacity: 0; rotate: 20deg; } }
+.ev-ad { position: absolute; z-index: 31; left: 8px; right: 8px; height: var(--ev-ad); margin: 0; display: flex; align-items: center; justify-content: center; gap: .28em; white-space: nowrap; opacity: 0; pointer-events: none;
+  font: 900 calc(var(--ev-ad) * .72)/1 Nunito, ui-rounded, system-ui, sans-serif; color: #fff; text-shadow: 0 2px 0 #4a2c16, 0 0 3px #4a2c16, 0 0 10px rgba(50, 28, 10, .8); }
+.ev-ad i { font-style: normal; color: #ffe27a; }
+.ev-ad span { font-size: .78em; color: #ffeec2; }
+.odakta .ev-ad { opacity: 1; animation: ev-suzul .45s cubic-bezier(.3,.7,.4,1) .12s backwards; }
+@keyframes ev-suzul { 0% { opacity: 0; translate: 0 18px; } 100% { opacity: 1; translate: 0 0; } }
+
+/* the heading and the instruction, under the top bar; away while an animal is in the middle */
+.ev-baslik { position: absolute; z-index: 9; left: 12px; right: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 48px); text-align: center; pointer-events: none; transition: opacity .2s;
+  color: #5a3a22; text-shadow: 0 0 3px #fff8e8, 0 0 6px #fff8e8, 0 0 10px #fff8e8; }
+/* in the room the words would lie on the curtain rod and the window: a soft ground, as the counter's (the owner, 24.12.2026) */
+.ev:has(.ev-gunes) .ev-baslik { left: 50%; right: auto; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 5px 16px 6px; border-radius: 18px; background: rgba(255, 250, 240, .88); box-shadow: 0 2px 8px rgba(90, 58, 34, .16); }
+.ev-baslik h2 { margin: 0; font: 900 clamp(18px, 2.4vmax, 26px)/1.2 Nunito, sans-serif; color: inherit; outline: none; }
+.ev-baslik p { margin: 2px 0 0; font: 800 clamp(14px, 1.7vmax, 18px)/1.25 Nunito, sans-serif; color: #6b4a2c; }
+.odakta .ev-baslik, .bitti .ev-baslik { opacity: 0; }
+@media (max-height: 480px) { .ev-baslik p { display: none; } .ev-baslik h2 { font-size: 15px; } }
+
+/* the words: 3 a row upright (five: 3 + 2, the last two in the middle), one row on its side */
+.ev-alt { position: absolute; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; place-items: center; padding: 10px 10px max(14px, env(safe-area-inset-bottom)); pointer-events: none; }
+.ev-alt > * { grid-area: 1 / 1; pointer-events: auto; }
+.ev-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ev-gap, 8px); width: calc(var(--ev-kol, 3) * (var(--ev-bw, 110px) + var(--ev-gap, 8px)) - var(--ev-gap, 8px)); }
+.ev-dugme { width: var(--ev-bw, 110px); height: var(--ev-bh, 50px); margin: 0; padding: 0 4px; border: 1.5px solid #5a3a22; border-radius: 16px; cursor: pointer; background: #fff8e8; color: #4a2c16;
+  font: 900 var(--ev-yazi, 22px)/1 Nunito, ui-rounded, system-ui, sans-serif; box-shadow: 0 4px 0 #5a3a22, 0 7px 12px rgba(60, 35, 15, .3); transition: background .25s, box-shadow .25s, color .25s; }
+.ev-dugme:active { translate: 0 3px; box-shadow: 0 1px 0 #5a3a22, 0 3px 6px rgba(60, 35, 15, .25); }
+.ev-dugme:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ev-dugme.secili { background: #fff3c4; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 14px 3px #ffe06699, 0 4px 0 #5a3a22, 0 7px 12px rgba(60, 35, 15, .3); }
+.ev-dugme.dogru { background: #e6fbe9; color: #1f6b33; border-color: #2f9e44; box-shadow: inset 0 0 0 2px #51cf66, 0 0 16px 4px #8ce99a99, 0 4px 0 #2f9e44, 0 7px 12px rgba(60, 35, 15, .3); }
+.ev-dugme.yanlis { background: #f6e9e2; color: #8a5a4a; border-color: #b9807a; box-shadow: inset 0 0 0 2px #d9a49a, 0 4px 0 #8a5a4a, 0 7px 12px rgba(60, 35, 15, .3); animation: ev-titre .45s; }
+.ev-dugme.ipucu { animation: ev-parla 1.1s ease-in-out infinite; }
+.bitti .ev-dugmeler { visibility: hidden; }
+@keyframes ev-titre { 0%, 100% { translate: 0 0; } 20% { translate: -7px 0; } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 4px 0; } }
+@keyframes ev-parla { 0%, 100% { scale: 1; } 50% { scale: 1.06; box-shadow: inset 0 0 0 3px #ffd43b, 0 0 18px 6px #ffe066, 0 4px 0 #c9a227; } }
+
+/* the etap's picture on the path: the happy cat on cream */
+.en-renk.ev-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fffaf0, #f0dfbf); }
+.ev-rozet img { position: absolute; left: 10%; top: 14%; width: 80%; height: 74%; object-fit: contain; }

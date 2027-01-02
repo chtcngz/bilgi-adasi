@@ -1,0 +1,25 @@
+/* Ela Parkta (app/english/parkta.js; Ada 10 · Hareket ve Beceriler, 1. etap). The buttons and the heading are evde.css's, dugme.css's and kimlik.css's (.ev, .tema-dug, .yeni-gorunus). Layers,
+   from the back: the park (over the whole window), Ela's shadow, Ela, the effects, the word. The light comes from the right. Animations always play. */
+.soru-game:has(.elp), .elp { background: #cfe6c0; }
+.elp .ev-sahne, .elp .ev-sahne.yatay { background: #cfe6c0; }
+.elp .ev-oda, .elp .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: none; mask: none; }
+.elp-golge, .elp-temas, .elp-ela, .elp-fx { position: absolute; pointer-events: none; }
+.elp-golge, .elp-temas { z-index: var(--z-golge); }
+.elp-temas b { transition: left .22s, width .22s, opacity .22s; }
+.elp-temas.teker b { left: 18%; width: 64%; } .elp-temas.teker b + b { opacity: 0; }
+.elp-ela { z-index: var(--z-figur); }
+.elp-nefes { position: absolute; inset: 0; }
+.elp-fx { z-index: var(--z-efekt); inset: 0; width: 100%; height: 100%; }
+
+/* the word on the sky and the trees: dark letters in a pale pink outline, the Turkish a step softer */
+.elp .ev-ad { --soz-kontur: #fffafc; right: auto; width: max-content; height: auto; font-size: var(--elp-ad, 34px); line-height: 1.1; z-index: var(--z-soz); color: #321524; }
+.elp .ev-ad i { color: #9d53a4; } .elp .ev-ad span { color: #5d2843; }
+.elp .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+
+.elp .ev-alt:not(.yan-tek, .yan-iki) { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); }
+.elp .ev-alt:not(.yan-tek, .yan-iki) > .ev-dugmeler { width: var(--elp-en, 100%); max-width: 100%; }
+.elp .ev-alt:not(.yan-tek, .yan-iki) .ev-dugme { width: auto; padding: 0 var(--elp-pay, 9px); font-size: var(--elp-yazi, 22px); }
+.elp.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.elp-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fff4f8, #fed2e6); }
+.en-renk.elp-rozet img { position: absolute; left: -12%; top: 10%; width: 124%; height: auto; max-width: none; border-radius: 0; background: none; }

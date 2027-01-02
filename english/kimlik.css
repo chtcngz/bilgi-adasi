@@ -1,0 +1,49 @@
+/* Paket 3 of the new look (the owner, 1.1.2027; rehber/son.md 1, COKLU-EKRAN-UI-REHBERI.md U1, U2; ingilizceoyunlar.md › OY-KOD, Kimlik kartı): what a button is made of, the order of the
+   layers, the room at the edges on a tablet and a TV. Only for a game whose root has data-malzeme (tools/oyun-bagla.js writes it from the game's "kimlik"): no older game reads a line of this.
+   The colours are the game's own (ust-bar.css, dugme.css: its rows, worked out by tools/tema.py); here are only the shape, the light and the grain. Loaded after dugme.css. */
+
+/* the layers inside the scene (U1): a game's css writes z-index: var(--z-…), or 1–12 for figures behind each other (css-cakisma.js stops the rest). The bar, the buttons, the cards and the ×
+   keep the places of ust-bar.css over all of these */
+.yeni-gorunus[data-malzeme] { --z-arka: 1; --z-golge: 2; --z-figur: 3; --z-on: 12; --z-efekt: 14; --z-soz: 18; --z-odak: 30; }
+.yeni-gorunus[data-malzeme] > .ev-sahne { isolation: isolate; }
+/* moves of what needs no spring (rehber/son.md 2.3): comes in · goes away · the camera */
+.yeni-gorunus[data-malzeme] { --m3-giris: 380ms cubic-bezier(.05, .7, .1, 1); --m3-cikis: 220ms cubic-bezier(.3, 0, .8, .15); --m3-sahne: 600ms cubic-bezier(.2, 0, 0, 1); }
+
+/* ---------- the five materials: --mz-r corner, --mz-ic the light and the hollow inside, --mz-etek the foot, --mz-dus the shadow under it. The height stays (M1) ----------
+   --td-ust, --td-golge: the light and the shadow of the game's own colours. The grain (--td-doku) is weak on purpose (:where): a game's own wins */
+.yeni-gorunus[data-malzeme] { --mz-r: 16px; --mz-etek: 4px; --mz-ic: inset 0 2px 0 var(--td-ust, #fffdf6e6); --mz-dus: 0 5px 3px var(--td-golge, #3c230f33); }
+/* carved wood: soft light, long grain */
+.yeni-gorunus[data-malzeme="ahsap"] { --mz-ic: inset 0 2px 0 var(--td-ust, #fffcf2e0), inset 0 -3px 0 #6e401826; }
+:where(.yeni-gorunus[data-malzeme="ahsap"]) { --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' fill='none' stroke='%238a5a2c' stroke-opacity='.2' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 9q30-5 60 0t60 0M0 51q30 5 60 0t60 0M0 38q14-3 26 0M92 24q14 4 28 1M4 22q9-4 18 0t-18 0M98 40q8-3 16 0t-16 0'/%3E%3C/svg%3E"); }
+/* paper or cloth: no gleam, a seam inside the edge, a thin foot */
+.yeni-gorunus[data-malzeme="parsomen"] { --mz-r: 12px; --mz-etek: 3px; --mz-ic: inset 0 0 0 3px var(--ub-hale, #fffdf8), inset 0 0 0 4.5px var(--mz-dikis, #6b4a2c47); --mz-dus: 0 4px 4px var(--td-golge, #3c230f2b); }
+:where(.yeni-gorunus[data-malzeme="parsomen"]) { --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' fill='%237a5a34' fill-opacity='.1'%3E%3Ccircle cx='7' cy='9' r='1'/%3E%3Ccircle cx='29' cy='5' r='.8'/%3E%3Ccircle cx='40' cy='21' r='1.1'/%3E%3Ccircle cx='17' cy='27' r='.8'/%3E%3Ccircle cx='33' cy='38' r='1'/%3E%3Ccircle cx='6' cy='41' r='.9'/%3E%3C/svg%3E"); }
+/* water, ice, glass: a round drop, a sharp wet light on top, a cool one below (no backdrop-filter: old phones and the TV) */
+.yeni-gorunus[data-malzeme="su"] { --mz-r: 21px; --mz-ic: inset 0 3px 1px #fffffff5, inset 0 -4px 6px #12849429; }
+:where(.yeni-gorunus[data-malzeme="su"]) { --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40' fill='none' stroke='%23127f94' stroke-opacity='.2' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 33q12-6 24 0t24 0 24 0 24 0'/%3E%3Ccircle cx='15' cy='12' r='2.4'/%3E%3Ccircle cx='80' cy='17' r='3'/%3E%3Ccircle cx='72' cy='9' r='1.5'/%3E%3C/svg%3E"); }
+/* cut stone, earth: hard corners, the light from the left top, a heavy foot */
+.yeni-gorunus[data-malzeme="tas"] { --mz-r: 10px; --mz-etek: 5px; --mz-ic: inset 2px 2.5px 0 var(--td-ust, #ffffffd1), inset -2.5px -3px 0 #444c5433; }
+:where(.yeni-gorunus[data-malzeme="tas"]) { --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='50' fill='%2350483c' fill-opacity='.15'%3E%3Cpath d='M8 9l3-1 2 2-3 2zM44 6l4 1-1 3-4-1zM60 25l3 0 1 3-4 1zM22 31l4-1 1 2-3 2zM48 41l3-1 2 2-3 1zM6 42l2-1 1 2-2 1zM30 16l2 0 0 2-2 0z'/%3E%3C/svg%3E"); }
+/* moonlight and a lantern: only with a dark "kimlik"; a warm light inside, star dust */
+.yeni-gorunus[data-malzeme="gece"] { --mz-r: 17px; --mz-ic: inset 0 1.5px 5px var(--td-ust, #ffe6965c); --mz-dus: 0 6px 7px var(--td-golge, #0408167a); }
+:where(.yeni-gorunus[data-malzeme="gece"]) { --td-doku: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='54' fill='%23ffe9ae' fill-opacity='.34'%3E%3Ccircle cx='9' cy='11' r='1'/%3E%3Ccircle cx='34' cy='45' r='.9'/%3E%3Ccircle cx='52' cy='8' r='.8'/%3E%3Ccircle cx='80' cy='40' r='1.1'/%3E%3Cpath d='M70 12l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z'/%3E%3C/svg%3E"); }
+.yeni-gorunus[data-malzeme="gece"] .tema-dug:not(.dogru, .yanlis) { text-shadow: none; }
+
+.yeni-gorunus[data-malzeme] .tema-dug { border-radius: var(--mz-r); box-shadow: var(--mz-ic), 0 var(--mz-etek) 0 var(--td), var(--mz-dus); }
+.yeni-gorunus[data-malzeme] .tema-dug:active { translate: 0 3px; box-shadow: var(--mz-ic), 0 1px 0 var(--td), 0 2px 4px var(--td-golge, #3c230f33); }
+.yeni-gorunus[data-malzeme] .tema-dug.secili:not(.dogru, .yanlis, .ipucu) { background: var(--td-doku), var(--td-secili, #ffeeb8); box-shadow: var(--mz-ic), inset 0 0 0 2px var(--td-isik, var(--ub-nokta)), 0 var(--mz-etek) 0 var(--td), var(--mz-dus); }
+/* right, wrong and the hint look the same on every material: their own colours come first */
+.yeni-gorunus[data-malzeme] .tema-dug.dogru { box-shadow: inset 0 0 0 2px #51cf66, 0 4px 0 #2f9e44, 0 0 16px 4px #8ce99a99; }
+.yeni-gorunus[data-malzeme] .tema-dug.yanlis { box-shadow: 0 4px 0 #b84560; }
+.yeni-gorunus[data-malzeme] .tema-dug.ipucu { box-shadow: inset 0 0 0 3px #ffc21f, 0 var(--mz-etek) 0 var(--td), 0 0 10px 3px #ffe066; }
+.yeni-gorunus[data-malzeme] .tema-dug:focus-visible { box-shadow: 0 0 0 2px #fffdf8, 0 var(--mz-etek) 0 var(--td); }
+
+/* ---------- the room at the edges (U2): a tablet 12 px between two buttons and from the edge; the TV 48 px at the sides, 28 above and below (not yet seen on a real TV) ---------- */
+@media (min-width: 768px) and (min-height: 600px) {
+  .yeni-gorunus[data-malzeme] .ev-dugmeler { --ev-gap: 12px; }
+  .yeni-gorunus[data-malzeme] > .ev-alt { padding: 12px 14px max(18px, env(safe-area-inset-bottom)); }
+}
+html.tv .yeni-gorunus[data-malzeme] > .ub { top: 28px; left: 48px; right: 48px; }
+html.tv .yeni-gorunus[data-malzeme] > .ev-baslik { top: 78px; }
+html.tv .yeni-gorunus[data-malzeme] > .ev-alt { padding: 14px 48px 32px; }
+html.tv dialog.soru-game[open]:has(.yeni-gorunus[data-malzeme]) .soru-close { top: 28px; right: 48px; }

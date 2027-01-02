@@ -1,0 +1,44 @@
+/* Şehirdeki Yerler (app/english/sehir.js; Ada 12). The buttons, the heading and the word are evde.css's, dugme.css's and kimlik.css's (.ev, .tema-dug, .yeni-gorunus). Layers, from the back: 1 the picture;
+   each row (yerlestir): 2 its buildings' shadows, 3 the buildings, 4 the people, the next row 5, 6, 7, then 8, 9, 10; 10 the effects, 11 the word, 12 the end's. Animations always play. */
+.soru-game:has(.shr), .shr { background: #f3e4c8; }
+.shr .ev-sahne { background: #f3e4c8; } .shr.asama-2 .ev-sahne { cursor: pointer; }
+.shr .ev-sahne .shr-arka { z-index: 1; -webkit-mask: none; mask: none; }
+.shr-golge, .shr-kisigolge, .shr-temas, .shr-kisi { position: absolute; pointer-events: none; }
+
+/* a building: its light (--c) lies behind it in its own shape; only the opacity moves */
+.shr-bina { position: absolute; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.shr-bina img { position: absolute; display: block; pointer-events: none; } .shr-ev { inset: 0; width: 100%; height: 100%; transition: filter .25s; }
+.shr-hale { position: absolute; inset: 0; opacity: 0; filter: blur(5px); transition: opacity .25s; pointer-events: none; }
+.shr-hale::before { content: ''; position: absolute; inset: -4%; background: var(--c, #fff3c4); -webkit-mask: var(--resim) 50% 50% / 100% 100% no-repeat; mask: var(--resim) 50% 50% / 100% 100% no-repeat; }
+.shr-bina:is(.acik, .dogru, .yanlis) .shr-hale { opacity: 1; } .shr-bina:is(.acik, .dogru, .yanlis, .ipucu) .shr-ev { filter: brightness(1.05) saturate(1.05); }
+.shr-bina.dogru { --c: #40c057; } .shr-bina.ipucu { --c: #ffc21a; }
+.shr-bina.ipucu .shr-hale { animation: shr-ipucu 1.1s ease-in-out infinite; }
+@keyframes shr-ipucu { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.shr-bina:focus-visible { outline: 3px solid #784026; outline-offset: 3px; border-radius: 10px; }
+.shr.hazirlik .shr-bina { visibility: visible; pointer-events: none; }
+
+/* the door's leaves go to their own side */
+.shr-kanat { transition: transform .32s ease-in, opacity .1s .22s; } .shr-kanat:is(.sol, .tek) { transform-origin: 0 50%; } .shr-kanat.sag { transform-origin: 100% 50%; }
+.kapi .shr-kanat { transform: scaleX(.12); opacity: 0; }
+
+/* the one who comes out: a step, then a wave */
+.shr-kisi, .shr-kisigolge, .shr-temas { visibility: hidden; } :is(.shr-kisi, .shr-kisigolge, .shr-temas).var { visibility: visible; }
+.shr-yol, .shr-salla { position: absolute; inset: 0; transform-origin: 50% 99%; }
+.shr-kisi img { position: absolute; inset: 0; width: 100%; height: 100%; } .shr-kisi .el, .shr-kisi.selam .duz { visibility: hidden; } .shr-kisi.selam .el { visibility: inherit; }
+.shr-kisi.selam .shr-salla { animation: shr-salla .5s ease-in-out infinite alternate; }
+@keyframes shr-salla { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+.shr-temas { transform-origin: 50% 60%; }
+
+.shr-fx, .shr-kutlu { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .shr-fx { z-index: 10; } .shr-kutlu { z-index: 12; }
+.shr .ev-ad { --soz-kontur: #341709; z-index: 11; right: auto; width: max-content; height: auto; font-size: var(--shr-ad, 34px); line-height: 1.1; color: #fffdf2; }
+.shr .ev-ad span { color: #ffeec2; } .shr .ev-ad i { color: #ffe27a; }
+.shr .ev-ad.iki { flex-direction: column; gap: 0; } .shr .ev-ad.iki i { display: none; }
+.shr .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+
+.shr .ev-alt:not(.yan-tek, .yan-iki) { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); }
+.shr .ev-alt:not(.yan-tek, .yan-iki) > .ev-dugmeler { width: var(--shr-en, 100%); max-width: 100%; }
+.shr .ev-alt:not(.yan-tek, .yan-iki) .ev-dugme { width: auto; padding: 0 var(--shr-pay, 9px); font-size: var(--shr-yazi, 22px); }
+.shr.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.shr-rozet { position: relative; display: block; overflow: hidden; background: #f3e4c8; }
+.shr-rozet img { display: block; width: 100%; height: 100%; object-fit: cover; }

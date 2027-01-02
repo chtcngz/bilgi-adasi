@@ -1,0 +1,6 @@
+<svg viewBox="0 0 80 80" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paralar ve Kasa">
+  <circle cx="40" cy="43" r="34" fill="#4A3728" opacity="0.14"/>
+  <circle cx="40" cy="40" r="34" fill="#FFB703" stroke="#4A3728" stroke-width="3.2"/>
+  <circle cx="40" cy="40" r="27" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.4"/>
+  <circle cx="40" cy="40" r="15" fill="#FFD166" stroke="#4A3728" stroke-width="2.6"/><text x="40" y="46" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="18" fill="#4A3728">₺</text>
+</svg>

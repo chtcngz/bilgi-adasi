@@ -1,0 +1,8 @@
+<svg class="ba-wheel-pointer-svg" viewBox="-26 -90 52 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Ahşap & Mercan İbre Oku -->
+  <path d="M0 -78 L16 -46 H7 V6 H-7 V-46 H-16 Z" fill="#FF6B6B" stroke="#4A3728" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M0 -68 L6 -48 H0 Z" fill="#FFA89E" opacity="0.6"/>
+  <!-- Merkez Altın Yıldızlı Düğme -->
+  <circle cx="0" cy="0" r="18" fill="#FFB703" stroke="#4A3728" stroke-width="3.2"/>
+  <path d="M0 -11 L3.2 -3.4 L11.4 -2.8 L5 2.4 L7 10.4 L0 6 L-7 10.4 L-5 2.4 L-11.4 -2.8 L-3.2 -3.4 Z" fill="#FFFDF7" stroke="#4A3728" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

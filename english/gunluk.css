@@ -1,0 +1,25 @@
+/* Efe'nin Günü (app/english/gunluk.js; Ada 10 · Günlük Yaşam, 1. etap). The buttons and the heading are evde.css's and dugme.css's (.ev, .tema-dug, .yeni-gorunus). Layers, from the back:
+   the room (over the whole window), the morning light, 4 Efe's shadow, 6 Efe, 7 the effects, 31 the word. The light comes from the window on the left. Animations
+   always play. */
+.soru-game:has(.gnl), .gnl { background: #f2e3c4; }
+.gnl .ev-sahne, .gnl .ev-sahne.yatay { background: #f2e3c4; }
+.gnl .ev-oda, .gnl .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: none; mask: none; }
+.gnl-isik { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; }
+.gnl-golge, .gnl-temas, .gnl-efe, .gnl-fx { position: absolute; pointer-events: none; }
+.gnl-golge, .gnl-temas { z-index: 4; }
+.gnl-efe { z-index: 6; }
+.gnl-nefes { position: absolute; inset: 0; }
+.gnl-fx { z-index: 7; inset: 0; width: 100%; height: 100%; }
+
+/* the word on the pale wall: dark letters in a cream outline, the Turkish a step softer */
+.gnl .ev-ad { --soz-kontur: #f8fcff; right: auto; width: max-content; height: auto; font-size: var(--gnl-ad, 34px); line-height: 1.1; color: #12294d; }
+.gnl .ev-ad i { color: #1f78ba; } .gnl .ev-ad span { color: #27507f; }
+.gnl .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+
+.gnl .ev-alt:not(.yan-tek, .yan-iki) { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); }
+.gnl .ev-alt:not(.yan-tek, .yan-iki) > .ev-dugmeler { width: var(--gnl-en, 100%); max-width: 100%; }
+.gnl .ev-alt:not(.yan-tek, .yan-iki) .ev-dugme { width: auto; padding: 0 var(--gnl-pay, 9px); font-size: var(--gnl-yazi, 22px); }
+.gnl.bitti .ub-dinle { visibility: hidden; }
+
+.en-renk.gnl-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 35%, #f4faff, #a9d3f5); }
+.en-renk.gnl-rozet img { position: absolute; left: -12%; top: 10%; width: 124%; height: auto; max-width: none; border-radius: 0; background: none; }

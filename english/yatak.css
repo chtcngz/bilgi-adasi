@@ -1,0 +1,67 @@
+/* Pamuk'un Yatak Odası (app/english/yatak.js; Ada 7 · Yatak Odası ve Banyo, 1. etap). The buttons, the names and the heading are evde.css's (.ev), Pamuk is
+   odalar.css's (.od-pamuk). Layers, from the back: 1 the room, 2 the wardrobe, 3 its inside and the things on the chest and the hook, 4 Pamuk in the wardrobe,
+   5 its doors, 6 the bed, 8 the ball, 12 Pamuk, 20 the dimming, 24 Pamuk before it, 25 the thing that came forward, 26 bubbles, 31 the names. Animations always play. */
+.soru-game:has(.yo), .yo { background: #dcb27f; }
+.yo .ev-sahne, .yo .ev-sahne.yatay { background: #f6e8cc; cursor: pointer; }
+
+.yo-esya { position: absolute; pointer-events: none; z-index: 3; }
+.yo-esya[data-k="wardrobe"] { z-index: 2; } .yo-esya[data-k="bed"] { z-index: 6; } .yo-esya[data-k="ball"] { z-index: 8; }
+.yo-esya img, .yo-resim { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: 0 0 / 100% 100% no-repeat; }
+.yo-ic { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.yo-esya[data-k="towel"] .yo-ic { transform-origin: 50% 4%; } .yo-esya[data-k="ball"] .yo-ic { transform-origin: 50% 50%; }
+.yo-esya[data-k="ball"] { transition: left .5s, top .5s; }
+.tasiniyor .yo-esya.kucuk { transition: left .7s cubic-bezier(.4,0,.2,1.15), top .7s cubic-bezier(.4,0,.2,1.15); }
+/* the two brushes lean on the mirror: at its right side they are turned round */
+.yo-esya:is([data-k="toothbrush"], [data-k="brush"]) img { transition: transform .4s; }
+.yo-esya:is([data-k="toothbrush"], [data-k="brush"])[data-yer="2"] img, .yo-esya[data-k="toothbrush"].one img { transform: scaleX(-1); }
+.yo-esya[data-k="brush"].one img { transform: none; }
+/* a thin contact shadow */
+.yo-esya:is([data-k="ball"], [data-k="soap"], [data-k="toothbrush"], [data-k="brush"])::before { content: ''; position: absolute; left: 8%; width: 88%; bottom: -5%; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 52, 22, .5), rgba(92, 52, 22, 0)); transition: opacity .2s; }
+.yo-esya[data-k="soap"]::before { left: 12%; width: 74%; bottom: -7%; height: 18%; } .yo-esya:is([data-k="toothbrush"], [data-k="brush"])::before { left: 0; width: 60%; bottom: -1.5%; height: 4%; }
+.yo-esya:is([data-k="toothbrush"], [data-k="brush"])[data-yer="2"]::before { left: 40%; }
+.yo-esya:is(.one, .donuyor):not([data-k="soap"])::before { opacity: 0; }
+
+/* forward: over the dimmed room */
+.yo-esya.one, .yo-esya.donuyor { z-index: 25; transition: transform .48s cubic-bezier(.3,.7,.3,1.05); }
+.yo-los { position: absolute; inset: 0; z-index: 20; background: rgba(52, 30, 14, .46); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.one-geldi .yo-los { opacity: 1; }
+.yo-kopuk { position: absolute; z-index: 26; border-radius: 50%; pointer-events: none; border: 1.5px solid rgba(120, 170, 200, .75); box-sizing: border-box; background: radial-gradient(circle at 34% 30%, #fff 0 16%, rgba(255, 255, 255, .78) 30%, rgba(214, 238, 250, .7)); }
+
+/* the wardrobe opens */
+.yo-dolap, .yo-kapilar { position: absolute; pointer-events: none; visibility: hidden; transition: visibility 0s .45s; }
+.yo-dolap { z-index: 3; overflow: hidden; } .yo-kapilar { z-index: 5; }
+.acildi :is(.yo-dolap, .yo-kapilar) { visibility: visible; transition-delay: 0s; }
+.yo-dolap > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.yo-dolap span { position: absolute; top: 10%; width: 56%; transform-origin: 50% 0; } .yo-dolap .dress { left: -4%; } .yo-dolap .shirt { right: -4%; }
+.yo-dolap span img { display: block; width: 100%; margin-top: 7%; }
+.yo-dolap span::before { content: ''; position: absolute; left: 44%; top: -3%; width: 12%; aspect-ratio: 1; box-sizing: border-box; border: 2px solid #5a3218; border-bottom-color: transparent; border-radius: 50%; }
+.acildi .yo-dolap span { animation: yo-sallan 1.6s ease-in-out .15s; } .acildi .yo-dolap .shirt { animation-delay: .25s; }
+@keyframes yo-sallan { 0%, 100% { rotate: 0deg; } 20% { rotate: 8deg; } 45% { rotate: -6deg; } 70% { rotate: 4deg; } 88% { rotate: -1.5deg; } }
+.yo-kapilar img { position: absolute; top: 0; height: 100%; width: 50%; transition: transform .45s cubic-bezier(.4,.1,.3,1); }
+.yo-kapilar .sol { left: 0; transform-origin: 0 50%; } .yo-kapilar .sag { right: 0; transform-origin: 100% 50%; }
+.acildi .yo-kapilar .sol { transform: rotateY(-112deg); } .acildi .yo-kapilar .sag { transform: rotateY(112deg); }
+
+/* the thing of the moment: a cream-white rim; the hint: a golden one */
+.yo-esya.secili .yo-ic { animation: yo-parla 1.6s ease-in-out; } .yo-esya[data-k="wardrobe"].secili .yo-ic { animation: none; }     /* it opens; a rim showed as a white patch at its feet */
+@keyframes yo-parla { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 253, 240, 0)); } 25%, 70% { filter: drop-shadow(0 0 2px #fffdf0) drop-shadow(0 0 7px #fffdf0) drop-shadow(0 0 12px rgba(255, 246, 205, .9)); } }
+.yo-esya.ipucu .yo-ic { animation: yo-ipucu 1.1s ease-in-out infinite; }
+@keyframes yo-ipucu { 0%, 100% { filter: drop-shadow(0 0 2px #ffb300) drop-shadow(0 0 5px #ffc928); } 50% { filter: drop-shadow(0 0 3px #ffb300) drop-shadow(0 0 9px #ffc928) drop-shadow(0 0 14px #ffd43b); scale: var(--buyu, 1.06); } }
+.yo-esya.buyuk { --buyu: 1.012; }
+
+.yo-pamuk { z-index: 12; } .yo-pamuk[data-kat="dolap"] { z-index: 4; } .yo-pamuk[data-kat="onde"] { z-index: 24; }
+.yo-pamuk:is([data-spot="bed"], [data-spot="son"], [data-spot="wardrobe"]) .od-golge { opacity: .5; }
+
+.yo .ev-ad { right: auto; width: max-content; -webkit-text-stroke: calc(var(--ev-ad) * .15) #4a2c16; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 2px 5px rgba(50, 28, 10, .55); }
+.yo .ev-ad.var { opacity: 1; animation: ev-suzul .35s cubic-bezier(.3,.7,.4,1) backwards; }
+.yo .ev-baslik { left: 50%; right: auto; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 5px 16px 6px; border-radius: 18px; background: rgba(255, 250, 240, .9); box-shadow: 0 2px 8px rgba(90, 58, 34, .16); }
+.yo.dolapta[data-tur="yatay"] .ev-baslik { opacity: 0; }
+@media (max-height: 480px) { .yo .ev-baslik { left: 10px; translate: none; } .yo.adli .ev-baslik { opacity: 0; } }
+/* each button as wide as its word; on a phone four and three */
+.yo .ev-dugmeler { width: 100%; max-width: 1000px; } .yo .ev-dugme { width: auto; flex: 1 1 auto; padding: 0 8px; }
+.yo-satir { display: none; } .yo.iki .yo-satir { display: block; flex: 0 0 100%; height: 0; margin-top: calc(var(--ev-gap) * -1); }
+.yo.asama-2 .ev-dugmeler { visibility: hidden; }
+
+.en-renk.yo-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff6e2, #e9cf9f); }
+.yo-rozet img { position: absolute; } .yo-rozet .bed-yatay { left: 12%; top: 22%; width: 74%; } .yo-rozet .ball { left: 57%; top: 57%; width: 25%; }
+/* nothing is left to listen to at the end */
+.yo.bitti .ub-dinle { visibility: hidden; }

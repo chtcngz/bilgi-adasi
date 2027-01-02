@@ -1,0 +1,6 @@
+<svg viewBox="0 0 80 80" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yaprak Fırtınası">
+  <circle cx="40" cy="43" r="34" fill="#4A3728" opacity="0.14"/>
+  <circle cx="40" cy="40" r="34" fill="#F4A261" stroke="#4A3728" stroke-width="3.2"/>
+  <circle cx="40" cy="40" r="27" fill="#FFFDF7" stroke="#4A3728" stroke-width="2.4"/>
+  <path d="M40 19 C48 27 54 34 52 44 C50 51 44 54 40 54 C36 54 30 51 28 44 C26 34 32 27 40 19 Z" fill="#F4A261" stroke="#4A3728" stroke-width="2.4"/><line x1="40" y1="27" x2="40" y2="60" stroke="#4A3728" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,83 @@
+/* Kim Ne Yapar? · Do mu, Does mu? (app/english/yapar.js; Ada 11 · Kural İstasyonu). The scene and the buttons are evde.css's, dugme.css's and kimlik.css's, the Kural Kartı yakin.css's (.yk), the shadows karakter.js's.
+   Layers: 1 the garden, 2 the light and the shadows, 3 the two behind, 4 those in front, 5 Pamuk, 6 the light of the hour, 7 the soap bubbles, 9 the effect. Animations always play. */
+.yp { --yp-ahsap: #7b552e; --yp-yazi-renk: #33200f; --yp-vurgu: #b04a08; }
+.yp .ev-sahne { cursor: default; }
+.yp .ev-baslik { position: absolute; opacity: 0; }      /* for a screen reader: the speech box has its place */
+.yp .ev-oda, .yp .ev-sahne.yatay:not(.dar) .ev-oda { -webkit-mask: none; mask: none; }
+.yp-isik, .yp-golge, .yp-temas, .yp-kisi, .yp-su, .yp-hava, .yp-efekt { position: absolute; pointer-events: none; }
+.yp-golge, .yp-temas, .yp-isik { z-index: 2; }
+.yp-efekt { inset: 0; width: 100%; height: 100%; z-index: 9; }
+/* the hour: a cool clear morning, a low golden sun from the left */
+.yp-hava { inset: 0; z-index: 6; background: linear-gradient(168deg, #fffbe63d, #fffbe600 46%); }
+/* multiplied: the colours stay clean (laid over, it turned Efe's blue shirt grey) */
+.yp.aksam .yp-hava { background: linear-gradient(#ffe0bb, #ffe6c6 55%, #f6dcc6); mix-blend-mode: multiply; }
+.yp-gunes { display: none; } .yp.aksam .yp-gunes { display: block; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(circle at 0 4%, #ffe9a07a, #ffd07a2e 40%, #ffd07a00 70%); }
+.yp-isik { border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 251, 208, .92), rgba(255, 246, 176, .48) 60%, rgba(255, 246, 176, 0)); opacity: 0; transition: opacity .3s; }
+.yp-isik.on { opacity: 1; }
+.yp-kisi { z-index: 4; transform-origin: 50% var(--ayak, 100%); transition: filter .3s; }
+.yp-kisi:is([data-k="emir"], [data-k="nehir"]) { z-index: 3; filter: contrast(.95) brightness(1.03); } .yp-kisi[data-k="pamuk"] { z-index: 5; }
+.yp-nefes { position: absolute; inset: 0; transform-origin: 50% var(--ayak, 100%); animation: yp-nefes 3.6s ease-in-out infinite; }
+.yp-kisi:nth-of-type(2n) .yp-nefes { animation-delay: -1.3s; } .yp-kisi:nth-of-type(3n) .yp-nefes { animation-delay: -2.4s; }
+@keyframes yp-nefes { 50% { transform: scale(1.003, 1.008); } }
+.yp-kisi img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the verb itself: a run on the spot, a jump */
+.yp-kisi[data-hareket="run"] .yp-nefes { animation: yp-kos .44s ease-in-out infinite alternate; }
+@keyframes yp-kos { from { transform: translate(-1.5%, 0) rotate(-1.5deg); } to { transform: translate(1.5%, -2.6%) rotate(1.5deg); } }
+.yp-kisi[data-hareket="jump"] .yp-nefes { animation: yp-zipla .92s cubic-bezier(.3, 0, .6, 1) infinite; }
+@keyframes yp-zipla { 0%, 22%, 100% { transform: scale(1.03, .96); } 58%, 64% { transform: translateY(-4%) scale(.99, 1.02); } }
+.yp.odakli .yp-kisi:not(.on) { filter: brightness(.87) saturate(.8); } .yp.odakli .yp-kisi.on { filter: drop-shadow(0 0 2px #fff6c8) drop-shadow(0 0 5px #fff0a0); }
+
+/* the soap bubble with the food; not: struck through */
+.yp-su { z-index: 7; opacity: 0; transform: scale(.3); transition: opacity .25s, transform .4s cubic-bezier(.3, .7, .4, 1.5); }
+.yp-su.var { opacity: 1; transform: none; animation: yp-suzul 4.2s ease-in-out infinite; }
+@keyframes yp-suzul { 50% { translate: 0 -4%; } }
+.yp-su i { position: absolute; inset: 0; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(70, 130, 165, .5), 0 2px 5px rgba(40, 60, 30, .25);
+  background: radial-gradient(circle at 30% 24%, #fff 0 7%, rgba(255, 255, 255, 0) 9%), radial-gradient(circle, rgba(247, 253, 255, .95) 0 55%, rgba(205, 236, 248, .92) 78%, rgba(120, 190, 225, .94)); }
+.yp-su img { position: absolute; inset: 16%; width: 68%; height: 68%; object-fit: contain; }
+.yp-su svg { position: absolute; inset: 0; fill: none; stroke-linecap: round; visibility: hidden; }
+.yp-su path { stroke: #fffdf6; stroke-width: 12; } .yp-su path + path { stroke: #7b3a1e; stroke-width: 6.5; }
+.yp-su.degil img { filter: saturate(.75) opacity(.92); }
+.yp-su.degil svg { visibility: visible; } .yp-su.degil path { stroke-dasharray: 100; animation: yp-ciz .4s .25s ease-out backwards; }
+@keyframes yp-ciz { from { stroke-dashoffset: 100; opacity: 0; } }
+
+/* Efe's speech */
+.yp-balon { position: absolute; z-index: 12; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 7px 14px 9px; border: 3px solid var(--yp-ahsap); border-radius: 20px; background: #fffbf2; color: var(--yp-yazi-renk); text-align: center; cursor: pointer; box-shadow: 0 4px 0 #7b552e, 0 8px 12px rgba(58, 42, 16, .22); }
+.yp-balon::before, .yp-balon::after { content: ''; position: absolute; top: calc(100% + 2px); left: var(--uc, 60px); width: 26px; height: 22px; background: var(--yp-ahsap); clip-path: polygon(0 0, 100% 0, 42% 100%); }
+.yp-balon::after { top: calc(100% - 1px); margin-left: 4px; width: 18px; height: 18px; background: #fffbf2; }
+.yp-balon > span { width: 100%; font: 700 var(--yazi, 24px)/1.15 var(--font-oyun); text-wrap: balance; }
+.yp-balon small { font: 600 max(14px, calc(var(--yazi, 24px) * .64))/1.2 var(--font-alt); color: #5b3c20; } .yp-balon small:empty { display: none; }
+.yp-bos { display: inline-block; width: 3.3em; height: 1.02em; box-sizing: border-box; vertical-align: -.17em; border: max(2px, .09em) dashed #a86003; border-radius: .3em; background: #fff1d6; }
+.yp.aksam .yp-bos { width: 2.5em; }
+.yp-yer { display: inline-block; font-weight: 800; color: #7a4a14; animation: yp-yerles .5s cubic-bezier(.3, .7, .4, 1.5); }
+@keyframes yp-yerles { from { transform: translateY(70%) scale(.7); opacity: 0; } }
+.yp-ek { display: inline-block; font-weight: 800; color: var(--yp-vurgu); }
+.yp-balon.kural { background: #fff4dd; } .yp-balon.kural::after { background: #fff4dd; } .yp-balon.kural b { color: var(--yp-vurgu); font-weight: 800; } .yp-balon i { font-style: normal; }
+.yp:is(.ub-bekle, .kartta) .yp-balon { visibility: hidden; }
+.yp-balon:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.yp.alcak .yp-balon { padding: 3px 8px 4px; border-width: 2px; border-radius: 15px; box-shadow: 0 3px 0 #7b552e; } .yp.alcak .yp-balon::before { width: 18px; height: 14px; } .yp.alcak .yp-balon::after { width: 12px; height: 11px; margin-left: 3px; }
+.yp.alcak .yp-balon small { font-size: 14px; line-height: 1.1; } .yp.alcak .ub-dinle { padding-right: 2px; } .yp.alcak .ub-dinle-yazi { display: none; }
+
+/* the buttons (sahne.js altOlcu) */
+.yp:not(.alcak) .ev-dugmeler { width: var(--yp-en); max-width: 100%; }
+.yp:not(.alcak) .tema-dug { flex: none; width: auto; min-width: max(var(--yp-dug, 0px), var(--ev-bh)); padding-inline: var(--yp-pay); font-size: var(--yp-yazi); }
+.yp.asama-2.alcak .tema-dug { min-width: 130px; }
+.yp.bitti .ub-dinle { visibility: hidden; }
+
+/* the Kural Kartı */
+.yp .yk-kart > div { border-color: #c98252; background: #fffbf2; color: var(--yp-yazi-renk); }
+.yp :is(.yk-kart-bas, .yp-yonerge) { padding: 0 10px; background: #fffbf2; }
+.yp .yk-kart-bas { font-family: var(--font-oyun); font-weight: 800; color: #75421d; }
+.yp .yk-kural p { padding: 6px 12px; border-radius: 14px; background: #fff1d6; font-family: var(--font-okuma); font-weight: 500; }
+.yp :is(.yk-kural, .yk-ornek) b { color: var(--yp-vurgu); font-weight: 700; }
+.yp .yk-dinle { width: 44px; height: 44px; }
+.yp .yk-ornekler { grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.9vmin, 16px); }
+.yp .yk-ornek { justify-content: space-between; border-color: #c9a063; background: linear-gradient(#d8edf5 62%, #c3da8f 62%); color: var(--yp-yazi-renk); font: 700 clamp(17px, min(2.4vh, 4.2vw), 23px)/1.15 var(--font-oyun); }
+.yp .yk-ornek > span:last-child { padding: 1px 6px; border-radius: 9px; background: #fffbf2; }
+.yp.aksam .yk-ornek { background: linear-gradient(#ffe3b0 62%, #c9cd84 62%); }
+.yp .yk-resim { --rh: clamp(64px, 13vh, 120px); gap: 0; height: var(--rh); } .yp .yk-resim img { max-width: none; height: 108%; }
+.yp .yk-resim img + img { margin-left: calc(var(--rh) * -.42); } .yp .yk-resim:has(img + img) img { height: 88%; } .yp .yk-resim img[src*="pamuk"] { height: 74%; }
+.yp .yp-yonerge { margin: 0; text-align: center; font: 600 clamp(15px, 2.2vh, 20px)/1.2 var(--font-alt); color: #5b3c20; }
+@media (max-height: 480px) { .yp .yk-ornekler { grid-template-columns: repeat(4, 1fr); } .yp .yk-ornek { font-size: 15px; } .yp .yk-resim { --rh: 62px; } .yp .yk-kart .rk-ileri { font-size: 19px; padding-block: 5px; } .yp .yk-kural p { font-size: 15px; } .yp .yp-yonerge { font-size: 14px; } }
+
+.en-renk.yp-rozet { position: relative; display: block; overflow: hidden; background: radial-gradient(circle at 50% 30%, #d6eef8, #a9cc72); } .en-renk.yp-rozet.aksam { background: radial-gradient(circle at 50% 30%, #ffe6ae, #c9c27a); }
+.en-renk.yp-rozet > img { position: absolute; left: 50%; top: 2%; height: 130%; width: auto; max-width: none; translate: -51% 0; } .en-renk.yp-rozet.aksam > img { translate: -44% 0; }

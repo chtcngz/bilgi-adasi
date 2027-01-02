@@ -1,0 +1,203 @@
+/* İstasyon Treni (app/english/istasyon-tren.js): the station picture fills the whole game window, the wooden board floats in
+   its sky, the train stands on its near rail, the word stones and the buttons below. Positions of the board and the train are
+   set from the script (it measures the screen); this file gives their looks. Warm, simple, big enough for a child's finger. */
+dialog.soru-game[open]:has(.it) { display: flex; flex-direction: column; width: 100%; max-width: 100%; height: var(--vvh, 100dvh); max-height: var(--vvh, 100dvh);
+  margin: 0; padding: 0; border-radius: 0; overflow: hidden; overscroll-behavior: none; background: #f6ead2; }
+/* the shared top bar's colours here (ust-bar.css) */
+.soru-game:has(.it) .soru-stage { position: relative; flex: 1 1 auto; min-height: 0; }
+.it { --kahve: #5a3a22; position: absolute; inset: 0; overflow: hidden; font-family: Nunito, "Trebuchet MS", system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.it-filtre { position: absolute; width: 0; height: 0; }
+.it-arka { position: absolute; max-width: none; pointer-events: none; z-index: 0; }
+.it-baslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+
+/* the sound button in the shared top bar (ust-bar.css) */
+.it-ses svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.it-ses svg path:first-child { fill: currentColor; }
+.it .it-kapali { display: none; }
+.it-ses.kapali { background: #efe6d6; }
+.it-ses.kapali svg { opacity: .6; }
+.it-ses.kapali .it-dalga { display: none; }
+.it-ses.kapali .it-kapali { display: inline; }
+/* the greeting at the start: no progress, no sound icon (only the dialog's ×); the greeting written large in the middle of the sky */
+.it.selamda .ub { visibility: hidden; }
+.it-selam-yazi { position: absolute; z-index: 3; left: 0; right: 0; top: var(--gok-ust, 60px); height: var(--gok-boy, 40%); margin: 0; display: grid;
+  place-items: center; padding: 0 16px; pointer-events: none; white-space: nowrap; font: 900 64px/1.1 Nunito, "Trebuchet MS", sans-serif; letter-spacing: .5px;
+  color: #fff7e6; -webkit-text-stroke: .06em #5a3a22; paint-order: stroke fill; text-shadow: 0 .08em 0 #5a3a22, 0 10px 14px rgba(60, 35, 15, .3); }
+.it-selam-yazi[hidden] { display: none; }
+
+/* the floating board: its picture, the clerk in the arched window, the question's picture in the wide frame */
+.it-pano { position: absolute; z-index: 2; filter: drop-shadow(0 8px 10px rgba(60, 35, 15, .25)); animation: it-yuz 5s ease-in-out infinite; }
+/* in the evening and at night the board and the train (drawn in daylight) are a little dimmer, so they sit in the darker sky */
+.it[data-vakit="aksam"] .it-pano { filter: drop-shadow(0 8px 10px rgba(60, 35, 15, .25)) brightness(.95) sepia(.14); }
+.it[data-vakit="aksam"] .it-tren { filter: brightness(.95) sepia(.14); }
+.it[data-vakit="gece"] .it-pano { filter: drop-shadow(0 8px 10px rgba(10, 15, 40, .35)) brightness(.86) saturate(.88); }
+.it[data-vakit="gece"] .it-tren { filter: brightness(.86) saturate(.88); }
+.it-pano.gizli { display: none; }
+.it-pano-resim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.it-pencere, .it-cerceve { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+/* the whole arched opening of the board's window (px 450–992 × 412–1075 of 2880 × 1440), so no cream is left around it */
+.it-pencere { left: 15.63%; top: 28.61%; width: 18.82%; height: 46.04%; overflow: hidden; border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  /* inside the booth: dark warm edges, a warmer middle, a soft inner shadow, so the clerk stands in it, not in front of it */
+  background: radial-gradient(ellipse 75% 70% at 50% 58%, #b98d62 0%, #8f6640 55%, #5e3f25 100%);
+  box-shadow: inset 0 10px 14px rgba(40, 22, 10, .45), inset 6px 0 10px rgba(40, 22, 10, .3), inset -6px 0 10px rgba(40, 22, 10, .3); }
+/* the clerk a little smaller than the window (the hand clear of the post in every pose), her lower edge behind the sill */
+.it-bilet { position: absolute; left: 50%; bottom: -6.5%; height: 88.5%; aspect-ratio: 584 / 700; translate: -50% 0; background-repeat: no-repeat;
+  filter: url(#it-beyaz-ince); transform-origin: 50% 100%; transition: transform .25s ease; }
+.it-pencere.konusuyor .it-bilet { transform: scale(1.03); }
+/* three soft turquoise sound waves from the clerk toward the picture, only while the clerk speaks */
+.it-dalgalar { position: absolute; left: 34.9%; top: 40%; width: 8%; height: 24%; pointer-events: none; }
+.it-dalgalar i { position: absolute; top: 50%; translate: 0 -50%; aspect-ratio: 1 / 2; border: clamp(3px, .75vmin, 5px) solid transparent;
+  border-right-color: #3fbfb4; filter: drop-shadow(0 0 1px rgba(30, 70, 66, .55)) drop-shadow(0 0 3px rgba(255, 250, 235, .7)); border-radius: 0 999px 999px 0; opacity: 0; }
+.it-dalgalar i:nth-child(1) { left: 0; height: 36%; }
+.it-dalgalar i:nth-child(2) { left: 22%; height: 64%; animation-delay: .2s; }
+.it-dalgalar i:nth-child(3) { left: 44%; height: 92%; animation-delay: .4s; }
+.it-pencere.konusuyor ~ .it-dalgalar i { animation: it-dalga 1.2s ease-in-out infinite; animation-delay: inherit; }
+.it-pencere.konusuyor ~ .it-dalgalar i:nth-child(2) { animation-delay: .2s; }
+.it-pencere.konusuyor ~ .it-dalgalar i:nth-child(3) { animation-delay: .4s; }
+@keyframes it-dalga { 0%, 100% { opacity: 0; } 30%, 65% { opacity: 1; } }
+/* a small round magnifier on the wooden frame's bottom-right corner, wherever the picture ends (a tap on the picture enlarges it) */
+.it-buyutec[hidden] { display: none; }
+.it-buyutec { position: absolute; right: calc(-3% - 13px); bottom: calc(-4.5% - 13px); display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid #5a3a22;
+  border-radius: 50%; background: #fff7e6; box-shadow: 0 2px 0 rgba(90, 58, 34, .55); pointer-events: none; }
+.it-buyutec svg { width: 15px; height: 15px; fill: none; stroke: #5a3a22; stroke-width: 2.6; stroke-linecap: round; }
+.it-cerceve { left: 44.55%; top: 25.97%; width: 41.84%; height: 56.67%; display: grid; place-items: center; }
+.it-resim-kutu { position: relative; display: block; }
+.it-resim-kutu img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 6px; pointer-events: none; }
+.it-soru-isareti { position: absolute; translate: -50% -50%; font: 900 clamp(18px, 4vw, 30px)/1 Nunito, sans-serif; color: #ff8a5c;
+  text-shadow: 0 0 6px #fff, 0 0 2px #fff; animation: it-nabiz 1.6s ease-in-out infinite; }
+/* a dialogue with no picture: the clerk's line on a warm cream notice in the frame (the owner, 18.12.2026) */
+.it-cizim { position: absolute; inset: 0; border-radius: 6px; background: #fdf4df; box-shadow: inset 0 0 0 1.5px #d9a95b; pointer-events: none; }
+/* placed by its edges, never by its own shape: it can not push the frame larger; the svg keeps its proportions in it */
+.it-cizim .ft-kiraz { position: absolute; inset: 8%; width: auto; aspect-ratio: auto; }
+/* a favourite colour: the cherries in a thought cloud, its two little puffs at the lower left */
+.it-cizim.dusunce .ft-kiraz { inset: 6% 20% 14% 24%; box-sizing: border-box; padding: 5% 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #c9a878; }
+.it-cizim.dusunce::before, .it-cizim.dusunce::after { content: ''; position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #c9a878; aspect-ratio: 1; }
+.it-cizim.dusunce::before { width: 7%; left: 20%; bottom: 13%; }
+.it-cizim.dusunce::after { width: 4%; left: 14%; bottom: 7%; }
+.it-soz { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; padding: 6%;
+  border: 3px solid #c8955a; border-radius: 12px; background: radial-gradient(ellipse at 50% 40%, #fffaee 0%, #fbefd6 60%, #f2dfba 100%);
+  box-shadow: inset 0 0 0 4px rgba(255, 250, 238, .7), inset 0 3px 10px rgba(110, 70, 37, .18);
+  color: #5a3a22; font: 900 24px/1.15 Nunito, "Trebuchet MS", sans-serif; text-align: center; }
+.it-soz > span { display: inline-block; max-width: 100%; text-wrap: balance; overflow-wrap: normal; word-break: keep-all; }
+.it-sonuc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 100%;
+  border-radius: 8px; background: #fffaf0; color: var(--kahve); }
+.it-sonuc strong { font-size: clamp(26px, 6vw, 46px); letter-spacing: 4px; }
+.it-sonuc strong i { font-style: normal; filter: grayscale(1); opacity: .3; }
+.it-sonuc small { font-size: clamp(12px, 2.6vw, 16px); font-weight: 800; }
+.it-sonuc small b { font-weight: 900; color: #2f8a3a; }
+
+/* the train on the rail: the locomotive (the driver shows through its white cab window) and the wagons */
+.it-ray { position: absolute; z-index: 3; top: 0; left: 0; right: 0; pointer-events: none; }
+.it-tren { position: absolute; left: 0; bottom: 0; display: flex; flex-wrap: nowrap; align-items: flex-end; will-change: transform; pointer-events: auto;
+  touch-action: pan-y; }
+.it-loko { position: relative; flex: none; width: var(--lw); height: var(--lh); z-index: 2; }
+.it-loko-resim { position: absolute; inset: 0; background-repeat: no-repeat; filter: url(#it-beyaz); }
+.it-loko-resim { z-index: 1; transform: scaleX(-1); }
+.it-makinist { position: absolute; z-index: 0; left: calc(var(--lw) * .742); top: calc(var(--lh) * .17); height: calc(var(--lh) * .42);
+  aspect-ratio: 584 / 700; translate: -50% 0; background-repeat: no-repeat; filter: url(#it-beyaz); }
+.it-tren.yolda .it-loko, .it-tren.yolda .it-vagon { animation: it-sars .22s linear infinite alternate; }
+.it-tren.yolda .it-vagon:nth-child(odd) { animation-delay: .11s; }
+.it-vagon.aktif .it-panel { outline: 3px dashed #f08a24; outline-offset: -1px; animation: it-nabiz 1.2s ease-in-out infinite; }
+
+/* the word stones: warm cream, dark brown bold words, a thin wooden frame, raised; pressed down when tapped */
+.it-alt { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; box-sizing: border-box;
+  padding: 8px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: linear-gradient(rgba(246, 234, 210, 0), rgba(246, 234, 210, .82) 28%); }
+.it-taslar { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px; }
+.it-yuva { display: inline-flex; box-sizing: border-box; border-radius: 14px; }
+.it-yuva.bos { border: 2px dashed rgba(90, 58, 34, .3); background: rgba(255, 248, 232, .4); }
+.it-tas { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 50px; padding: 0 14px; border: 3px solid #a8743f; border-radius: 14px; background: linear-gradient(#fffaee, #f2e0bd);
+  color: #4a2a14; font: 900 clamp(18px, 2.4vw, 22px)/1 Nunito, sans-serif; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 4px 0 #6e4625, 0 6px 9px rgba(60, 35, 15, .2); transition: transform .08s, box-shadow .08s; }
+.it-tas:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #6e4625, 0 2px 4px rgba(60, 35, 15, .2); }
+.it-tas:disabled { cursor: default; color: #4a2a14; }
+
+/* the buttons: GÖNDER ✓ big and green on the right; Yeniden dene (mustard) and Sonraki ▶ (orange) only when needed */
+.it-aksiyon { flex: none; display: flex; gap: 10px; align-items: center; }
+.it-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border: 2px solid var(--kahve);
+  border-radius: 26px; color: #fff; font: 900 18px/1 Nunito, sans-serif; letter-spacing: .4px; cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 4px 0 var(--kahve), 0 6px 10px rgba(60, 35, 15, .2); transition: transform .08s, box-shadow .08s, background .25s, color .25s; }
+.it-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 1px 0 var(--kahve), 0 2px 4px rgba(60, 35, 15, .2); }
+.it-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.it-btn[hidden] { display: none; }
+/* GÖNDER ✓ and SONRAKİ →: compact, round-ended, the mark in a soft circle. GÖNDER a warm olive green with cream letters (while it
+   waits, a pale tone of the same green); SONRAKİ orange */
+.it-gonder, .it-sonraki { min-height: 50px; padding: 0 6px 0 20px; gap: 10px; font-size: 18px; letter-spacing: 1px; color: #fff8e8; border-width: 1.5px; }
+.it-gonder { background: linear-gradient(#7f9b4c, #607d36); border-color: #3f5222; text-shadow: 0 1px 0 rgba(40, 50, 15, .4);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 4px 0 #3f5222, 0 6px 10px rgba(60, 35, 15, .2); }
+.it-gonder:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 1px 0 #3f5222, 0 2px 4px rgba(60, 35, 15, .2); }
+.it-btn .it-tik { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 248, 232, .22); font-style: normal; }
+.it-btn .it-tik svg { width: 21px; height: 21px; stroke-width: 3.4; }
+.it-gonder:disabled { cursor: default; background: linear-gradient(#e2e7d2, #cfd8b8); color: #7d8a5c; text-shadow: none;
+  border-color: #aab58c; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), 0 3px 0 #aab58c; }
+.it-gonder:disabled .it-tik { background: rgba(255, 255, 255, .5); }
+.it-sonraki { background: linear-gradient(#e2a457, #c9843a); border-color: #6b4220; text-shadow: 0 1px 0 rgba(90, 50, 15, .4);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 4px 0 #6b4220, 0 6px 10px rgba(60, 35, 15, .2); }
+.it-sonraki:active { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 1px 0 #6b4220, 0 2px 4px rgba(60, 35, 15, .2); }
+/* after a right answer: the sentence's Turkish meaning in a cream box where the stones were */
+.it-aciklama { margin: 0; max-width: 100%; box-sizing: border-box; padding: 10px 18px; border: 1.5px solid #5a3a22; border-radius: 14px;
+  background: linear-gradient(#fffaee, #f6e6c6); color: #4a2a14; font: 800 clamp(16px, 2.2vw, 20px)/1.3 Nunito, sans-serif; text-align: center;
+  box-shadow: 0 3px 0 rgba(90, 58, 34, .45), 0 5px 9px rgba(60, 35, 15, .15); }
+
+/* the greeting question's four options (selam: 'soru'): stones in a row, two by two where a row does not fit */
+.it-taslar.secenekler { display: grid; grid-template-columns: repeat(4, auto); gap: 10px; }
+.it .it-taslar.secenekler .it-tas { transition: transform .15s, box-shadow .15s, background .2s, opacity .2s; }
+.it .it-taslar.secenekler .it-tas.secili { transform: scale(1.05); border-color: #5a3010; background: linear-gradient(#ffe9ae, #f3c968); }
+.it .it-taslar.secenekler .it-tas.yanlis { border-color: #e0612e; box-shadow: 0 4px 0 #a8421a, 0 6px 9px rgba(60, 35, 15, .2); }
+.it .it-taslar.secenekler .it-tas.dogru { border-color: #2f5a32; background: linear-gradient(#6fa068, #4b7d4a); color: #fff8e8; box-shadow: 0 4px 0 #2f5a32, 0 6px 9px rgba(60, 35, 15, .2); }
+.it .it-taslar.secenekler .it-tas.silik { opacity: .4; }
+.it[data-yon="dikey"] .it-taslar.secenekler { grid-template-columns: repeat(2, minmax(0, 170px)); }
+@media (max-width: 999px) { .it[data-yon="yatay"] .it-taslar.secenekler { grid-template-columns: repeat(2, minmax(0, 200px)); } }
+
+/* phone upright: the stones on top, the buttons on their own row under them, on the right */
+.it[data-yon="dikey"] .it-alt { flex-direction: column; align-items: stretch; gap: 14px; }
+.it[data-yon="dikey"] .it-aksiyon { justify-content: flex-end; }
+/* the stones sit just above the buttons; the room kept for a question with more rows stays above them, on the rail's gravel */
+.it[data-yon="dikey"] .it-taslar { align-content: flex-end; }
+.it[data-yon="dikey"] .it-tas { min-height: 48px; padding: 0 12px; font-size: 18px; }
+/* a long sentence's stones, smaller so they stay in two rows (tasSigdir) */
+.it[data-yon="dikey"] .it-taslar[data-boy="1"] .it-tas { padding: 0 9px; font-size: 17px; }
+.it[data-yon="dikey"] .it-taslar[data-boy="2"] .it-tas { padding: 0 7px; font-size: 16px; }
+.it[data-yon="dikey"] .it-taslar[data-boy="3"] { gap: 6px; }
+.it[data-yon="dikey"] .it-taslar[data-boy="3"] .it-tas { padding: 0 5px; font-size: 15px; }
+
+/* the picture large (a tap on it closes it) */
+/* the row and the column are the window itself (minmax(0, 1fr)): with auto ones the picture's max-height counted for nothing and a
+   short window (a laptop, a phone on its side) cut its foot off (the owner, 22.12.2026) */
+.it-buyuk { position: absolute; z-index: 9; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: max(18px, 6vh) max(18px, 4vw); background: rgba(40, 25, 12, .78); cursor: zoom-out; }
+.it-buyuk[hidden] { display: none; }
+.it-buyuk img { box-sizing: border-box; max-width: 100%; max-height: 100%; border: 4px solid #fffaf0; border-radius: 12px; background: #fffaf0; }
+
+@keyframes it-yuz { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes it-nabiz { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes it-sars { from { translate: 0 0; } to { translate: 0 -1.5px; } }
+
+/* ---- the wagons, drawn: warm wood with a light top rim and a darker foot, a cream panel for the word, two wheels on the rail
+   line (the locomotive's wheels stand on it too), a short dark iron bar to the wagon (or the locomotive) in front ---- */
+.it .it-vagon { position: relative; flex: none; width: auto; height: var(--wh); margin-left: 5px; padding: 0 2px; display: flex; flex-direction: column;
+  align-items: stretch; z-index: 1; }
+.it .it-loko + .it-vagon { margin-left: 3px; }
+.it-vagon::before { content: ''; position: absolute; z-index: 0; left: 0; right: 0; top: 0; bottom: 22%; box-sizing: border-box; border: 2px solid #5a3a22;
+  border-radius: 6px 6px 4px 4px; background: linear-gradient(#dca064, #b8783e 70%, #a5672f);
+  box-shadow: inset 0 3px 0 rgba(255, 226, 180, .55), inset 0 -4px 0 rgba(110, 66, 30, .55), 0 3px 4px rgba(60, 35, 15, .25); transition: background .25s, box-shadow .25s; }
+.it-vagon::after { content: ''; position: absolute; z-index: -1; left: -7px; right: 0; bottom: 30%; height: 4px; border-radius: 2px; background: #3e2a1c; }
+.it .it-loko + .it-vagon::after { left: -5px; }
+.it .it-panel { position: relative; z-index: 1; left: auto; top: auto; width: auto; min-width: var(--bos); height: 50%; margin-top: calc(var(--wh) * .14);
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; border: 1.5px solid #7a4f2a; border-radius: 4px; background: linear-gradient(#fffaee, #f2e0bd);
+  box-shadow: 0 2px 0 rgba(110, 66, 30, .6); transition: background .25s, border-color .25s; }
+.it-teker { position: absolute; z-index: 2; bottom: 0; width: calc(var(--wh) * .3); height: calc(var(--wh) * .3); box-sizing: border-box; border-radius: 50%;
+  border: 2px solid #33221a; background: radial-gradient(circle, #2f2016 0 17%, #b39a82 19% 46%, #5b412e 48% 58%, #8f735c 60%); }
+.it-teker:nth-of-type(1) { left: 14%; }
+.it-teker:nth-of-type(2) { right: 14%; }
+/* an empty wagon: a pale, flat wagon with a dashed cream panel; a word makes it full and raised */
+.it-vagon.bos::before { background: linear-gradient(#ecd2ae, #dcb88b); box-shadow: inset 0 -3px 0 rgba(110, 66, 30, .25); border-color: rgba(90, 58, 34, .6); }
+.it-vagon.bos .it-panel { border-style: dashed; background: rgba(255, 250, 238, .9); box-shadow: none; }
+.it .it-tren .it-panel .it-tas { width: auto; height: 100%; min-height: 0; padding: 0 3px; border: 0; border-radius: 3px; background: transparent; box-shadow: none;
+  font-size: var(--yazi); letter-spacing: -.2px; color: #4a2a14; }
+.it-vagon.dogru .it-panel { background: linear-gradient(#e9fbe6, #bfe9b4); border-color: #3e9a45; }
+.it .it-vagon.yanlis .it-panel { border-color: #e0612e; box-shadow: 0 0 0 1.5px #e0612e; }
+.it .it-vagon.dogru .it-panel .it-tas { color: #1f5a25; }
+/* a full wagon fits its word (short words, short wagons), never narrower than its two wheels need */
+.it .it-vagon:not(.bos) .it-panel { min-width: var(--enaz); }

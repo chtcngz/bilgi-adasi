@@ -1,0 +1,94 @@
+/* Haftanın Günleri (app/english/gunler.js; Ada 9 · Günler, 1. etap). The heading and the buttons are evde.css's and dugme.css's (.ev, .tema-dug). Layers: the wall, the board
+   and the calendar, the flying page (.hft-tuval), the word on the page in the middle (.ev-ad). Sizes come from yerlestir(). Animations always play. */
+.soru-game:has(.hft), .hft { background: #f5dcbc; }
+.hft-duvar { position: absolute; inset: 0; background: url("../assets/images/english/gunler/oda-dik.webp?v=1") 0 100% / cover no-repeat; }
+.hft.yan .hft-duvar { background-image: url("../assets/images/english/gunler/oda-yatay.webp?v=1"); }
+
+/* the board: a painted turquoise frame (the owner, 27.12.2026: the honey wood was lost on the wall), a row a day */
+.hft-pano { position: absolute; z-index: 2; box-sizing: border-box; padding: calc(var(--hft-cer) + var(--hft-tag) * .5) var(--hft-cer) var(--hft-cer); border: 2px solid #3f7f88; border-radius: calc(var(--hft-cer) * 1.7);
+  background: repeating-linear-gradient(91deg, #0000 0 38px, #ffffff22 38px 40px, #0000 40px 97px), linear-gradient(#a9d3d2, #86bcbd);
+  box-shadow: inset 0 3px 0 #d3ecea, inset 0 -4px 0 #6aa5a8, 6px 12px 18px #6b451f52; }
+.hft-pano::before { content: ''; position: absolute; inset: calc(var(--hft-cer) - 2px); border: 2px solid #9c6a41; border-radius: var(--hft-cer); background: #f4e3c8; box-shadow: inset 0 4px 7px #8a5a3455; }
+.hft-ic { position: relative; display: grid; gap: var(--hft-ara); padding: 0 var(--hft-ara); }
+.hft-satir { position: relative; display: flex; gap: var(--hft-ara); height: var(--hft-rh); }
+.asama-1 .hft-satir { cursor: pointer; }
+.hft-no { flex: none; width: var(--hft-no); display: grid; place-items: center; border-radius: calc(var(--hft-rh) * .24); background: var(--a); color: #4a3222; font: 900 calc(var(--hft-rh) * .56)/1 Nunito, sans-serif;
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--k) 48%, #0000); transition: background .25s; }
+.hft-yer { position: relative; flex: 1; border-radius: calc(var(--hft-rh) * .24); background: #fbf1df; box-shadow: inset 0 2px 4px #8a5a3426; }
+.hft-yer::before { content: ''; position: absolute; inset: 0; border: 2px dashed #d3b48c; border-radius: inherit; transition: border-color .25s, background .25s; }
+.hft-kagit { position: absolute; inset: 0; display: grid; place-items: center; border: 1.5px solid #b9936a; border-radius: 4px; box-sizing: border-box; background: #fffdf4; color: #4a3222; font: 900 var(--hft-yazi)/1 Nunito, sans-serif; white-space: nowrap;
+  box-shadow: 0 2px 4px #6b451f44; visibility: hidden; transform-origin: calc(var(--hft-rh) * .4) 50%; }
+:is(.dolu, .goz) > .hft-yer > .hft-kagit { visibility: visible; }
+.hft-mik { position: absolute; left: calc(var(--hft-rh) * .2); top: 50%; width: calc(var(--hft-rh) * .36); height: calc(var(--hft-rh) * .36); translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffb 0 17%, #fff0 22%), var(--k); box-shadow: 0 2px 2px #0003, inset 0 -2px 2px #0002; }
+/* it lands: pressed flat, springs, hangs still; the magnet snaps on it; thin lines jump off, once */
+.kondu .hft-kagit { animation: hft-kon .55s cubic-bezier(.3,.7,.4,1); }
+@keyframes hft-kon { 0% { transform: none; } 18% { transform: scale(1.02, .86); } 42% { transform: scale(.995, 1.07) rotate(-.7deg); } 68% { transform: rotate(.45deg); } 100% { transform: none; } }
+.kondu .hft-mik { animation: hft-mik .3s cubic-bezier(.3,.7,.4,1.5) backwards; }
+@keyframes hft-mik { from { scale: 2.6; opacity: 0; } }
+/* the row that is spoken of glows in its own colour */
+.hft-satir::after { content: ''; position: absolute; z-index: 3; inset: calc(var(--hft-ara) * -.7); border: 3px solid var(--k); border-radius: calc(var(--hft-rh) * .3); box-shadow: 0 0 12px 3px color-mix(in srgb, var(--k) 62%, #0000), inset 0 0 8px color-mix(in srgb, var(--k) 45%, #0000); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.hft-satir:is(.yanan, .soru)::after { opacity: 1; }
+.hft-satir:is(.yanan, .soru) > .hft-no { background: color-mix(in srgb, var(--k) 74%, #fff); color: #3a2414; }
+.hft-satir:is(.yanan, .soru) > .hft-yer::before { border-color: var(--k); background: color-mix(in srgb, var(--a) 70%, #0000); }
+.hft-satir.kondu.yanan::after { animation: hft-parla .9s ease-out; }
+@keyframes hft-parla { 25% { box-shadow: 0 0 24px 9px var(--k), inset 0 0 14px var(--k); } }
+.hft-satir.soru::after { animation: hft-nefes 1.3s ease-in-out infinite alternate; }
+@keyframes hft-nefes { to { box-shadow: 0 0 20px 7px color-mix(in srgb, var(--k) 80%, #0000), inset 0 0 14px color-mix(in srgb, var(--k) 60%, #0000); } }
+.hft-isilti { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.hft-isilti b { position: absolute; width: 3px; height: 13px; border-radius: 3px; background: var(--k); opacity: 0; left: calc(var(--hft-no) + (100% - var(--hft-no)) * var(--x)); top: var(--y); rotate: var(--r); }
+.hft-isilti b:nth-child(1) { --x: .1; --y: -4px; --r: -24deg; } .hft-isilti b:nth-child(2) { --x: .36; --y: -6px; --r: -8deg; } .hft-isilti b:nth-child(3) { --x: .64; --y: -6px; --r: 8deg; } .hft-isilti b:nth-child(4) { --x: .92; --y: -4px; --r: 24deg; }
+.hft-isilti b:nth-child(5) { --x: .1; --y: calc(100% - 9px); --r: 204deg; } .hft-isilti b:nth-child(6) { --x: .36; --y: calc(100% - 7px); --r: 188deg; } .hft-isilti b:nth-child(7) { --x: .64; --y: calc(100% - 7px); --r: 172deg; } .hft-isilti b:nth-child(8) { --x: .92; --y: calc(100% - 9px); --r: 156deg; }
+.kondu .hft-isilti b { animation: hft-cizgi .5s ease-out .06s; }
+@keyframes hft-cizgi { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-15px) scaleY(.4); } }
+/* a wrong answer: its own name in its own row, for a moment */
+.goz .hft-kagit { animation: hft-ac .3s cubic-bezier(.3,.7,.4,1.3); }
+@keyframes hft-ac { from { transform: scaleX(.1); opacity: 0; } }
+/* Week: a wave from Monday to Sunday */
+.dalga .hft-satir { animation: hft-dalga .5s ease-in-out calc(var(--i) * .1s); }
+.dalga .hft-satir::after { animation: hft-dalgaisik .6s ease-in-out calc(var(--i) * .1s); }
+@keyframes hft-dalga { 45% { transform: translateX(6px) scale(1.025); } }
+@keyframes hft-dalgaisik { 45% { opacity: 1; } }
+
+/* the two words that speak: the sign on the board, the calendar's head */
+.hft-hafta, .hft-bugun { display: flex; align-items: center; justify-content: center; gap: .3em; margin: 0; padding: 0; border: 0; color: #173f49; font: 900 18px/1 Nunito, sans-serif; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.hft-hafta { position: absolute; z-index: 5; left: 50%; top: calc(var(--hft-tag) * -.5); height: var(--hft-tag); padding: 0 16px; translate: -50% 0; border: 2px solid #7b5a3c; border-radius: 12px; background: linear-gradient(#fffaf0, #f6e6cb); box-shadow: inset 0 2px 0 #ffffff99, 0 3px 6px #4a322255; font-size: calc(var(--hft-tag) * .56); }
+.hft-hafta small { display: none; font: inherit; font-size: .84em; color: #1f4f5a; }
+.hft-hafta.basildi small { display: inline; }
+.hft-hop { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; opacity: .85; }
+:is(.hft-hafta, .hft-bugun).basildi { animation: hft-bas .4s cubic-bezier(.3,.7,.4,1.4); }
+@keyframes hft-bas { 35% { scale: 1.12; } }
+
+/* the calendar */
+.hft-takvim { position: absolute; z-index: 2; filter: drop-shadow(5px 9px 8px #6b451f4d); }
+.hft-sallan { position: absolute; inset: 0; transform-origin: 50% 5%; }
+.hft-sallan.koptu { animation: hft-salla .8s ease-out; }
+@keyframes hft-salla { 14% { transform: translateY(3px) rotate(1.6deg); } 36% { transform: rotate(-2.6deg); } 60% { transform: rotate(1.5deg); } 82% { transform: rotate(-.6deg); } }
+.hft-sallan > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hft-bugun { position: absolute; left: 4%; top: 21.500%; width: 87%; height: 23.5%; min-height: 34px; translate: 0 -50%; background: none; font-size: calc(var(--hft-tw) * .15); }
+.hft-sayfa { position: absolute; left: 4%; top: 32.800%; width: 87%; height: 57.700%; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12em; color: #4a3222; font: 900 calc(var(--hft-tw) * .155)/1 Nunito, sans-serif; white-space: nowrap; }
+.hft-sayfa span { color: #276e7e; font-size: max(14px, .86em); }
+.hft-sayfa em { color: #276e7e; font: 900 calc(var(--hft-tw) * .46)/1 Nunito, sans-serif; animation: hft-bas .5s ease-out; }
+.hft-sayfa.yeni { animation: hft-ac2 .35s ease-out; }
+@keyframes hft-ac2 { from { opacity: 0; transform: translateY(8px); } }
+
+/* the flying page and its word in the middle */
+.hft-tuval { position: absolute; inset: 0; z-index: 30; width: 100%; height: 100%; pointer-events: none; }
+.hft .ev-ad { right: auto; flex-direction: column; gap: .12em; color: #4a3222; text-shadow: none; font-family: Nunito, sans-serif; line-height: 1; visibility: hidden; }
+.hft .ev-ad.var { opacity: 1; visibility: visible; }
+.hft .ev-ad i { display: none; }
+.hft .ev-ad span { font-size: .7em; color: #276e7e; }
+
+.hft.bitti .ub-dinle { visibility: hidden; }
+
+/* 4 + 3 upright, one row on its side; every button as wide as its word */
+.hft .ev-dugmeler { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 11px; width: var(--hft-eni); }
+.hft-sira { display: flex; gap: var(--hft-bosluk); width: 100%; justify-content: center; }
+.hft.yan .ev-dugmeler { flex-direction: row; gap: var(--hft-bosluk); }
+.hft.yan .hft-sira { display: contents; }
+.hft .ev-dugme { flex: 1 1 auto; width: auto; max-width: 200px; padding: 0 2px; font-size: var(--ev-yazi); letter-spacing: 0; }
+@media (max-width: 420px) { .hft .tema-dug::before { left: -5px; bottom: -8px; width: 19px; height: 19px; } }
+
+.en-renk.hft-rozet { position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff6e6, #f0d3ab); }
+.hft-rozet svg { width: 72%; height: 78%; }
+.hft-rozet i { position: absolute; left: 25%; width: 46%; top: 44%; height: 33%; display: grid; gap: 5%; }
+.hft-rozet i b { border-radius: 3px; }
